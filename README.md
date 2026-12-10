@@ -1,47 +1,44 @@
-# Love Loves — A Holiday Night
+# The Hidden Source
 
-An original offline Windows platformer made for Gerly. The active **v2** art direction, with a refined **v3 run cycle**, uses simplified hand-drawn characters, dark tropical silhouettes and restrained lantern light. It starts directly in the level with a small health/star display. Music and effects default to zero; enable them in Pause → Settings when wanted.
+A small game of water and stone. This five-level 2D action-platformer is inspired by Gabon: the waters of the world are drying up, and a young heroine with gifts of water climbs to the sacred rock that hides their source.
 
-## Play
+![The five levels (temporary art)](assets/art/temp/env/previews/all_levels.jpg)
 
-Extract the complete Windows ZIP, then open `LoveLoves.exe`. Keep `LoveLoves.pck` beside it. No editor, account, server, Python or Node installation is required.
+## Install (Windows)
 
-| Action | Keyboard | Xbox-compatible mapping |
+**[Download the installer](https://github.com/UniversalMachina/the-hidden-source/releases/latest/download/HiddenSource-Setup.exe)** (about 30 MB) and run it.
+- It installs for your user only, with no administrator rights needed.
+- It adds Start Menu and Desktop shortcuts.
+- To remove it: Settings → Apps → The Hidden Source → Uninstall.
+
+Windows may show "Windows protected your PC" because the installer isn't code-signed. Click **More info → Run anyway**.
+
+If you'd rather not install, the [portable zip](https://github.com/UniversalMachina/the-hidden-source/releases/latest/download/HiddenSource-Windows.zip) works too: unzip it and run `HiddenSource.exe`.
+
+The game starts muted. Turn on music and effects in Settings (main menu or pause menu). All releases are on the [releases page](https://github.com/UniversalMachina/the-hidden-source/releases).
+
+## Controls
+
+| Action | Keyboard | Controller |
 |---|---|---|
-| Run | A/D or Left/Right | Left stick / D-pad |
-| Jump / double jump | Space (hold for height) | A |
-| Dash | Shift or K | B / RB |
-| Magic | J or X | X |
-| Lantern / exit | E | Y |
-| Pause / settings | Esc | Start |
-| Fullscreen | F11 | Pause settings |
+| Move | A / D or the arrow keys | Left stick / d-pad |
+| Jump (hold for height) | Space, Z, W or Up | A |
+| Drop through a thin ledge | S or Down + Jump | Down + A |
+| Fall faster | Hold S or Down in the air | Hold down |
+| Water sword (level 1 on) | J or X | X |
+| Water dash (level 2 on) | K, Shift or C | B / RB |
+| Water leap (level 3 on) | L or V | Y / LB |
+| Menu | Esc or P | Start |
 
-Find the required stars and continue at the lantern exit. Optional flowers and chocolates are gifts to discover. Falling returns you to your latest lit checkpoint without taking collected items. The final garden has a dedication and replay/credits controls.
+The controls bar at the bottom of the screen always shows the moves you have so far.
 
-## Running refinement — 0.3
+## Status
 
-This update corrects sprite alignment and makes stride cadence follow distance travelled. Running turns with actual momentum; moving landings resume the run cycle without a frozen pose. Timed attack animations keep their own speed. Camera, player and moving platforms now share physics interpolation, with resets on respawn. No movement speeds, jump strength or level routes were retuned.
+The game is complete and playable from start to finish. The art and audio are **temporary**: the heroine is a recoloured CC0 timing atlas, the scenery is generated, and there is no sound yet. All 100 final assets are listed in [`assets/game/ASSET_CHECKLIST.md`](assets/game/ASSET_CHECKLIST.md). The brief for generating them is [`docs/platformer/ASSET_GENERATION_HANDOFF.md`](docs/platformer/ASSET_GENERATION_HANDOFF.md). Each file has a fixed slot and is picked up with no code changes.
 
-The new atlas preserves the simple silhouette style. The run-cycle GIF is a silent sprite preview, not a native gameplay recording. See `reviews/RUN_ANIMATION_AUDIT.md` for measured corrections and remaining limits.
+## For developers
 
-## Build status and evidence
-
-This is a **development review build**, not an approved finished gift. The first visual direction was rejected and replaced by v2. Original v1 screenshots remain in development history as rejected evidence; they do not show the current build.
-
-At the user's request, development testing after the redesign is strictly headless and silent. Native rendered v2 appearance, animated play feel, physical controller behavior, full first-time duration, and final 1080p performance are not yet verified. The original 10–20 minute play-time target is a goal, not a measured result. The supplied visual board and photographs were absent, so no likeness or reference-fidelity claim is made.
-
-Read `QA_REPORT.md` and `RELEASE_CHECKLIST.md` for the independent evidence and open gates. Test scripts distinguish actual input-driven physics from teleported integration checks. QA saves use dedicated filenames and do not replace recipient progress.
-
-## Source and artwork
-
-- `scenes/` and `scripts/`: modular Godot project, gameplay, presentation, menus and persistence.
-- `data/levels.gd`: authored routes and collectible placements.
-- `assets/art/v2/`: original generated base sprites, separate scenery layers, props and icon.
-- `assets/art/v3/`: dedicated run atlas, body-alignment metadata, original generation sources and silent animation previews.
-- `assets/art/v2/source/`: preserved concept and generation sources.
-- `assets/audio/`: original deterministic instrumental loops and effects; muted by default.
-- `tools/art/`: prompts, normalization and asset provenance.
-- `reviews/` and `tests/`: independent review reports and runtime checks.
-- `LICENSES/`: Godot and font attribution/licenses.
-
-Build instructions are in `BUILD_INSTRUCTIONS.md`. Cultural sources and explicit fantasy boundaries are in `CULTURAL_REFERENCES.md`. No personal relationship anecdotes, real-world likenesses or cultural traditions were invented.
+- **Engine:** Godot 4.5.1 (GL Compatibility). The main scene is `scenes/game.tscn`.
+- **Code and levels:** see [`docs/platformer/README.md`](docs/platformer/README.md) for structure, controls and tests, and [`docs/platformer/LEVEL_FORMAT.md`](docs/platformer/LEVEL_FORMAT.md) for level data.
+- **Building the installer:** [`docs/platformer/RELEASING.md`](docs/platformer/RELEASING.md).
+- **Earlier project:** this repository also holds an earlier holiday game (`scenes/main.tscn`), documented in [`docs/holiday/README.md`](docs/holiday/README.md).

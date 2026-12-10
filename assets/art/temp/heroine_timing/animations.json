@@ -1,0 +1,298 @@
+{
+  "schema": "heroine_animation_contract/1",
+  "status": "TEMPORARY_TIMING_REFERENCE",
+  "notice": "Recoloured CC0 rgsdev prototype drawings. Replace with approved heroine drawings; keep clip names, exposures and events.",
+  "license": "CC0 1.0 (rgsdev, Character Prototype Animated). See assets/references/rgsdev-character-prototype/License.txt",
+  "atlas": "res://assets/art/temp/heroine_timing/atlas.png",
+  "atlas_sha256": "1c2216208e1b9c6dd9e11cea244db37d5390edd8dddd5964a83fbcc6dbc71b84",
+  "cell_size": [
+    320,
+    320
+  ],
+  "columns": 8,
+  "pivot": [
+    160,
+    264
+  ],
+  "pivot_meaning": "ground contact under the body centre; identical in every cell",
+  "facing": "right",
+  "display_scale": 0.56,
+  "drawing_rate": 12,
+  "source_crop": [
+    96,
+    96,
+    416,
+    416
+  ],
+  "clips": {
+    "idle": {
+      "loop": true,
+      "frames": [
+        {
+          "cell": 0,
+          "exposures": 3,
+          "source": "idle (1).png"
+        },
+        {
+          "cell": 1,
+          "exposures": 3,
+          "source": "idle (2).png"
+        },
+        {
+          "cell": 2,
+          "exposures": 3,
+          "source": "idle (3).png"
+        },
+        {
+          "cell": 3,
+          "exposures": 3,
+          "source": "idle (4).png"
+        }
+      ]
+    },
+    "run": {
+      "loop": true,
+      "mode": "distance",
+      "stride_px": 200.0,
+      "events": [
+        {
+          "frame": 0,
+          "name": "footstep"
+        },
+        {
+          "frame": 4,
+          "name": "footstep"
+        }
+      ],
+      "frames": [
+        {
+          "cell": 4,
+          "exposures": 1,
+          "source": "run (1).png"
+        },
+        {
+          "cell": 5,
+          "exposures": 1,
+          "source": "run (2).png"
+        },
+        {
+          "cell": 6,
+          "exposures": 1,
+          "source": "run (3).png"
+        },
+        {
+          "cell": 7,
+          "exposures": 1,
+          "source": "run (4).png"
+        },
+        {
+          "cell": 8,
+          "exposures": 1,
+          "source": "run (5).png"
+        },
+        {
+          "cell": 9,
+          "exposures": 1,
+          "source": "run (6).png"
+        },
+        {
+          "cell": 10,
+          "exposures": 1,
+          "source": "run (7).png"
+        },
+        {
+          "cell": 11,
+          "exposures": 1,
+          "source": "run (8).png"
+        }
+      ]
+    },
+    "jump": {
+      "loop": false,
+      "events": [
+        {
+          "frame": 0,
+          "name": "takeoff"
+        }
+      ],
+      "frames": [
+        {
+          "cell": 12,
+          "exposures": 2,
+          "source": "jump (4).png"
+        },
+        {
+          "cell": 13,
+          "exposures": 1,
+          "source": "jump (5).png"
+        }
+      ]
+    },
+    "fall": {
+      "loop": true,
+      "frames": [
+        {
+          "cell": 14,
+          "exposures": 2,
+          "source": "jump (7).png"
+        },
+        {
+          "cell": 15,
+          "exposures": 2,
+          "source": "jump (3).png"
+        }
+      ]
+    },
+    "land": {
+      "loop": false,
+      "events": [
+        {
+          "frame": 0,
+          "name": "land"
+        }
+      ],
+      "frames": [
+        {
+          "cell": 16,
+          "exposures": 1,
+          "source": "jump (8).png"
+        },
+        {
+          "cell": 17,
+          "exposures": 1,
+          "source": "jump (1).png"
+        }
+      ]
+    },
+    "attack": {
+      "loop": false,
+      "events": [
+        {
+          "frame": 1,
+          "name": "sword_impact"
+        },
+        {
+          "frame": 3,
+          "name": "sword_recovery"
+        }
+      ],
+      "gameplay": {
+        "active_frames": [
+          1,
+          2
+        ],
+        "cancel_frame": 3
+      },
+      "frames": [
+        {
+          "cell": 18,
+          "exposures": 1,
+          "source": "attack (3).png"
+        },
+        {
+          "cell": 19,
+          "exposures": 1,
+          "source": "attack (5).png"
+        },
+        {
+          "cell": 20,
+          "exposures": 1,
+          "source": "attack (6).png"
+        },
+        {
+          "cell": 21,
+          "exposures": 1,
+          "source": "attack (7).png"
+        },
+        {
+          "cell": 22,
+          "exposures": 1,
+          "source": "attack (9).png"
+        }
+      ]
+    },
+    "dash": {
+      "loop": false,
+      "events": [
+        {
+          "frame": 0,
+          "name": "dash_burst"
+        }
+      ],
+      "frames": [
+        {
+          "cell": 7,
+          "exposures": 1,
+          "source": "run (4).png"
+        },
+        {
+          "cell": 11,
+          "exposures": 2,
+          "source": "run (8).png"
+        }
+      ]
+    },
+    "leap": {
+      "loop": false,
+      "events": [
+        {
+          "frame": 0,
+          "name": "leap_burst"
+        }
+      ],
+      "frames": [
+        {
+          "cell": 23,
+          "exposures": 2,
+          "source": "jump (2).png"
+        },
+        {
+          "cell": 13,
+          "exposures": 1,
+          "source": "jump (5).png"
+        }
+      ]
+    },
+    "hurt": {
+      "loop": false,
+      "frames": [
+        {
+          "cell": 24,
+          "exposures": 1,
+          "source": "hit (1).png"
+        },
+        {
+          "cell": 25,
+          "exposures": 1,
+          "source": "hit (2).png"
+        },
+        {
+          "cell": 26,
+          "exposures": 1,
+          "source": "hit (3).png"
+        }
+      ]
+    },
+    "restore": {
+      "loop": false,
+      "events": [
+        {
+          "frame": 0,
+          "name": "restore_touch"
+        }
+      ],
+      "frames": [
+        {
+          "cell": 17,
+          "exposures": 2,
+          "source": "jump (1).png"
+        },
+        {
+          "cell": 0,
+          "exposures": 1,
+          "source": "idle (1).png"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,908 @@
+{
+	"all_required": true,
+	"assets": [
+		{
+			"id": "HER-*",
+			"installed": false,
+			"notes": "clips: **idle**, **run**, **jump**, **fall**, land, **attack**, dash, leap, hurt, restore; run: `mode: distance`, `stride_px` 200; attack: `gameplay.active_frames` + `cancel_frame`, events sword_impact, sword_recovery; events dash_burst, leap_burst, restore_touch, footstep; Now: TEMPORARY recoloured CC0 timing atlas (`assets/art/temp/heroine_timing/`)",
+			"path": "assets/game/heroine/animations.json + atlas",
+			"section": "P0: heroine and water effects",
+			"spec": "slot `heroine`; cell 384×384, pivot (192,352), scale 0.36, 8 columns",
+			"what": "Heroine, every clip in one contract"
+		},
+		{
+			"id": "FX-SLASH",
+			"installed": false,
+			"notes": "clips: play; must cover the 78×56 hit box; Now: TEMPORARY drawn shape (`fx/water_fx.gd`)",
+			"path": "assets/game/fx/slash/animations.json + atlas",
+			"section": "P0: heroine and water effects",
+			"spec": "slot `fx_slash`; 256×192, pivot (40,96)",
+			"what": "Water-sword arc"
+		},
+		{
+			"id": "FX-HIT",
+			"installed": false,
+			"notes": "clips: play; Now: TEMPORARY drawn shape (`fx/water_fx.gd`)",
+			"path": "assets/game/fx/hit/animations.json + atlas",
+			"section": "P0: heroine and water effects",
+			"spec": "slot `fx_hit`; 128×128, pivot centre",
+			"what": "Impact splash on an enemy"
+		},
+		{
+			"id": "FX-DASH",
+			"installed": false,
+			"notes": "clips: play; must not hide the heroine; Now: TEMPORARY drawn shape (`fx/water_fx.gd`)",
+			"path": "assets/game/fx/dash/animations.json + atlas",
+			"section": "P0: heroine and water effects",
+			"spec": "slot `fx_dash`; 256×128, pivot (224,64)",
+			"what": "Dash trail"
+		},
+		{
+			"id": "FX-LEAP",
+			"installed": false,
+			"notes": "clips: play; Now: TEMPORARY drawn shape (`fx/water_fx.gd`)",
+			"path": "assets/game/fx/leap/animations.json + atlas",
+			"section": "P0: heroine and water effects",
+			"spec": "slot `fx_leap`; 128×256, pivot (64,240)",
+			"what": "Leap geyser under the feet"
+		},
+		{
+			"id": "FX-SPLASH-S",
+			"installed": false,
+			"notes": "clips: play; Now: TEMPORARY drawn shape (`fx/water_fx.gd`)",
+			"path": "assets/game/fx/splash/animations.json + atlas",
+			"section": "P0: heroine and water effects",
+			"spec": "slot `fx_splash`; 128×64, pivot (64,60)",
+			"what": "Jump / land / footstep droplets"
+		},
+		{
+			"id": "FX-SHIMMER",
+			"installed": false,
+			"notes": "clips: play; Now: TEMPORARY drawn shape (`fx/water_fx.gd`)",
+			"path": "assets/game/fx/shimmer/animations.json + atlas",
+			"section": "P0: heroine and water effects",
+			"spec": "slot `fx_shimmer`; 192×192, pivot centre",
+			"what": "Respawn / checkpoint / spring ring"
+		},
+		{
+			"id": "HSK-*",
+			"installed": false,
+			"notes": "clips: **patrol**, windup, lunge, recover, stagger, death; readable at 52 px tall; Now: TEMPORARY drawn shape (`actors/thorn_husk.gd`)",
+			"path": "assets/game/enemies/husk/animations.json + atlas",
+			"section": "P1: enemies",
+			"spec": "slot `enemy_husk`; cell 192×192, pivot (96,176), scale 0.32",
+			"what": "Thorn husk enemy"
+		},
+		{
+			"id": "ELD-*",
+			"installed": false,
+			"notes": "clips: **patrol**, windup, lunge, recover, stagger, death; body 96×112 world px; windup exposures 3,3,2; Now: TEMPORARY drawn shape (`actors/thorn_husk.gd`)",
+			"path": "assets/game/enemies/elder/animations.json + atlas",
+			"section": "P1: enemies",
+			"spec": "slot `enemy_elder`; cell 384×384, pivot (192,360), scale ≈0.33",
+			"what": "Elder husk (level 5 guardian)"
+		},
+		{
+			"id": "PRP-CHECKPOINT",
+			"installed": false,
+			"notes": "clips: dormant, activate, lit; Now: TEMPORARY drawn shape (`world/checkpoint.gd`)",
+			"path": "assets/game/props/checkpoint/animations.json + atlas",
+			"section": "P1: props",
+			"spec": "slot `prop_checkpoint`; 96×160, pivot (48,152)",
+			"what": "Carved standing stone with water-light"
+		},
+		{
+			"id": "PRP-SPRING",
+			"installed": false,
+			"notes": "clips: dormant, taken; Now: TEMPORARY drawn shape (`world/ability_spring.gd`)",
+			"path": "assets/game/props/spring/animations.json + atlas",
+			"section": "P1: props",
+			"spec": "slot `prop_spring`; 128×128, pivot (64,120)",
+			"what": "Ability spring (water stone basin)"
+		},
+		{
+			"id": "PRP-GATE",
+			"installed": false,
+			"notes": "clips: solid, dissolve; solid rect 46×190 world px; Now: TEMPORARY drawn shape (`world/thorn_gate.gd`)",
+			"path": "assets/game/props/gate/animations.json + atlas",
+			"section": "P1: props",
+			"spec": "slot `prop_gate`; 96×256, pivot (48,248)",
+			"what": "Thorn barrier gate"
+		},
+		{
+			"id": "PRP-EXIT",
+			"installed": false,
+			"notes": "clips: idle; Now: TEMPORARY drawn shape (`world/level_goal.gd`)",
+			"path": "assets/game/props/exit/animations.json + atlas",
+			"section": "P1: props",
+			"spec": "slot `prop_exit`; ≈320×360, pivot bottom centre",
+			"what": "Stone arch at the end of levels 1–4"
+		},
+		{
+			"id": "PRP-SOURCE",
+			"installed": false,
+			"notes": "clips: dry, restore, flowing; restore: 8 drawings over 2.4 s; Now: TEMPORARY drawn shape (`world/level_goal.gd`)",
+			"path": "assets/game/props/source/animations.json + atlas",
+			"section": "P1: props",
+			"spec": "slot `prop_source`; ≈1024×800 master, ≈400×320 world, pivot bottom centre",
+			"what": "Sacred split rock hiding the source"
+		},
+		{
+			"id": "PRP-SPROUT",
+			"installed": false,
+			"notes": "Now: TEMPORARY drawn shape (`world/sprout.gd`)",
+			"path": "assets/game/props/sprout.png",
+			"section": "P1: props",
+			"spec": "≈64×96 world px, bottom-centre pivot",
+			"what": "Sprout where husks fell (after restoration)"
+		},
+		{
+			"id": "PRP-THORNS",
+			"installed": false,
+			"notes": "Now: TEMPORARY drawn spikes (`world/thorn_hazard.gd`)",
+			"path": "assets/game/props/thorns.png",
+			"section": "P1: props",
+			"spec": "seamless horizontal strip (≈128×48), spikes up; drawn 24 px tall",
+			"what": "Thorn strip hazard"
+		},
+		{
+			"id": "PRP-POOL",
+			"installed": false,
+			"notes": "Now: TEMPORARY drawn surface (`world/water_pool.gd`)",
+			"path": "assets/game/props/water_surface.png",
+			"section": "P1: props",
+			"spec": "seamless horizontal strip (≈256×64), drawn 32 px tall, scrolled 18 px/s",
+			"what": "Water surface for pools/chasms"
+		},
+		{
+			"id": "ENV-FAR",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery (`assets/art/temp/env/`)",
+			"path": "assets/game/env/forest/far.png",
+			"section": "P1: scenery, theme `forest`",
+			"spec": "1600×960 (master 3200×1920), opaque, scroll 0.06/0.04, seamless horizontally",
+			"what": "Parallax far: sky, sun or moon, distant ridges"
+		},
+		{
+			"id": "ENV-MID",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/env/forest/middle.png",
+			"section": "P1: scenery, theme `forest`",
+			"spec": "1600×800, scroll 0.28/0.14, seamless, transparent above",
+			"what": "Parallax middle: the theme's set pieces"
+		},
+		{
+			"id": "ENV-NEAR",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/env/forest/near.png",
+			"section": "P1: scenery, theme `forest`",
+			"spec": "1600×800, scroll 0.55/0.35, seamless, opaque at the bottom",
+			"what": "Parallax near: dark band behind the platforms"
+		},
+		{
+			"id": "ENV-FG",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery; this theme places 7 foreground sprites, cycling whichever fg files exist",
+			"path": "assets/game/env/forest/fg_1.png",
+			"section": "P1: scenery, theme `forest`",
+			"spec": "480×320 transparent, base at y 200, scroll 1.25; only the top ~120 px shows",
+			"what": "Foreground silhouette 1"
+		},
+		{
+			"id": "ENV-FG",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/env/forest/fg_2.png",
+			"section": "P1: scenery, theme `forest`",
+			"spec": "480×320 transparent",
+			"what": "Foreground silhouette 2"
+		},
+		{
+			"id": "ENV-FG",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/env/forest/fg_3.png",
+			"section": "P1: scenery, theme `forest`",
+			"spec": "480×320 transparent",
+			"what": "Foreground silhouette 3"
+		},
+		{
+			"id": "ENV-FG",
+			"installed": false,
+			"notes": "Now: none (the temporary set has three)",
+			"path": "assets/game/env/forest/fg_4.png",
+			"section": "P1: scenery, theme `forest`",
+			"spec": "480×320 transparent",
+			"what": "Foreground silhouette 4"
+		},
+		{
+			"id": "TER-TOP",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/terrain/forest/top.png",
+			"section": "P1: scenery, theme `forest`",
+			"spec": "512×96 at native size, seamless horizontally, row 36 = walkable edge",
+			"what": "Platform top band"
+		},
+		{
+			"id": "TER-FACE",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/terrain/forest/face.png",
+			"section": "P1: scenery, theme `forest`",
+			"spec": "256×256 at native size, seamless both ways",
+			"what": "Rock face fill"
+		},
+		{
+			"id": "TER-LEDGE / PRP-PLATFORM",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/terrain/forest/ledge.png",
+			"section": "P1: scenery, theme `forest`",
+			"spec": "seamless horizontal strip (512×48), top row = walkable edge; drawn at slab height + 10 px",
+			"what": "One-way ledge and moving slab strip"
+		},
+		{
+			"id": "ENV-FAR",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery (`assets/art/temp/env/`)",
+			"path": "assets/game/env/falls/far.png",
+			"section": "P1: scenery, theme `falls`",
+			"spec": "1600×960 (master 3200×1920), opaque, scroll 0.06/0.04, seamless horizontally",
+			"what": "Parallax far: sky, sun or moon, distant ridges"
+		},
+		{
+			"id": "ENV-MID",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/env/falls/middle.png",
+			"section": "P1: scenery, theme `falls`",
+			"spec": "1600×800, scroll 0.28/0.14, seamless, transparent above",
+			"what": "Parallax middle: the theme's set pieces"
+		},
+		{
+			"id": "ENV-NEAR",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/env/falls/near.png",
+			"section": "P1: scenery, theme `falls`",
+			"spec": "1600×800, scroll 0.55/0.35, seamless, opaque at the bottom",
+			"what": "Parallax near: dark band behind the platforms"
+		},
+		{
+			"id": "ENV-FG",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery; this theme places 6 foreground sprites, cycling whichever fg files exist",
+			"path": "assets/game/env/falls/fg_1.png",
+			"section": "P1: scenery, theme `falls`",
+			"spec": "480×320 transparent, base at y 200, scroll 1.25; only the top ~120 px shows",
+			"what": "Foreground silhouette 1"
+		},
+		{
+			"id": "ENV-FG",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/env/falls/fg_2.png",
+			"section": "P1: scenery, theme `falls`",
+			"spec": "480×320 transparent",
+			"what": "Foreground silhouette 2"
+		},
+		{
+			"id": "ENV-FG",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/env/falls/fg_3.png",
+			"section": "P1: scenery, theme `falls`",
+			"spec": "480×320 transparent",
+			"what": "Foreground silhouette 3"
+		},
+		{
+			"id": "ENV-FG",
+			"installed": false,
+			"notes": "Now: none (the temporary set has three)",
+			"path": "assets/game/env/falls/fg_4.png",
+			"section": "P1: scenery, theme `falls`",
+			"spec": "480×320 transparent",
+			"what": "Foreground silhouette 4"
+		},
+		{
+			"id": "TER-TOP",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/terrain/falls/top.png",
+			"section": "P1: scenery, theme `falls`",
+			"spec": "512×96 at native size, seamless horizontally, row 36 = walkable edge",
+			"what": "Platform top band"
+		},
+		{
+			"id": "TER-FACE",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/terrain/falls/face.png",
+			"section": "P1: scenery, theme `falls`",
+			"spec": "256×256 at native size, seamless both ways",
+			"what": "Rock face fill"
+		},
+		{
+			"id": "TER-LEDGE / PRP-PLATFORM",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/terrain/falls/ledge.png",
+			"section": "P1: scenery, theme `falls`",
+			"spec": "seamless horizontal strip (512×48), top row = walkable edge; drawn at slab height + 10 px",
+			"what": "One-way ledge and moving slab strip"
+		},
+		{
+			"id": "ENV-FAR",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery (`assets/art/temp/env/`)",
+			"path": "assets/game/env/stone/far.png",
+			"section": "P1: scenery, theme `stone`",
+			"spec": "1600×960 (master 3200×1920), opaque, scroll 0.06/0.04, seamless horizontally",
+			"what": "Parallax far: sky, sun or moon, distant ridges"
+		},
+		{
+			"id": "ENV-MID",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/env/stone/middle.png",
+			"section": "P1: scenery, theme `stone`",
+			"spec": "1600×800, scroll 0.28/0.14, seamless, transparent above",
+			"what": "Parallax middle: the theme's set pieces"
+		},
+		{
+			"id": "ENV-NEAR",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/env/stone/near.png",
+			"section": "P1: scenery, theme `stone`",
+			"spec": "1600×800, scroll 0.55/0.35, seamless, opaque at the bottom",
+			"what": "Parallax near: dark band behind the platforms"
+		},
+		{
+			"id": "ENV-FG",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery; this theme places 7 foreground sprites, cycling whichever fg files exist",
+			"path": "assets/game/env/stone/fg_1.png",
+			"section": "P1: scenery, theme `stone`",
+			"spec": "480×320 transparent, base at y 200, scroll 1.25; only the top ~120 px shows",
+			"what": "Foreground silhouette 1"
+		},
+		{
+			"id": "ENV-FG",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/env/stone/fg_2.png",
+			"section": "P1: scenery, theme `stone`",
+			"spec": "480×320 transparent",
+			"what": "Foreground silhouette 2"
+		},
+		{
+			"id": "ENV-FG",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/env/stone/fg_3.png",
+			"section": "P1: scenery, theme `stone`",
+			"spec": "480×320 transparent",
+			"what": "Foreground silhouette 3"
+		},
+		{
+			"id": "ENV-FG",
+			"installed": false,
+			"notes": "Now: none (the temporary set has three)",
+			"path": "assets/game/env/stone/fg_4.png",
+			"section": "P1: scenery, theme `stone`",
+			"spec": "480×320 transparent",
+			"what": "Foreground silhouette 4"
+		},
+		{
+			"id": "TER-TOP",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/terrain/stone/top.png",
+			"section": "P1: scenery, theme `stone`",
+			"spec": "512×96 at native size, seamless horizontally, row 36 = walkable edge",
+			"what": "Platform top band"
+		},
+		{
+			"id": "TER-FACE",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/terrain/stone/face.png",
+			"section": "P1: scenery, theme `stone`",
+			"spec": "256×256 at native size, seamless both ways",
+			"what": "Rock face fill"
+		},
+		{
+			"id": "TER-LEDGE / PRP-PLATFORM",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/terrain/stone/ledge.png",
+			"section": "P1: scenery, theme `stone`",
+			"spec": "seamless horizontal strip (512×48), top row = walkable edge; drawn at slab height + 10 px",
+			"what": "One-way ledge and moving slab strip"
+		},
+		{
+			"id": "ENV-FAR",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery (`assets/art/temp/env/`)",
+			"path": "assets/game/env/hollow/far.png",
+			"section": "P1: scenery, theme `hollow`",
+			"spec": "1600×960 (master 3200×1920), opaque, scroll 0.06/0.04, seamless horizontally",
+			"what": "Parallax far: sky, sun or moon, distant ridges"
+		},
+		{
+			"id": "ENV-MID",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/env/hollow/middle.png",
+			"section": "P1: scenery, theme `hollow`",
+			"spec": "1600×800, scroll 0.28/0.14, seamless, transparent above",
+			"what": "Parallax middle: the theme's set pieces"
+		},
+		{
+			"id": "ENV-NEAR",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/env/hollow/near.png",
+			"section": "P1: scenery, theme `hollow`",
+			"spec": "1600×800, scroll 0.55/0.35, seamless, opaque at the bottom",
+			"what": "Parallax near: dark band behind the platforms"
+		},
+		{
+			"id": "ENV-FG",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery; this theme places 9 foreground sprites, cycling whichever fg files exist",
+			"path": "assets/game/env/hollow/fg_1.png",
+			"section": "P1: scenery, theme `hollow`",
+			"spec": "480×320 transparent, base at y 200, scroll 1.25; only the top ~120 px shows",
+			"what": "Foreground silhouette 1"
+		},
+		{
+			"id": "ENV-FG",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/env/hollow/fg_2.png",
+			"section": "P1: scenery, theme `hollow`",
+			"spec": "480×320 transparent",
+			"what": "Foreground silhouette 2"
+		},
+		{
+			"id": "ENV-FG",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/env/hollow/fg_3.png",
+			"section": "P1: scenery, theme `hollow`",
+			"spec": "480×320 transparent",
+			"what": "Foreground silhouette 3"
+		},
+		{
+			"id": "ENV-FG",
+			"installed": false,
+			"notes": "Now: none (the temporary set has three)",
+			"path": "assets/game/env/hollow/fg_4.png",
+			"section": "P1: scenery, theme `hollow`",
+			"spec": "480×320 transparent",
+			"what": "Foreground silhouette 4"
+		},
+		{
+			"id": "TER-TOP",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/terrain/hollow/top.png",
+			"section": "P1: scenery, theme `hollow`",
+			"spec": "512×96 at native size, seamless horizontally, row 36 = walkable edge",
+			"what": "Platform top band"
+		},
+		{
+			"id": "TER-FACE",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/terrain/hollow/face.png",
+			"section": "P1: scenery, theme `hollow`",
+			"spec": "256×256 at native size, seamless both ways",
+			"what": "Rock face fill"
+		},
+		{
+			"id": "TER-LEDGE / PRP-PLATFORM",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/terrain/hollow/ledge.png",
+			"section": "P1: scenery, theme `hollow`",
+			"spec": "seamless horizontal strip (512×48), top row = walkable edge; drawn at slab height + 10 px",
+			"what": "One-way ledge and moving slab strip"
+		},
+		{
+			"id": "ENV-FAR",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery (`assets/art/temp/env/`)",
+			"path": "assets/game/env/source/far.png",
+			"section": "P1: scenery, theme `source`",
+			"spec": "1600×960 (master 3200×1920), opaque, scroll 0.06/0.04, seamless horizontally",
+			"what": "Parallax far: sky, sun or moon, distant ridges"
+		},
+		{
+			"id": "ENV-MID",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/env/source/middle.png",
+			"section": "P1: scenery, theme `source`",
+			"spec": "1600×800, scroll 0.28/0.14, seamless, transparent above",
+			"what": "Parallax middle: the theme's set pieces"
+		},
+		{
+			"id": "ENV-NEAR",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/env/source/near.png",
+			"section": "P1: scenery, theme `source`",
+			"spec": "1600×800, scroll 0.55/0.35, seamless, opaque at the bottom",
+			"what": "Parallax near: dark band behind the platforms"
+		},
+		{
+			"id": "ENV-FG",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery; this theme places 6 foreground sprites, cycling whichever fg files exist",
+			"path": "assets/game/env/source/fg_1.png",
+			"section": "P1: scenery, theme `source`",
+			"spec": "480×320 transparent, base at y 200, scroll 1.25; only the top ~120 px shows",
+			"what": "Foreground silhouette 1"
+		},
+		{
+			"id": "ENV-FG",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/env/source/fg_2.png",
+			"section": "P1: scenery, theme `source`",
+			"spec": "480×320 transparent",
+			"what": "Foreground silhouette 2"
+		},
+		{
+			"id": "ENV-FG",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/env/source/fg_3.png",
+			"section": "P1: scenery, theme `source`",
+			"spec": "480×320 transparent",
+			"what": "Foreground silhouette 3"
+		},
+		{
+			"id": "ENV-FG",
+			"installed": false,
+			"notes": "Now: none (the temporary set has three)",
+			"path": "assets/game/env/source/fg_4.png",
+			"section": "P1: scenery, theme `source`",
+			"spec": "480×320 transparent",
+			"what": "Foreground silhouette 4"
+		},
+		{
+			"id": "TER-TOP",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/terrain/source/top.png",
+			"section": "P1: scenery, theme `source`",
+			"spec": "512×96 at native size, seamless horizontally, row 36 = walkable edge",
+			"what": "Platform top band"
+		},
+		{
+			"id": "TER-FACE",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/terrain/source/face.png",
+			"section": "P1: scenery, theme `source`",
+			"spec": "256×256 at native size, seamless both ways",
+			"what": "Rock face fill"
+		},
+		{
+			"id": "TER-LEDGE / PRP-PLATFORM",
+			"installed": false,
+			"notes": "Now: TEMPORARY generated scenery",
+			"path": "assets/game/terrain/source/ledge.png",
+			"section": "P1: scenery, theme `source`",
+			"spec": "seamless horizontal strip (512×48), top row = walkable edge; drawn at slab height + 10 px",
+			"what": "One-way ledge and moving slab strip"
+		},
+		{
+			"id": "UI-DROP",
+			"installed": false,
+			"notes": "Now: TEMPORARY drawn drop (`ui/hud.gd`)",
+			"path": "assets/game/ui/drop_full.png",
+			"section": "P2: UI and fonts",
+			"spec": "32×32, pivot centre",
+			"what": "Health drop, full"
+		},
+		{
+			"id": "UI-DROP",
+			"installed": false,
+			"notes": "Now: TEMPORARY drawn drop (`ui/hud.gd`)",
+			"path": "assets/game/ui/drop_empty.png",
+			"section": "P2: UI and fonts",
+			"spec": "32×32, pivot centre",
+			"what": "Health drop, empty"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: TEMPORARY Sacred Rock scenery drifting (`ui/main_menu.gd`)",
+			"path": "assets/game/ui/title_background.png",
+			"section": "P2: UI and fonts",
+			"spec": "PNG, 16:9 (e.g. 1920×1080), stretched to the view",
+			"what": "Title / main-menu background"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: TEMPORARY title text in the title font (`ui/main_menu.gd`)",
+			"path": "assets/game/ui/logo.png",
+			"section": "P2: UI and fonts",
+			"spec": "PNG RGBA, ≤560 px wide on screen (larger is scaled down)",
+			"what": "Game logo / title lettering on the main menu"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: drawn placeholder / not shown",
+			"path": "assets/game/ui/ability_sword.png",
+			"section": "P2: UI and fonts",
+			"spec": "PNG RGBA",
+			"what": "Ability icon: sword"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: drawn placeholder / not shown",
+			"path": "assets/game/ui/ability_dash.png",
+			"section": "P2: UI and fonts",
+			"spec": "PNG RGBA",
+			"what": "Ability icon: dash"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: drawn placeholder / not shown",
+			"path": "assets/game/ui/ability_leap.png",
+			"section": "P2: UI and fonts",
+			"spec": "PNG RGBA",
+			"what": "Ability icon: leap"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: bundled Nunito (`assets/fonts/Nunito.ttf`)",
+			"path": "assets/game/ui/font.ttf",
+			"section": "P2: UI and fonts",
+			"spec": ".ttf or .otf",
+			"what": "UI body font"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: bundled Cormorant Garamond (`assets/fonts/CormorantGaramond.ttf`)",
+			"path": "assets/game/ui/title_font.ttf",
+			"section": "P2: UI and fonts",
+			"spec": ".ttf or .otf",
+			"what": "UI title font"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: silent; Edge of the Forest: sunlit, hopeful, light percussion, birds far off",
+			"path": "assets/game/audio/music/forest.ogg",
+			"section": "P3: music",
+			"spec": ".ogg (or .wav/.mp3), seamless loop, 60–120 s",
+			"what": "Music loop: forest"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: silent; The Dry Falls: a hot red evening, sparse, dry rattles, a thirsty melody",
+			"path": "assets/game/audio/music/falls.ogg",
+			"section": "P3: music",
+			"spec": ".ogg (or .wav/.mp3), seamless loop, 60–120 s",
+			"what": "Music loop: falls"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: silent; Stone Giants: dusk, slow and monumental, deep drums, ancient",
+			"path": "assets/game/audio/music/stone.ogg",
+			"section": "P3: music",
+			"spec": ".ogg (or .wav/.mp3), seamless loop, 60–120 s",
+			"what": "Music loop: stone"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: silent; The Thorn Hollow: dark and tense, low strings, creaking",
+			"path": "assets/game/audio/music/hollow.ogg",
+			"section": "P3: music",
+			"spec": ".ogg (or .wav/.mp3), seamless loop, 60–120 s",
+			"what": "Music loop: hollow"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: silent; The Sacred Rock: moonlit, reverent, building to release when the water returns",
+			"path": "assets/game/audio/music/source.ogg",
+			"section": "P3: music",
+			"spec": ".ogg (or .wav/.mp3), seamless loop, 60–120 s",
+			"what": "Music loop: source"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: silent; the main menu: quiet, warm, a single hand drum and a voice-like flute",
+			"path": "assets/game/audio/music/title.ogg",
+			"section": "P3: music",
+			"spec": ".ogg (or .wav/.mp3), seamless loop, 60–120 s",
+			"what": "Music loop: title"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: silent",
+			"path": "assets/game/audio/sfx/jump.ogg",
+			"section": "P3: sound effects",
+			"spec": ".ogg (or .wav/.mp3), short and soft",
+			"what": "Sound effect: jump"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: silent",
+			"path": "assets/game/audio/sfx/land.ogg",
+			"section": "P3: sound effects",
+			"spec": ".ogg (or .wav/.mp3), short and soft",
+			"what": "Sound effect: land"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: silent; fires twice per run cycle; keep very soft",
+			"path": "assets/game/audio/sfx/footstep.ogg",
+			"section": "P3: sound effects",
+			"spec": ".ogg (or .wav/.mp3), short and soft",
+			"what": "Sound effect: footstep"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: silent",
+			"path": "assets/game/audio/sfx/slash.ogg",
+			"section": "P3: sound effects",
+			"spec": ".ogg (or .wav/.mp3), short and soft",
+			"what": "Sound effect: slash"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: silent",
+			"path": "assets/game/audio/sfx/hit.ogg",
+			"section": "P3: sound effects",
+			"spec": ".ogg (or .wav/.mp3), short and soft",
+			"what": "Sound effect: hit"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: silent",
+			"path": "assets/game/audio/sfx/dash.ogg",
+			"section": "P3: sound effects",
+			"spec": ".ogg (or .wav/.mp3), short and soft",
+			"what": "Sound effect: dash"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: silent",
+			"path": "assets/game/audio/sfx/leap.ogg",
+			"section": "P3: sound effects",
+			"spec": ".ogg (or .wav/.mp3), short and soft",
+			"what": "Sound effect: leap"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: silent",
+			"path": "assets/game/audio/sfx/hurt.ogg",
+			"section": "P3: sound effects",
+			"spec": ".ogg (or .wav/.mp3), short and soft",
+			"what": "Sound effect: hurt"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: silent",
+			"path": "assets/game/audio/sfx/respawn.ogg",
+			"section": "P3: sound effects",
+			"spec": ".ogg (or .wav/.mp3), short and soft",
+			"what": "Sound effect: respawn"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: silent",
+			"path": "assets/game/audio/sfx/spring.ogg",
+			"section": "P3: sound effects",
+			"spec": ".ogg (or .wav/.mp3), short and soft",
+			"what": "Sound effect: spring"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: silent",
+			"path": "assets/game/audio/sfx/checkpoint.ogg",
+			"section": "P3: sound effects",
+			"spec": ".ogg (or .wav/.mp3), short and soft",
+			"what": "Sound effect: checkpoint"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: silent",
+			"path": "assets/game/audio/sfx/gate_open.ogg",
+			"section": "P3: sound effects",
+			"spec": ".ogg (or .wav/.mp3), short and soft",
+			"what": "Sound effect: gate_open"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: silent; the husk telegraph",
+			"path": "assets/game/audio/sfx/enemy_windup.ogg",
+			"section": "P3: sound effects",
+			"spec": ".ogg (or .wav/.mp3), short and soft",
+			"what": "Sound effect: enemy_windup"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: silent",
+			"path": "assets/game/audio/sfx/enemy_defeated.ogg",
+			"section": "P3: sound effects",
+			"spec": ".ogg (or .wav/.mp3), short and soft",
+			"what": "Sound effect: enemy_defeated"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: silent",
+			"path": "assets/game/audio/sfx/level_exit.ogg",
+			"section": "P3: sound effects",
+			"spec": ".ogg (or .wav/.mp3), short and soft",
+			"what": "Sound effect: level_exit"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: silent",
+			"path": "assets/game/audio/sfx/restore.ogg",
+			"section": "P3: sound effects",
+			"spec": ".ogg (or .wav/.mp3), short and soft",
+			"what": "Sound effect: restore"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: silent; menu cursor",
+			"path": "assets/game/audio/sfx/ui_move.ogg",
+			"section": "P3: sound effects",
+			"spec": ".ogg (or .wav/.mp3), short and soft",
+			"what": "Sound effect: ui_move"
+		},
+		{
+			"id": "—",
+			"installed": false,
+			"notes": "Now: silent; menu confirm",
+			"path": "assets/game/audio/sfx/ui_accept.ogg",
+			"section": "P3: sound effects",
+			"spec": ".ogg (or .wav/.mp3), short and soft",
+			"what": "Sound effect: ui_accept"
+		}
+	],
+	"generated_by": "tools/assets/asset_checklist.gd",
+	"installed": 0,
+	"total": 100
+}

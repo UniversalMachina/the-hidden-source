@@ -2,11 +2,11 @@
 config_version=5
 
 [application]
-config/name="Love Loves — A Holiday Night"
-run/main_scene="res://scenes/main.tscn"
+config/name="The Hidden Source"
+run/main_scene="res://scenes/game.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 config/icon="res://assets/art/v2/icon.png"
-config/description="A holiday adventure for Gerly."
+config/description="A small game of water and stone."
 
 [display]
 window/size/viewport_width=1280

@@ -1,0 +1,7 @@
+A small game of water and stone
+Inspired by the forests, falls and rocks of Gabon
+and the imaginative scope of the Mvett
+
+Temporary timing drawings: rgsdev, Character Prototype Animated (CC0)
+Fonts: Nunito, Cormorant Garamond (SIL Open Font License)
+Made with Godot Engine

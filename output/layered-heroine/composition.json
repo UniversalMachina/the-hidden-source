@@ -1,0 +1,62 @@
+{
+  "method": "Pillow alpha composition of separate PNG assets; no scene image generation",
+  "canvas": [
+    1280,
+    720
+  ],
+  "draw_order": [
+    "far",
+    "middle",
+    "ground",
+    "heroine"
+  ],
+  "sources": [
+    {
+      "path": "assets/art/v10/heroine.png",
+      "sha256": "142836d6f57e211f477b26594e1389c114875ac1c357312ad002840c24422b3d"
+    },
+    {
+      "path": "assets/art/v9/environment/far.png",
+      "sha256": "fcadf2831fd16f7e4ebdeb2ddea19f127b8912a8207a0497e685346c87268353"
+    },
+    {
+      "path": "assets/art/v9/environment/middle.png",
+      "sha256": "6bc8610ce0c12d8b3cedf41819f95d5ec26293af81986bc444d956000589ec09"
+    },
+    {
+      "path": "assets/art/v9/environment/ground.png",
+      "sha256": "8bad760921c7a9f17ecec707a8cb6e3d99e164f3492a28b2742f7b4e8c6042d9"
+    }
+  ],
+  "hero_source_dimensions": [
+    1402,
+    1122
+  ],
+  "hero_source_crop_bounds": [
+    283,
+    11,
+    1123,
+    1107
+  ],
+  "hero_solid_alpha_bounds": [
+    285,
+    13,
+    1121,
+    1105
+  ],
+  "hero_uniform_scale": 0.16483516483516483,
+  "hero_display_size": [
+    138,
+    181
+  ],
+  "hero_top_left": [
+    361,
+    440
+  ],
+  "baseline": 620,
+  "outside_hero_pixels_unchanged": true,
+  "source_hero_file_unchanged": true,
+  "hero_repainted_by_compositor": false,
+  "animation": false,
+  "audio": false
+}
