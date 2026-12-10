@@ -84,6 +84,10 @@ The visual reference board and personal photographs described in the brief were 
 | assets/art/props/fern.png | 320×240 RGBA | Independent foreground foliage | Normalized original prop12 | Ready |
 | assets/art/icon.png / icon.ico | 256×256 PNG; ICO16–256px | Application mark | Original generated star, normalized/conversion | Ready |
 
+## V6 motion reference
+
+The reference-based run study uses rgsdev's **Character Prototype Animated**, published under CC0. Original listing: https://opengameart.org/content/character-prototype-animated ; author listing: https://rgsdev.itch.io/character-prototype-animated-cc0 . The archive license, saved listing evidence, original eight run PNGs, preview GIF, timing and common-crop mapping are retained in `assets/references/rgsdev-character-prototype/`. The author's preview exposes each frame for100ms (800ms cycle); the PNG alpha silhouettes match that GIF's order. V6 inherits this motion reference and timing, not third-party character appearance. Appearance replacement is generated with the built-in image tool and must be reviewed against the reference. CC0 removes a mandatory credit requirement, but author credit is retained here.
+
 ## Production import contract
 
 - Player: transparent 192×192 normalized frames; root pivot `(96, 176)` at the feet. Display sprite scale around 0.5.

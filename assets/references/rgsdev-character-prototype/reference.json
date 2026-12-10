@@ -1,0 +1,51 @@
+{
+  "author": "rgsdev",
+  "license": "CC0-1.0",
+  "source_page": "https://opengameart.org/content/character-prototype-animated",
+  "author_page": "https://rgsdev.itch.io/character-prototype-animated-cc0",
+  "archive_sha256": "238b01454ab665e15edd790582f44871100e47cdb35c2e360019b24f389268a6",
+  "guide_size": [
+    2048,
+    1024
+  ],
+  "guide_cells": [
+    512,
+    512
+  ],
+  "guide_columns": 4,
+  "guide_rows": 2,
+  "source_crop": [
+    160,
+    170,
+    360,
+    380
+  ],
+  "source_scale": 2,
+  "within_cell_offset": [
+    56,
+    46
+  ],
+  "frame_order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "durations_ms": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100
+  ],
+  "source_ground_y": 360,
+  "guide_ground_y": 426,
+  "note": "GIF timing verified; all PNGs use the same crop/scale/translation. No per-pose alignment."
+}

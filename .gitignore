@@ -3,5 +3,6 @@ tools/godot/
 tools/export/
 tools/*.zip
 build/
+assets/references/**/source.zip
 *.tmp
 __pycache__/

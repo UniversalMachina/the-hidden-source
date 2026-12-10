@@ -1,0 +1,158 @@
+{
+  "reference_size": [
+    2048,
+    1024
+  ],
+  "replacement_size": [
+    1774,
+    887
+  ],
+  "requested_to_actual_ratio": 0.8662109375,
+  "guide_to_output_scale": 0.5,
+  "candidate_to_output_scale": 0.5772266065388951,
+  "per_frame_transforms": false,
+  "output_translation": [
+    0,
+    0
+  ],
+  "durations_ms": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100
+  ],
+  "frames": [
+    {
+      "frame": 0,
+      "alpha_bbox": [
+        57,
+        38,
+        190,
+        219
+      ],
+      "sole_y": 219,
+      "nominal_guide_floor_y": 213,
+      "upper_skin_median_rgb": [
+        168.0,
+        103.0,
+        68.0
+      ]
+    },
+    {
+      "frame": 1,
+      "alpha_bbox": [
+        75,
+        39,
+        174,
+        218
+      ],
+      "sole_y": 218,
+      "nominal_guide_floor_y": 213,
+      "upper_skin_median_rgb": [
+        164.0,
+        99.0,
+        65.0
+      ]
+    },
+    {
+      "frame": 2,
+      "alpha_bbox": [
+        70,
+        35,
+        176,
+        218
+      ],
+      "sole_y": 218,
+      "nominal_guide_floor_y": 213,
+      "upper_skin_median_rgb": [
+        165.0,
+        99.0,
+        66.0
+      ]
+    },
+    {
+      "frame": 3,
+      "alpha_bbox": [
+        56,
+        35,
+        203,
+        197
+      ],
+      "sole_y": 197,
+      "nominal_guide_floor_y": 213,
+      "upper_skin_median_rgb": [
+        161.0,
+        99.0,
+        66.0
+      ]
+    },
+    {
+      "frame": 4,
+      "alpha_bbox": [
+        60,
+        39,
+        196,
+        219
+      ],
+      "sole_y": 219,
+      "nominal_guide_floor_y": 213,
+      "upper_skin_median_rgb": [
+        169.0,
+        103.0,
+        68.0
+      ]
+    },
+    {
+      "frame": 5,
+      "alpha_bbox": [
+        74,
+        42,
+        176,
+        219
+      ],
+      "sole_y": 219,
+      "nominal_guide_floor_y": 213,
+      "upper_skin_median_rgb": [
+        165.0,
+        99.0,
+        66.0
+      ]
+    },
+    {
+      "frame": 6,
+      "alpha_bbox": [
+        70,
+        36,
+        174,
+        219
+      ],
+      "sole_y": 219,
+      "nominal_guide_floor_y": 213,
+      "upper_skin_median_rgb": [
+        165.0,
+        101.0,
+        68.0
+      ]
+    },
+    {
+      "frame": 7,
+      "alpha_bbox": [
+        53,
+        36,
+        204,
+        195
+      ],
+      "sole_y": 195,
+      "nominal_guide_floor_y": 213,
+      "upper_skin_median_rgb": [
+        163.0,
+        100.0,
+        67.0
+      ]
+    }
+  ]
+}

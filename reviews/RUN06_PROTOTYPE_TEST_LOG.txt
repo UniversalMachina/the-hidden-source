@@ -1,0 +1,27 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS: V6 artwork contract loads from actual generated assets
+PASS: Whole-body atlas contains eight 256px cells in a 4x2 grid
+PASS: Every reference pose is retained in original order
+PASS: Metadata preserves all eight 100ms source exposures and the 800ms cycle
+PASS: Whole-image pivot follows the source guide at unchanged display scale
+PASS: Hero baseline accounts for the terrain artwork's five-pixel top margin
+PASS: Standalone scene has no HUD, title, audio, or body-part nodes
+PASS: Only the new complete character atlas and environment textures are loaded
+PASS: Hero is rendered once between ground and foreground
+PASS: Hero drawing performs exactly one whole-cell texture draw
+PASS: All eight source rectangles select complete, distinct atlas cells
+PASS: Frame boundaries and repeated 800ms loop seams preserve exact source order
+PASS: Every source drawing receives exactly 100 one-millisecond samples per loop
+PASS: At30/60/120Hz every pose receives its complete100ms exposure without dropped drawings
+PASS: Actual fixed-step simulation exposes every reference drawing in order
+PASS: Cruise250px/s travels200px in the preserved800ms cycle
+PASS: Hero and camera share continuous interpolation without relative screen jitter
+PASS: Manual braking parks on the designated contact pose
+PASS: Parked preview neither drifts nor advances the run clock
+PASS: Manual reversal mirrors the entire drawing and reaches cruise speed
+PASS: Parallax layers retain matching repeat edges and the agreed depth ratios
+PASS: Actual input dispatch takes control of the demonstration
+PASS: Releasing actual manual input stops the preview
+PASS: R restores sustained reference-timed running
+REFERENCE_RUN_RESULT: 24 checks, 0 failures

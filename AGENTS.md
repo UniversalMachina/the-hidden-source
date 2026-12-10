@@ -2,6 +2,8 @@
 
 ## Follow-up implementation
 
+The user has now authorized a reference-based character replacement. V6 uses the actual8-pose rgsdev CC0 run sequence and its published100ms-per-pose timing; source evidence is in `assets/references/rgsdev-character-prototype/`. Preserve every pose and its timing rather than inventing or dropping gait frames. Use `assets/art/v6/`, `scenes/reference_run_prototype.tscn`, and `reviews/RUN06_AUDIT.md` for the latest study. The source is10 drawings/sec; do not imply that preserving it creates high-frame-rate animation. Appearance correspondence is approximate, with a single shared boot registration offset. World travel speed is a chosen demo setting, not supplied by the reference.
+
 The user explicitly rejected the v4 cutout rig: it looks like a stiff puppet, and they want a hand-drawn effect. Do not continue the skeletal/cutout rig approach or treat its technical test passes as art approval. The new direction is individually drawn full-body animation frames with expressive poses, drawn squash/stretch and flowing hair/cape. No rotating separate body parts, procedural bone animation, geometry tweening or crossfaded ghost poses. Preserve stable colors and identity across the drawn sequence. V4 files remain historical rejected references; the full game still uses prior assets.
 
 ## Current user request (10 December 2026)

@@ -1,0 +1,19 @@
+{
+  "url": "https://opengameart.org/sites/default/files/run-empty.gif",
+  "size": [
+    512,
+    512
+  ],
+  "frame_count": 8,
+  "durations_ms": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100
+  ],
+  "cycle_ms": 800
+}

@@ -1,0 +1,254 @@
+[
+  {
+    "file": "assets/art/v6/run/candidate_00.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v6/run/candidate_01.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v6/run/candidate_02.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v6/run/candidate_03.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v6/run/candidate_04.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v6/run/candidate_05.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v6/run/candidate_06.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v6/run/candidate_07.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v6/run/candidate_loop_100ms.gif",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "P",
+    "frames": 8
+  },
+  {
+    "file": "assets/art/v6/run/frame_00.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v6/run/frame_01.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v6/run/frame_02.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v6/run/frame_03.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v6/run/frame_04.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v6/run/frame_05.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v6/run/frame_06.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v6/run/frame_07.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v6/run/loop_100ms.gif",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "P",
+    "frames": 8
+  },
+  {
+    "file": "assets/art/v6/run/loop_enlarged_100ms.gif",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "P",
+    "frames": 8
+  },
+  {
+    "file": "assets/art/v6/run/reference_comparison.jpg",
+    "size": [
+      1024,
+      1128
+    ],
+    "mode": "RGB",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v6/run/reference_comparison_after.jpg",
+    "size": [
+      1024,
+      1128
+    ],
+    "mode": "RGB",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v6/run/reference_comparison_before.jpg",
+    "size": [
+      1024,
+      1128
+    ],
+    "mode": "RGB",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v6/run/reference_overlay.jpg",
+    "size": [
+      1024,
+      564
+    ],
+    "mode": "RGB",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v6/run/reference_overlay_after.jpg",
+    "size": [
+      1024,
+      564
+    ],
+    "mode": "RGB",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v6/run/reference_overlay_before.jpg",
+    "size": [
+      1024,
+      564
+    ],
+    "mode": "RGB",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v6/run_sheet.png",
+    "size": [
+      1024,
+      512
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v6/source/candidate_scaled.png",
+    "size": [
+      1024,
+      512
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v6/source/replacement_candidate.png",
+    "size": [
+      1774,
+      887
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  }
+]

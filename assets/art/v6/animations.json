@@ -1,0 +1,41 @@
+{
+  "texture": "res://assets/art/v6/run_sheet.png",
+  "columns": 4,
+  "rows": 2,
+  "frame_size": [
+    256,
+    256
+  ],
+  "feet_pivot": [
+    128,
+    213
+  ],
+  "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "durations_ms": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100
+  ],
+  "fps": 10,
+  "loop": true,
+  "stride_px_per_cycle": 200,
+  "display_scale": 1.0,
+  "status": "reference_replacement_demo_independently_verified_user_review_pending",
+  "motion_reference": "rgsdev Character Prototype Animated, CC0-1.0",
+  "reference_timing": "Original GIF8frames\u00d7100ms=800ms",
+  "registration": "One global1774\u21921024scale then shared y\u22125px; no per-frame transforms"
+}

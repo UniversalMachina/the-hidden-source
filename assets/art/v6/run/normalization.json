@@ -1,0 +1,112 @@
+{
+  "reference_size": [
+    2048,
+    1024
+  ],
+  "raw_replacement_size": [
+    1774,
+    887
+  ],
+  "guide_to_output_scale": 0.5,
+  "replacement_to_output_scale": 0.5772266065388951,
+  "shared_translation": [
+    0,
+    -5
+  ],
+  "per_frame_transforms": false,
+  "frames": [
+    {
+      "frame": 0,
+      "alpha_bbox": [
+        57,
+        33,
+        190,
+        214
+      ],
+      "sole_y": 214,
+      "clearance_from_213": -1
+    },
+    {
+      "frame": 1,
+      "alpha_bbox": [
+        75,
+        34,
+        174,
+        213
+      ],
+      "sole_y": 213,
+      "clearance_from_213": 0
+    },
+    {
+      "frame": 2,
+      "alpha_bbox": [
+        70,
+        30,
+        176,
+        213
+      ],
+      "sole_y": 213,
+      "clearance_from_213": 0
+    },
+    {
+      "frame": 3,
+      "alpha_bbox": [
+        56,
+        30,
+        203,
+        192
+      ],
+      "sole_y": 192,
+      "clearance_from_213": 21
+    },
+    {
+      "frame": 4,
+      "alpha_bbox": [
+        60,
+        34,
+        196,
+        214
+      ],
+      "sole_y": 214,
+      "clearance_from_213": -1
+    },
+    {
+      "frame": 5,
+      "alpha_bbox": [
+        74,
+        37,
+        176,
+        214
+      ],
+      "sole_y": 214,
+      "clearance_from_213": -1
+    },
+    {
+      "frame": 6,
+      "alpha_bbox": [
+        70,
+        31,
+        174,
+        214
+      ],
+      "sole_y": 214,
+      "clearance_from_213": -1
+    },
+    {
+      "frame": 7,
+      "alpha_bbox": [
+        53,
+        31,
+        204,
+        190
+      ],
+      "sole_y": 190,
+      "clearance_from_213": 23
+    }
+  ],
+  "limitations": [
+    "Pose correspondence is approximate, not pixel-exact.",
+    "Flight feet have somewhat greater clearance than template after common ground correction.",
+    "Far hands retain grey shadow/glove-like color from guide; documented P2."
+  ]
+}
