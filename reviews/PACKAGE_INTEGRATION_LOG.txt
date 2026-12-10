@@ -1,0 +1,29 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS: launch enters platformer directly
+PASS: new installation defaults silent
+PASS: muted music stream never starts
+PASS: minimal HUD contains only indicators and contextual prompt
+PASS: new game clears stars
+PASS: actual pickup overlap collects star
+PASS: pickup cannot be counted twice
+PASS: pickup persists to disk
+PASS: actual checkpoint overlap activates checkpoint
+PASS: fall restores checkpoint
+PASS: fall retains collected stars
+PASS: exit stays closed below star requirement
+PASS: continue restores checkpoint and star
+PASS: attack range resolves enemy defeat
+PASS: pause freezes gameplay
+PASS: resume returns control
+PASS: scripted progression transition 0
+PASS: scripted progression transition 1
+PASS: scripted progression transition 2
+PASS: ending flag persisted
+PASS: completed journey has replay action
+PASS: replay starts clean journey
+PASS: corrupt save recovers safely
+PASS: out of range save rejected
+PASS: atomic repeated save replacement succeeds on Windows
+PASS: muted settings persist
+INTEGRATION: 26 checks, 0 failures. Teleported interactions are integration checks, not a full playthrough.

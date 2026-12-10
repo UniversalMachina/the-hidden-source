@@ -19,6 +19,9 @@ func _ready() -> void:
 	collision_mask = 0
 	sync_to_physics = true
 	_collider = CollisionShape2D.new()
+	# Match elevated static ledges: a passing platform must not block a jump from below.
+	_collider.one_way_collision = true
+	_collider.one_way_collision_margin = 8.0
 	add_child(_collider)
 	_update_shape()
 

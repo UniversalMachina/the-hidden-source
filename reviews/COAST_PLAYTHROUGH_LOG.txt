@@ -1,0 +1,68 @@
+WorkerThreadPool: 32 threads, 9 max low-priority.
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+Unrecognized output string "misc2" in mapping:
+030000000d0f00000202000000000000,Horipad O Nintendo Switch 2 Controller,a:b1,b:b0,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b4,leftstick:b10,lefttrigger:b6,leftx:a0,lefty:a1,misc1:b13,misc2:b14,rightshoulder:b5,rightstick:b11,righttrigger:b7,rightx:a2,righty:a3,start:b9,x:b3,y:b2,platform:Windows,
+Unrecognized output string "misc2" in mapping:
+030000000d0f00009601000000000000,Horipad Steam,a:b0,b:b1,back:b10,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b6,leftstick:b13,lefttrigger:b8,leftx:a0,lefty:a1,misc2:b2,paddle1:b5,paddle2:b15,paddle3:b18,paddle4:b19,rightshoulder:b7,rightstick:b14,righttrigger:b9,rightx:a3,righty:a4,start:b11,x:b3,y:b4,platform:Windows,
+Unrecognized output string "misc2" in mapping:
+030000007e0500006920000000000000,Nintendo Switch 2 Pro Controller,a:b0,b:b1,back:b14,dpdown:b8,dpleft:b10,dpright:b9,dpup:b11,guide:b16,leftshoulder:b12,leftstick:b15,lefttrigger:b13,leftx:a0,lefty:a1~,misc1:b17,misc2:b20,paddle1:b18,paddle2:b19,rightshoulder:b4,rightstick:b7,righttrigger:b5,rightx:a2,righty:a3~,start:b6,x:b2,y:b3,platform:Windows,
+Using "default" pen tablet driver...
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+CORE API HASH: 937899573
+EDITOR API HASH: 1777164193
+Loading resource: res://tests/coast_playthrough.gd
+SceneTreeFTI: traversal method DEFAULT
+Loaded system CA certificates
+Loading resource: res://scenes/main.tscn
+Loading resource: res://scripts/main.gd
+Loading resource: res://assets/fonts/CormorantGaramond.ttf
+Loading resource: res://.godot/imported/CormorantGaramond.ttf-ef187c01d4e95759c1f8e784f7be8ef3.fontdata
+Loading resource: res://assets/fonts/Nunito.ttf
+Loading resource: res://.godot/imported/Nunito.ttf-9a0d659c7c014361f3d844547f0a9ee8.fontdata
+Loading resource: res://assets/art/props/enemy_puff.png
+Loading resource: res://.godot/imported/enemy_puff.png-53b6b864e9ad5d8625ae20bac5af0239.ctex
+Loading resource: res://assets/art/hero_sheet.png
+Loading resource: res://.godot/imported/hero_sheet.png-fdde1460acf5e17c53be249b7b99001d.ctex
+Loading resource: res://assets/art/backgrounds/coast.png
+Loading resource: res://.godot/imported/coast.png-4efb21c89af1d2aba0cc7057d66a736a.ctex
+Loading resource: res://assets/art/props/platform_coast.png
+Loading resource: res://.godot/imported/platform_coast.png-5ed0e4a30700f9bd44afe47adf9b4118.ctex
+Loading resource: res://assets/art/props/palm.png
+Loading resource: res://.godot/imported/palm.png-1b3ac919eb4962abbe301e4e50fa6d81.ctex
+Loading resource: res://assets/art/props/lantern.png
+Loading resource: res://.godot/imported/lantern.png-befc7e59797767471f072853bc6cff9b.ctex
+Loading resource: res://assets/art/props/star.png
+Loading resource: res://.godot/imported/star.png-e297a15cc70d8945dfd8218bd91e5887.ctex
+Loading resource: res://assets/art/props/chocolate.png
+Loading resource: res://.godot/imported/chocolate.png-eac964eb121f17d1c1cb94c7e22fa0d5.ctex
+Loading resource: res://assets/art/props/flower.png
+Loading resource: res://.godot/imported/flower.png-cf7bd6049dadc244791d288d72f08ba3.ctex
+Loading resource: res://assets/art/props/fern.png
+Loading resource: res://.godot/imported/fern.png-f8115f99a3f63a6e44cc629785173b1b.ctex
+ROUTE: at (642.6672, 509.9253) stars=1 health=3
+ROUTE: at (1392.96, 609.9252) stars=2 health=3
+ROUTE: at (1663.087, 509.9253) stars=2 health=3
+ROUTE: at (1998.797, 419.9253) stars=3 health=3
+ROUTE: at (2842.345, 519.9252) stars=3 health=3
+ROUTE: at (3160.094, 429.9253) stars=4 health=3
+ROUTE: at (3747.178, 609.9252) stars=4 health=3
+ROUTE: at (3999.801, 504.9253) stars=4 health=3
+ROUTE: at (4391.216, 399.9253) stars=5 health=3
+ROUTE: at (5199.837, 609.9252) stars=5 health=3
+ROUTE: at (5538.341, 504.9253) stars=6 health=3
+ROUTE: at (6686.42, 509.9253) stars=6 health=3
+ROUTE: at (7449.034, 509.9253) stars=6 health=3
+PASS: Actual input reaches coastal exit
+PASS: Actual input collects at least six restoration stars
+PASS: Actual traversal activates the second checkpoint
+MEASURE: automated_route_seconds=32.4 wall_seconds=32.457 stars=7 gifts=7 respawns=0
+Loading resource: res://assets/art/props/fiance.png
+Loading resource: res://.godot/imported/fiance.png-dc52e403288357bcc35e1503c63ec110.ctex
+PASS: Exit interaction advances actual progression
+COAST_RESULT: PASS failures=0
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"

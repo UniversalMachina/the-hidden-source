@@ -9,3 +9,9 @@ Player API: signals `attack_requested(origin:Vector2, direction:float)`, `damage
 Save is a versioned ConfigFile under `user://progress.cfg`, with bounded level, collected IDs and checkpoint coordinates. Settings separate from progression. New game clears progress, settings persist. Quit saves; transitions save; checkpoints and pickups save. Input is configured at runtime in one place. Controller mapping A jump, X attack, B/RB dash, Y interact, Start pause.
 
 Tests use real Godot headless runtime for parse, physics and progression state; native rendered captures inspect actual presentation. Separate independent reviewer inspects sources, evidence and package. Export embeds resources in PCK alongside executable; recipient needs no development dependencies. Tool downloads remain outside release.
+
+## V2 implementation update
+
+The latest user direction removes the title screen: startup resumes directly into gameplay. HUD is three small health marks and a star count, with brief contextual interaction text. Instructions and audio controls live in Pause. Music and effects default to zero and muted streams are not started. Active artwork is exclusively `assets/art/v2/`; prior art remains source history. Hero atlas is 6×4 cells with eight run frames and a common feet pivot. Elevated platforms are one-way to avoid underside snags. Cinematic movement uses an explicit animation override.
+
+Three authored levels total 69,000 world pixels, each with 12 stars/10 required. The chapel has three final lantern interactions, and the ending credits provide replay. QA save paths are injectable and use dedicated filenames. Diagnostic flags suppress writes before initial startup. All post-redesign execution is headless with Dummy audio per the user instruction; native rendered v2 validation is deferred, not approved.

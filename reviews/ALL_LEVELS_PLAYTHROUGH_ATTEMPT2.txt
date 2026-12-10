@@ -1,0 +1,26 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+ROUTE level=0 segment=0 pos=(1348.961, 609.9252) stars=2 health=3
+ROUTE level=0 segment=1 pos=(2438.635, 609.9252) stars=3 health=2
+ROUTE level=0 segment=2 pos=(3778.511, 609.9252) stars=4 health=3
+ROUTE level=0 segment=3 pos=(5184.273, 609.9252) stars=5 health=3
+ROUTE level=0 segment=4 pos=(6336.693, 609.9252) stars=6 health=3
+ROUTE level=0 segment=5 pos=(8496.086, 609.9252) stars=8 health=3
+ROUTE level=0 segment=6 pos=(10199.09, 609.9252) stars=8 health=3
+ROUTE level=0 segment=7 pos=(11994.97, 609.9252) stars=9 health=3
+ROUTE level=0 segment=8 pos=(13697.98, 609.9252) stars=9 health=3
+ROUTE level=0 segment=9 pos=(15499.48, 609.9252) stars=10 health=3
+ROUTE level=0 segment=10 pos=(17093.76, 609.9252) stars=10 health=3
+ROUTE level=0 segment=11 pos=(18898.04, 609.9252) stars=11 health=3
+ROUTE level=0 segment=12 pos=(20698.14, 609.9252) stars=11 health=3
+ROUTE level=0 segment=13 pos=(21763.1, 279.9253) stars=12 health=3
+PLATFORMS_VISITED level=0 count=38
+PASS: Actual input reaches level 0 exit through authored upper platforms
+PASS: Level 0 naturally collected enough stars
+LEVEL_MEASURE index=0 simulation_seconds=96.65 stars=12 respawns=0 checkpoint=7
+PASS: Actual E input advances level 0
+ROUTE level=1 segment=0 pos=(1726.254, 609.9252) stars=1 health=3
+ROUTE level=1 segment=1 pos=(3393.762, 609.9252) stars=2 health=3
+ROUTE_TIMEOUT target=5075.0 actual=(1253.959, 609.9252) floor=true
+FAIL: Actual input reaches level 1 exit through authored upper platforms
+ALL_LEVELS_RESULT: FAIL at level=1 tick=7512 respawns=2

@@ -1,0 +1,60 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+ROUTE level=0 segment=0 pos=(1348.961, 609.9252) stars=2 health=3
+ROUTE level=0 segment=1 pos=(2438.635, 609.9252) stars=3 health=2
+ROUTE level=0 segment=2 pos=(3778.511, 609.9252) stars=4 health=3
+ROUTE level=0 segment=3 pos=(5184.273, 609.9252) stars=5 health=3
+ROUTE level=0 segment=4 pos=(6336.693, 609.9252) stars=6 health=3
+ROUTE level=0 segment=5 pos=(8496.086, 609.9252) stars=8 health=3
+ROUTE level=0 segment=6 pos=(10199.09, 609.9252) stars=8 health=3
+ROUTE level=0 segment=7 pos=(11994.97, 609.9252) stars=9 health=3
+ROUTE level=0 segment=8 pos=(13697.98, 609.9252) stars=9 health=3
+ROUTE level=0 segment=9 pos=(15499.48, 609.9252) stars=10 health=3
+ROUTE level=0 segment=10 pos=(17093.76, 609.9252) stars=10 health=3
+ROUTE level=0 segment=11 pos=(18898.04, 609.9252) stars=11 health=3
+ROUTE level=0 segment=12 pos=(20698.14, 609.9252) stars=11 health=3
+ROUTE level=0 segment=13 pos=(21763.1, 279.9253) stars=12 health=3
+PLATFORMS_VISITED level=0 count=38
+PASS: Actual input reaches level 0 exit through authored upper platforms
+PASS: Level 0 naturally collected enough stars
+LEVEL_MEASURE index=0 simulation_seconds=96.65 stars=12 respawns=0 checkpoint=7
+PASS: Actual E input advances level 0
+ROUTE level=1 segment=0 pos=(1726.254, 609.9252) stars=1 health=3
+ROUTE level=1 segment=1 pos=(3393.762, 609.9252) stars=2 health=3
+ROUTE level=1 segment=2 pos=(5094.957, 609.9252) stars=3 health=3
+ROUTE level=1 segment=3 pos=(6795.212, 609.9252) stars=4 health=3
+ROUTE level=1 segment=4 pos=(8494.244, 609.9252) stars=4 health=3
+ROUTE level=1 segment=5 pos=(10306.27, 609.9252) stars=5 health=3
+ROUTE level=1 segment=6 pos=(12094.9, 609.9252) stars=6 health=3
+ROUTE level=1 segment=7 pos=(13911.48, 609.9252) stars=7 health=3
+ROUTE level=1 segment=8 pos=(15699.23, 609.9252) stars=8 health=3
+ROUTE level=1 segment=9 pos=(17495.18, 609.9252) stars=9 health=3
+ROUTE level=1 segment=10 pos=(19298.73, 609.9252) stars=10 health=3
+ROUTE level=1 segment=11 pos=(21094.76, 609.9252) stars=10 health=3
+ROUTE level=1 segment=12 pos=(22898.32, 609.9252) stars=11 health=3
+ROUTE level=1 segment=13 pos=(23635.51, 399.9253) stars=12 health=3
+PLATFORMS_VISITED level=1 count=35
+PASS: Actual input reaches level 1 exit through authored upper platforms
+PASS: Level 1 naturally collected enough stars
+LEVEL_MEASURE index=1 simulation_seconds=101.616666666667 stars=12 respawns=0 checkpoint=4
+PASS: Actual E input advances level 1
+ROUTE level=2 segment=0 pos=(1794.463, 609.9252) stars=1 health=3
+ROUTE level=2 segment=1 pos=(3498.721, 609.9252) stars=2 health=3
+ROUTE level=2 segment=2 pos=(5194.457, 609.9252) stars=3 health=3
+ROUTE level=2 segment=3 pos=(6893.837, 609.9252) stars=4 health=3
+ROUTE level=2 segment=4 pos=(8595.472, 609.9252) stars=5 health=3
+ROUTE level=2 segment=5 pos=(10293.81, 609.9252) stars=6 health=3
+ROUTE level=2 segment=6 pos=(11994.94, 609.9252) stars=7 health=3
+ROUTE level=2 segment=7 pos=(13699.11, 609.9252) stars=8 health=3
+ROUTE level=2 segment=8 pos=(15394.78, 609.9252) stars=9 health=3
+ROUTE level=2 segment=9 pos=(17099.05, 609.9252) stars=10 health=3
+ROUTE level=2 segment=10 pos=(18794.95, 609.9252) stars=10 health=3
+ROUTE level=2 segment=11 pos=(20499.33, 609.9252) stars=11 health=3
+ROUTE level=2 segment=12 pos=(22238.81, 409.9253) stars=12 health=3
+PLATFORMS_VISITED level=2 count=34
+PASS: Actual input reaches level 2 exit through authored upper platforms
+PASS: Level 2 naturally collected enough stars
+PASS: Actual E input lights all three chapel lanterns
+LEVEL_MEASURE index=2 simulation_seconds=98.1666666666667 stars=12 respawns=0 checkpoint=6
+PASS: Actual E input advances level 2
+ALL_LEVELS_RESULT: PASS simulation_seconds=297.166666666667 wall_seconds=7.59 respawns=0

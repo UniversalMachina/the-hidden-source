@@ -289,7 +289,8 @@ func _process(delta: float) -> void:
 					pass
 				save_progress()
 		for i in data.checkpoints.size():
-			if player.position.distance_to(data.checkpoints[i]) < 60 and int(progress.checkpoint) != i:
+			var checkpoint_delta: Vector2 = player.position - data.checkpoints[i]
+			if absf(checkpoint_delta.x) < 60 and checkpoint_delta.y >= -380 and checkpoint_delta.y <= 15 and int(progress.checkpoint) != i:
 				progress.checkpoint = i
 				player.checkpoint = data.checkpoints[i]
 				player.health = 3
@@ -394,7 +395,7 @@ func resume_game() -> void:
 func show_settings(from_pause: bool) -> void:
 	clear_ui()
 	panel(screen, Rect2(260, 65, 760, 590))
-	label_at(screen, "Make yourself at home", Rect2(310, 88, 660, 64), 45, true)
+	label_at(screen, "Settings", Rect2(310, 88, 660, 64), 45, true)
 	var row = 185
 	for key in ["music", "effects"]:
 		label_at(screen, key.capitalize(), Rect2(310, row, 180, 40), 23)
@@ -432,7 +433,7 @@ func show_finale() -> void:
 func finale_message() -> void:
 	panel(screen, Rect2(65, 160, 590, 465), 0.94)
 	label_at(screen, "Gerly, happy anniversary.", Rect2(100, 183, 530, 60), 39, true)
-	var message = label_at(screen, "Thank you for the love we share.\n\nMay God guide our steps, keep us gentle with one another, and fill the life we are building with grace.\n\nI am grateful for you, and excited for our marriage.\n\nWith all my love.", Rect2(100, 260, 515, 225), 20)
+	var message = label_at(screen, "Thank you for the love we share.\nMay God guide our steps and fill our life with grace.\n\nI am grateful for you, and excited for our marriage.\n\nWith all my love.", Rect2(100, 260, 515, 225), 20)
 	message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	message.custom_minimum_size = Vector2.ZERO
 	message.size = Vector2(515, 225)
@@ -483,17 +484,27 @@ func smoke_test() -> void:
 		progress.checkpoint = -1
 		start_level(i)
 		await get_tree().physics_frame
-		assert(player != null)
-		assert(pickups.size() >= 6)
-		assert(data.platforms.size() >= 10)
+		if player == null or pickups.size() < 6 or data.platforms.size() < 10:
+			push_error("SMOKE_FAIL: level construction")
+			get_tree().quit(1)
+			return
 		print("SMOKE level ", i, " loaded; platforms=", data.platforms.size(), " pickups=", pickups.size())
 	show_pause()
-	assert(get_tree().paused)
+	if not get_tree().paused:
+		push_error("SMOKE_FAIL: pause")
+		get_tree().quit(1)
+		return
 	resume_game()
-	assert(not get_tree().paused)
+	if get_tree().paused:
+		push_error("SMOKE_FAIL: resume")
+		get_tree().quit(1)
+		return
 	show_finale()
 	await get_tree().process_frame
-	assert(progress.finished)
+	if not progress.finished:
+		push_error("SMOKE_FAIL: ending")
+		get_tree().quit(1)
+		return
 	show_credits()
 	print("SMOKE_PASS: construction, pause/resume, finale, credits")
 	get_tree().quit()

@@ -1,0 +1,6 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+SMOKE level 0 loaded; platforms=52 pickups=27
+SMOKE level 1 loaded; platforms=49 pickups=22
+SMOKE level 2 loaded; platforms=47 pickups=21
+SMOKE_PASS: construction, pause/resume, finale, credits

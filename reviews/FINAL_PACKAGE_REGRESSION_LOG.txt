@@ -1,0 +1,10 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS: physical-key event maps D to movement
+PASS: moth body-center contact applies damage
+PASS: disabled cinematic walking animation survives physics
+PASS: cinematic arrival maintains victory animation
+PASS: finished flag really persists to disk
+PASS: finished-save relaunch resumes ending
+PASS: relaunch replay clears saved ending and returns to play
+REVIEWER REGRESSION: 7 checks, 0 failures
