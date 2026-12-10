@@ -1,0 +1,18 @@
+{
+  "status": "generated_normalized_static_review_pending",
+  "texture": "res://assets/art/v2/hero_sheet.png",
+  "frame_size": [192, 192], "columns": 6, "rows": 4,
+  "feet_pivot": [96, 176], "display_scale": 0.51,
+  "animations": {
+    "idle": {"frames": [0, 1, 23, 22], "fps": 2, "loop": true},
+    "run": {"frames": [2, 3, 4, 5, 6, 7, 8, 9], "fps": 14, "loop": true},
+    "jump": {"frames": [10], "fps": 1, "loop": false},
+    "fall": {"frames": [11], "fps": 1, "loop": false},
+    "land": {"frames": [12], "fps": 8, "loop": false},
+    "double_jump": {"frames": [13], "fps": 1, "loop": false},
+    "dash": {"frames": [14], "fps": 1, "loop": false},
+    "attack": {"frames": [15, 16, 17], "fps": 12, "loop": false},
+    "hurt": {"frames": [18], "fps": 1, "loop": false},
+    "victory": {"frames": [19, 20, 21], "fps": 3, "loop": true}
+  }
+}

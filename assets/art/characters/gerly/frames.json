@@ -1,0 +1,289 @@
+{
+  "source": "assets\\art\\source\\hero_source.png",
+  "source_size": [
+    1254,
+    1254
+  ],
+  "cell_size": [
+    192,
+    192
+  ],
+  "pivot": [
+    96,
+    176
+  ],
+  "frames": [
+    {
+      "name": "idle_0",
+      "source_rect": [
+        0,
+        0,
+        314,
+        314
+      ],
+      "alpha_bbox": [
+        101,
+        7,
+        213,
+        306
+      ],
+      "source_touches_edge": false,
+      "scale": 0.5618729096989966
+    },
+    {
+      "name": "idle_1",
+      "source_rect": [
+        314,
+        0,
+        627,
+        314
+      ],
+      "alpha_bbox": [
+        101,
+        7,
+        213,
+        306
+      ],
+      "source_touches_edge": false,
+      "scale": 0.5618729096989966
+    },
+    {
+      "name": "run_0",
+      "source_rect": [
+        627,
+        0,
+        940,
+        314
+      ],
+      "alpha_bbox": [
+        57,
+        18,
+        260,
+        303
+      ],
+      "source_touches_edge": false,
+      "scale": 0.5618729096989966
+    },
+    {
+      "name": "run_1",
+      "source_rect": [
+        940,
+        0,
+        1254,
+        314
+      ],
+      "alpha_bbox": [
+        83,
+        18,
+        238,
+        306
+      ],
+      "source_touches_edge": false,
+      "scale": 0.5618729096989966
+    },
+    {
+      "name": "run_2",
+      "source_rect": [
+        0,
+        314,
+        314,
+        627
+      ],
+      "alpha_bbox": [
+        53,
+        18,
+        273,
+        301
+      ],
+      "source_touches_edge": false,
+      "scale": 0.5618729096989966
+    },
+    {
+      "name": "run_3",
+      "source_rect": [
+        314,
+        314,
+        627,
+        627
+      ],
+      "alpha_bbox": [
+        90,
+        17,
+        232,
+        302
+      ],
+      "source_touches_edge": false,
+      "scale": 0.5618729096989966
+    },
+    {
+      "name": "jump",
+      "source_rect": [
+        627,
+        314,
+        940,
+        627
+      ],
+      "alpha_bbox": [
+        88,
+        3,
+        236,
+        235
+      ],
+      "source_touches_edge": false,
+      "scale": 0.5618729096989966
+    },
+    {
+      "name": "fall",
+      "source_rect": [
+        940,
+        314,
+        1254,
+        627
+      ],
+      "alpha_bbox": [
+        72,
+        10,
+        245,
+        284
+      ],
+      "source_touches_edge": false,
+      "scale": 0.5618729096989966
+    },
+    {
+      "name": "land",
+      "source_rect": [
+        0,
+        627,
+        314,
+        940
+      ],
+      "alpha_bbox": [
+        72,
+        54,
+        252,
+        303
+      ],
+      "source_touches_edge": false,
+      "scale": 0.5618729096989966
+    },
+    {
+      "name": "double_jump",
+      "source_rect": [
+        314,
+        627,
+        627,
+        940
+      ],
+      "alpha_bbox": [
+        75,
+        9,
+        232,
+        221
+      ],
+      "source_touches_edge": false,
+      "scale": 0.5618729096989966
+    },
+    {
+      "name": "dash",
+      "source_rect": [
+        627,
+        627,
+        940,
+        940
+      ],
+      "alpha_bbox": [
+        25,
+        26,
+        270,
+        298
+      ],
+      "source_touches_edge": false,
+      "scale": 0.5618729096989966
+    },
+    {
+      "name": "attack_0",
+      "source_rect": [
+        940,
+        627,
+        1254,
+        940
+      ],
+      "alpha_bbox": [
+        66,
+        14,
+        262,
+        303
+      ],
+      "source_touches_edge": false,
+      "scale": 0.5618729096989966
+    },
+    {
+      "name": "attack_1",
+      "source_rect": [
+        0,
+        940,
+        314,
+        1254
+      ],
+      "alpha_bbox": [
+        67,
+        13,
+        278,
+        304
+      ],
+      "source_touches_edge": false,
+      "scale": 0.5618729096989966
+    },
+    {
+      "name": "hurt",
+      "source_rect": [
+        314,
+        940,
+        627,
+        1254
+      ],
+      "alpha_bbox": [
+        83,
+        8,
+        208,
+        305
+      ],
+      "source_touches_edge": false,
+      "scale": 0.5618729096989966
+    },
+    {
+      "name": "victory_0",
+      "source_rect": [
+        627,
+        940,
+        940,
+        1254
+      ],
+      "alpha_bbox": [
+        70,
+        5,
+        234,
+        305
+      ],
+      "source_touches_edge": false,
+      "scale": 0.56
+    },
+    {
+      "name": "victory_1",
+      "source_rect": [
+        940,
+        940,
+        1254,
+        1254
+      ],
+      "alpha_bbox": [
+        86,
+        12,
+        215,
+        305
+      ],
+      "source_touches_edge": false,
+      "scale": 0.5618729096989966
+    }
+  ]
+}

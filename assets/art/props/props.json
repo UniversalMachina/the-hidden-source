@@ -1,0 +1,278 @@
+{
+  "platform_coast": {
+    "size": [
+      256,
+      96
+    ],
+    "source_rect": [
+      0,
+      0,
+      384,
+      340
+    ],
+    "alpha_bbox": [
+      21,
+      138,
+      364,
+      263
+    ],
+    "source_edge_warning": false,
+    "offset": [
+      0,
+      0
+    ]
+  },
+  "platform_forest": {
+    "size": [
+      256,
+      96
+    ],
+    "source_rect": [
+      384,
+      0,
+      768,
+      340
+    ],
+    "alpha_bbox": [
+      16,
+      124,
+      367,
+      259
+    ],
+    "source_edge_warning": false,
+    "offset": [
+      3,
+      0
+    ]
+  },
+  "platform_chapel": {
+    "size": [
+      256,
+      96
+    ],
+    "source_rect": [
+      768,
+      0,
+      1152,
+      340
+    ],
+    "alpha_bbox": [
+      21,
+      139,
+      363,
+      233
+    ],
+    "source_edge_warning": false,
+    "offset": [
+      0,
+      0
+    ]
+  },
+  "lantern": {
+    "size": [
+      160,
+      224
+    ],
+    "source_rect": [
+      1152,
+      0,
+      1536,
+      340
+    ],
+    "alpha_bbox": [
+      82,
+      12,
+      289,
+      326
+    ],
+    "source_edge_warning": false,
+    "offset": [
+      6,
+      0
+    ]
+  },
+  "star": {
+    "size": [
+      96,
+      96
+    ],
+    "source_rect": [
+      0,
+      340,
+      384,
+      640
+    ],
+    "alpha_bbox": [
+      101,
+      69,
+      284,
+      240
+    ],
+    "source_edge_warning": false,
+    "offset": [
+      0,
+      6
+    ]
+  },
+  "chocolate": {
+    "size": [
+      96,
+      96
+    ],
+    "source_rect": [
+      384,
+      340,
+      768,
+      640
+    ],
+    "alpha_bbox": [
+      44,
+      80,
+      335,
+      245
+    ],
+    "source_edge_warning": false,
+    "offset": [
+      0,
+      42
+    ]
+  },
+  "flower": {
+    "size": [
+      96,
+      96
+    ],
+    "source_rect": [
+      768,
+      340,
+      1152,
+      640
+    ],
+    "alpha_bbox": [
+      44,
+      42,
+      329,
+      286
+    ],
+    "source_edge_warning": false,
+    "offset": [
+      0,
+      14
+    ]
+  },
+  "enemy_moth": {
+    "size": [
+      192,
+      144
+    ],
+    "source_rect": [
+      1152,
+      340,
+      1536,
+      640
+    ],
+    "alpha_bbox": [
+      17,
+      32,
+      369,
+      267
+    ],
+    "source_edge_warning": false,
+    "offset": [
+      0,
+      16
+    ]
+  },
+  "enemy_puff": {
+    "size": [
+      160,
+      160
+    ],
+    "source_rect": [
+      0,
+      640,
+      384,
+      1024
+    ],
+    "alpha_bbox": [
+      58,
+      65,
+      325,
+      317
+    ],
+    "source_edge_warning": false,
+    "offset": [
+      0,
+      9
+    ]
+  },
+  "fiance": {
+    "size": [
+      160,
+      256
+    ],
+    "source_rect": [
+      384,
+      640,
+      768,
+      1024
+    ],
+    "alpha_bbox": [
+      97,
+      11,
+      331,
+      372
+    ],
+    "source_edge_warning": false,
+    "offset": [
+      0,
+      9
+    ]
+  },
+  "palm": {
+    "size": [
+      320,
+      480
+    ],
+    "source_rect": [
+      768,
+      640,
+      1152,
+      1024
+    ],
+    "alpha_bbox": [
+      51,
+      16,
+      317,
+      372
+    ],
+    "source_edge_warning": false,
+    "offset": [
+      0,
+      52
+    ]
+  },
+  "fern": {
+    "size": [
+      320,
+      240
+    ],
+    "source_rect": [
+      1152,
+      640,
+      1536,
+      1024
+    ],
+    "alpha_bbox": [
+      14,
+      65,
+      366,
+      337
+    ],
+    "source_edge_warning": false,
+    "offset": [
+      4,
+      0
+    ]
+  }
+}

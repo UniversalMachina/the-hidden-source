@@ -1,0 +1,282 @@
+[
+  {
+    "file": "assets/art/backgrounds/coast.png",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB"
+  },
+  {
+    "file": "assets/art/characters/gerly/atlas.png",
+    "size": [
+      768,
+      768
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/characters/gerly/attack_0.png",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/characters/gerly/attack_1.png",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/characters/gerly/dash.png",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/characters/gerly/double_jump.png",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/characters/gerly/fall.png",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/characters/gerly/hurt.png",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/characters/gerly/idle_0.png",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/characters/gerly/idle_1.png",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/characters/gerly/jump.png",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/characters/gerly/land.png",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/characters/gerly/run_0.png",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/characters/gerly/run_1.png",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/characters/gerly/run_2.png",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/characters/gerly/run_3.png",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/characters/gerly/victory_0.png",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/characters/gerly/victory_1.png",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/hero_sheet.png",
+    "size": [
+      768,
+      768
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/icon.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/props/chocolate.png",
+    "size": [
+      96,
+      96
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/props/enemy_moth.png",
+    "size": [
+      192,
+      144
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/props/enemy_puff.png",
+    "size": [
+      160,
+      160
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/props/fern.png",
+    "size": [
+      320,
+      240
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/props/fiance.png",
+    "size": [
+      160,
+      256
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/props/flower.png",
+    "size": [
+      96,
+      96
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/props/lantern.png",
+    "size": [
+      160,
+      224
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/props/palm.png",
+    "size": [
+      320,
+      480
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/props/platform_chapel.png",
+    "size": [
+      256,
+      96
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/props/platform_coast.png",
+    "size": [
+      256,
+      96
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/props/platform_forest.png",
+    "size": [
+      256,
+      96
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/props/star.png",
+    "size": [
+      96,
+      96
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/source/gerly_reference.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/source/hero_source.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "file": "assets/art/source/props_source.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA"
+  }
+]

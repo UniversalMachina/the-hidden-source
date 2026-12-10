@@ -1,0 +1,85 @@
+# Asset manifest
+
+## Current revision: v2 graphic platformer art
+
+The user rejected the detailed painterly v1 direction and requested cleaner, more stylized art with Hollow Knight-like atmosphere. The new concept uses original human character designs and tropical environments, not copied characters or assets. Root visually approved `assets/art/v2/source/direction_concept.png` as provisional direction. All production replacements are siblings under `assets/art/v2/`; v1 files below are retained historical artwork, **not approved for the current direction**.
+
+| v2 file | Dimensions | Intended usage | Provenance / status |
+|---|---:|---|---|
+| source/direction_concept.png | 1536×1024 RGB | Hero/environment art direction only | Original built-in generation, lead concept approval; no likeness claim |
+| source/hero_source.png | 1536×1024 RGBA | Source24-pose atlas | Built-in generation referencing approved concept |
+| hero_sheet.png | 1152×768 RGBA | Runtime6×4 atlas,192px cells | Normalized source with common scale; feet96,176; static inspection done, independent review pending |
+| characters/gerly/*.png | 192×192 each; atlas1152×768 | Individual24 normalized poses | Same original source; alpha source edge warnings0 |
+| animations.json | JSON | Frame indices, rates and pivot | Authored metadata; eight run phases, three attack phases |
+| backgrounds/coast.png | 1672×941 RGB | Far sky/ocean layer | Original generation, concept style reference; no foreground collision scenery baked in |
+| backgrounds/coast_midground.png | 1774×887 RGBA | Separate community/palms shoreline | Original generation, genuine transparent upper field |
+| backgrounds/forest.png | 1672×941 RGB | Layered rainforest/waterfall distance scenery | Original generation from v2 concept; static inspection complete, independent integration review pending |
+| backgrounds/chapel.png | 1672×941 RGB | Fictional tropical chapel; intact stained glass, cross and Christmas star | Original generation from v2 concept; background only, never a combat object |
+| backgrounds/garden.png | 1672×941 RGB | Reunion garden with flowering arch, lanterns and two peaceful perched doves | Original generation from v2 concept; characters/stage remain separate |
+| source/props_source.png | 1536×1024 RGBA | Source12-prop atlas | Original generation referencing v2 concept |
+| props/platform_coast.png | 256×128 RGBA | Dark rooted stone platform | Normalized; top contact at0, aspect preserved |
+| props/platform_forest.png | 256×128 RGBA | Dark rooted log module | Normalized; foliage above flat physical edge deliberately trimmed |
+| props/platform_chapel.png | 256×128 RGBA | Dark garden stone module | Normalized; foliage above flat physical edge deliberately trimmed |
+| props/lantern.png | 160×224 RGBA | Simple hanging checkpoint lantern | Normalized original prop |
+| props/star.png | 96×96 RGBA | Four-point ivory star | Normalized original prop |
+| props/chocolate.png | 96×96 RGBA | Chocolate collectible | Normalized original prop |
+| props/flower.png | 96×96 RGBA | Crimson hibiscus collectible | Normalized original prop |
+| props/enemy_moth.png | 192×144 RGBA | Original small winged creature | Normalized original prop; no copied game character |
+| props/enemy_puff.png | 160×160 RGBA | Original leaf creature | Normalized original prop |
+| props/fiance.png | 160×256 RGBA | Fictional stylized fiancé avatar | Normalized; flip horizontally to face left; no likeness claim |
+| props/palm.png | 320×480 RGBA | Independent foreground silhouette | Normalized original prop |
+| props/fern.png | 320×240 RGBA | Independent foreground silhouette | Normalized original prop |
+| icon.png / icon.ico | 256px PNG; ICO16–256px | Application mark | Original generated v2 star, image format conversion |
+| characters/gerly/run_preview.gif | 384×384,8frames,71ms/frame | Silent actual sprite-cycle preview | Normalized run frames, preview only; not gameplay footage |
+
+All v2 filenames above are relative to `assets/art/v2/`. Sources and production files use the same licensing basis stated below: generated original output under applicable OpenAI terms; no exclusive-copyright assertion. `assets/art/v2/inventory.json` enumerates each PNG. `tools/art/v2_prompts.md` records prompts; `normalize_sheet.py` and `prepare_props_v2.py` record processing. Three platform top-edge warnings are intentional contact-edge trimming; other prop silhouettes have no crop-edge warning. Eight run images exist but smoothness is not certified by still images. User currently disallows GUI/audio tests; runtime animation quality remains unverified.
+
+Independent static v2 review is recorded in `reviews/V2_DIRECTION_REVIEW.md`. The lead permitted provisional remaining-background production after the v2 static pass. Rendered M3 remains explicitly deferred under the no-desktop constraint; this is not full gift-release approval. Remaining setting images have been generated and inspected as separate scenery; no v1 artwork is needed for their backgrounds. Doves are present as peaceful perched background detail in the garden; no separate animated dove sprite was produced.
+
+## Historical v1 assets — superseded direction
+
+Original art uses the built-in image-generation tool. Source images are retained in `assets/art/source/`; normalized production assets live in named subdirectories. No third-party game art is used. Generated output is provided for this project under the applicable OpenAI service terms; no assertion of exclusive copyright is made.
+
+The visual reference board and personal photographs described in the brief were not attached. The heroine is a provisional fictional design, not a claimed likeness. Color accents reference the supplied direction; clothing is fictional and is not represented as an authentic Gabonese garment.
+
+| File | Dimensions | Use | Provenance | Status |
+|---|---:|---|---|---|
+| assets/art/source/gerly_reference.png | 1536×1024 RGBA | Character design reference, three views | Built-in image generation, original prompt | Generated and locally inspected; independent review pending |
+| assets/art/source/hero_source.png | 1254×1254 RGBA | Original 16-pose sheet, retained source | Built-in generation using original reference | Generated; visually inspected; alpha bounds checked |
+| assets/art/hero_sheet.png | 768×768 RGBA | Runtime 4×4 player atlas, 192px cells | Normalized from hero source with Pillow, user-authorized processing | Ready for integration; runtime animation review pending |
+| assets/art/characters/gerly/*.png | 192×192 each (atlas:768×768) | Sixteen individual normalized poses plus duplicate atlas | Same hero source | No source-edge warnings; contact sheet inspected |
+| assets/art/backgrounds/coast.png | 1672×941 RGB | Non-colliding distant coast layer | Built-in original generation | Ready; independent in-game review pending |
+| assets/art/source/props_source.png | 1536×1024 RGBA | Original twelve-prop atlas | Built-in generation, original reference for style | Generated and inspected |
+| assets/art/props/platform_coast.png | 256×96 RGBA | Flat coastal platform module | Normalized original prop1 | Ready; flat top at0 |
+| assets/art/props/platform_forest.png | 256×96 RGBA | Flat log/moss platform module | Normalized original prop2 | Ready; foliage approximately8px above contact top |
+| assets/art/props/platform_chapel.png | 256×96 RGBA | Flat garden stone platform | Normalized original prop3 | Ready; flat top at0 |
+| assets/art/props/lantern.png | 160×224 RGBA | Checkpoint lantern | Normalized original prop4 | Ready |
+| assets/art/props/star.png | 96×96 RGBA | Star collectible and mark | Normalized original prop5 | Ready |
+| assets/art/props/chocolate.png | 96×96 RGBA | Chocolate collectible | Normalized original prop6 | Ready |
+| assets/art/props/flower.png | 96×96 RGBA | Flower collectible | Normalized original prop7 | Ready |
+| assets/art/props/enemy_moth.png | 192×144 RGBA | Cute moth creature | Normalized original prop8 | Ready; pose animation supplied by runtime |
+| assets/art/props/enemy_puff.png | 160×160 RGBA | Cute leaf creature | Normalized original prop9 | Ready; pose animation supplied by runtime |
+| assets/art/props/fiance.png | 160×256 RGBA | Fictional fiancé avatar | Normalized original prop10 | Ready; likeness explicitly unverified |
+| assets/art/props/palm.png | 320×480 RGBA | Independent near scenery | Normalized original prop11 | Ready |
+| assets/art/props/fern.png | 320×240 RGBA | Independent foreground foliage | Normalized original prop12 | Ready |
+| assets/art/icon.png / icon.ico | 256×256 PNG; ICO16–256px | Application mark | Original generated star, normalized/conversion | Ready |
+
+## Production import contract
+
+- Player: transparent 192×192 normalized frames; root pivot `(96, 176)` at the feet. Display sprite scale around 0.5.
+- States: idle, run, jump, fall, land, double_jump, dash, attack, hurt, victory.
+- Generated sheets must be inspected for content, consistent costume, full figures, alpha and clipping. Frames are cropped to individual silhouettes and aligned into fixed cells; animation review remains required.
+- Backgrounds: independent painted scenery used only as non-colliding distance layers. Actual platforms, props and actors remain separate production assets.
+- No source sheet is consumed directly without recorded frame geometry.
+
+## Missing / in production
+
+Forest, chapel and garden background production awaits M3 gate. UI is created by the integration lead with styled Godot Controls and original generated decorative art. Do not mark missing backgrounds complete until the corresponding files exist and have been inspected.
+
+## Prompt records
+
+Prompt set is in `tools/art/prompts.md`. Processing scripts: `normalize_sheet.py`, `prepare_props.py`. `assets/art/inventory.json` records individual PNG dimensions and color modes; `characters/gerly/frames.json` and `props/props.json` record crop geometry, normalization and source-edge checks. Contact sheets are inspection artifacts, never runtime sprite sources.
+
+## Review status
+
+M1 independent provisional design passed in `reviews/M1_DESIGN_REVIEW.md`. The reference sheet has genuine alpha even though its RGB preview appears dark. Art agent visually inspected source and normalized contact sheets. All16 player frame crops and12 prop crops have no alpha silhouette touching the source crop edge. Independent runtime/M3 acceptance is pending; no claim that animation quality or gift-release quality has passed yet.

@@ -1,0 +1,7 @@
+.godot/
+tools/godot/
+tools/export/
+tools/*.zip
+build/
+*.tmp
+__pycache__/

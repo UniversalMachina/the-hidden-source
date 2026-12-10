@@ -1,0 +1,290 @@
+{
+  "platform_coast": {
+    "size": [
+      256,
+      128
+    ],
+    "source_rect": [
+      0,
+      139,
+      384,
+      340
+    ],
+    "alpha_bbox": [
+      21,
+      0,
+      368,
+      162
+    ],
+    "source_edge_warning": true,
+    "intentional_top_contact_crop": true,
+    "offset": [
+      0,
+      0
+    ]
+  },
+  "platform_forest": {
+    "size": [
+      256,
+      128
+    ],
+    "source_rect": [
+      384,
+      139,
+      768,
+      340
+    ],
+    "alpha_bbox": [
+      18,
+      0,
+      367,
+      142
+    ],
+    "source_edge_warning": true,
+    "intentional_top_contact_crop": true,
+    "offset": [
+      0,
+      0
+    ]
+  },
+  "platform_chapel": {
+    "size": [
+      256,
+      128
+    ],
+    "source_rect": [
+      768,
+      139,
+      1152,
+      340
+    ],
+    "alpha_bbox": [
+      16,
+      0,
+      369,
+      141
+    ],
+    "source_edge_warning": true,
+    "intentional_top_contact_crop": true,
+    "offset": [
+      0,
+      0
+    ]
+  },
+  "lantern": {
+    "size": [
+      160,
+      224
+    ],
+    "source_rect": [
+      1152,
+      0,
+      1536,
+      340
+    ],
+    "alpha_bbox": [
+      149,
+      51,
+      253,
+      302
+    ],
+    "source_edge_warning": false,
+    "intentional_top_contact_crop": false,
+    "offset": [
+      33,
+      0
+    ]
+  },
+  "star": {
+    "size": [
+      96,
+      96
+    ],
+    "source_rect": [
+      0,
+      340,
+      384,
+      670
+    ],
+    "alpha_bbox": [
+      125,
+      96,
+      260,
+      231
+    ],
+    "source_edge_warning": false,
+    "intentional_top_contact_crop": false,
+    "offset": [
+      0,
+      0
+    ]
+  },
+  "chocolate": {
+    "size": [
+      96,
+      96
+    ],
+    "source_rect": [
+      384,
+      340,
+      768,
+      670
+    ],
+    "alpha_bbox": [
+      34,
+      94,
+      351,
+      259
+    ],
+    "source_edge_warning": false,
+    "intentional_top_contact_crop": false,
+    "offset": [
+      0,
+      46
+    ]
+  },
+  "flower": {
+    "size": [
+      96,
+      96
+    ],
+    "source_rect": [
+      768,
+      340,
+      1152,
+      670
+    ],
+    "alpha_bbox": [
+      41,
+      53,
+      320,
+      299
+    ],
+    "source_edge_warning": false,
+    "intentional_top_contact_crop": false,
+    "offset": [
+      0,
+      11
+    ]
+  },
+  "enemy_moth": {
+    "size": [
+      192,
+      144
+    ],
+    "source_rect": [
+      1152,
+      340,
+      1536,
+      670
+    ],
+    "alpha_bbox": [
+      76,
+      73,
+      316,
+      257
+    ],
+    "source_edge_warning": false,
+    "intentional_top_contact_crop": false,
+    "offset": [
+      2,
+      0
+    ]
+  },
+  "enemy_puff": {
+    "size": [
+      160,
+      160
+    ],
+    "source_rect": [
+      0,
+      670,
+      384,
+      1024
+    ],
+    "alpha_bbox": [
+      94,
+      75,
+      281,
+      281
+    ],
+    "source_edge_warning": false,
+    "intentional_top_contact_crop": false,
+    "offset": [
+      7,
+      0
+    ]
+  },
+  "fiance": {
+    "size": [
+      160,
+      256
+    ],
+    "source_rect": [
+      384,
+      670,
+      768,
+      1024
+    ],
+    "alpha_bbox": [
+      107,
+      8,
+      289,
+      328
+    ],
+    "source_edge_warning": false,
+    "intentional_top_contact_crop": false,
+    "offset": [
+      7,
+      0
+    ]
+  },
+  "palm": {
+    "size": [
+      320,
+      480
+    ],
+    "source_rect": [
+      768,
+      670,
+      1152,
+      1024
+    ],
+    "alpha_bbox": [
+      51,
+      8,
+      339,
+      330
+    ],
+    "source_edge_warning": false,
+    "intentional_top_contact_crop": false,
+    "offset": [
+      0,
+      122
+    ]
+  },
+  "fern": {
+    "size": [
+      320,
+      240
+    ],
+    "source_rect": [
+      1152,
+      670,
+      1536,
+      1024
+    ],
+    "alpha_bbox": [
+      22,
+      60,
+      352,
+      297
+    ],
+    "source_edge_warning": false,
+    "intentional_top_contact_crop": false,
+    "offset": [
+      0,
+      10
+    ]
+  }
+}

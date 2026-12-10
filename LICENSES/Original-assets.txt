@@ -1,0 +1,10 @@
+Love Loves original assets
+
+Art in assets/art was generated specifically for this project with the built-in OpenAI image-generation tool. Prompt records, source outputs, normalization metadata and review states are retained in the source project. No assets from Hollow Knight or the other named inspiration games were imported. The names of those games describe requested artistic qualities, not asset provenance.
+
+Music and effects were synthesized from original note arrangements by tools/create_audio.py. No external recordings or music samples are included. These arrangements are not presented as authentic Gabonese music.
+
+Fonts: Cormorant Garamond and Nunito, distributed under their accompanying SIL Open Font Licenses.
+Engine: Godot 4.5.1, MIT and accompanying third-party notices.
+
+This provenance statement does not claim exclusive copyright over AI-generated artwork or replace the applicable tool/service terms.
