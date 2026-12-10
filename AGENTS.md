@@ -2,7 +2,7 @@
 
 ## Follow-up implementation
 
-The requested focused prototype now exists under `assets/art/v4/` and `scenes/run_prototype.tscn`. It uses one generated cutout kit, continuous rig motion, intentional compression/extension, and layered coast parallax. Silent review media is in `build/run-prototype/`; the MP4 is an external animation mockup, not recorded Godot gameplay. Read `assets/art/v4/README.md` and `reviews/RUN04_AUDIT.md` before further changes. The full game still uses the prior assets. User review and native rendered feel remain pending; do not repeat the original handoff work or declare the old 0.3 cycle approved.
+The user explicitly rejected the v4 cutout rig: it looks like a stiff puppet, and they want a hand-drawn effect. Do not continue the skeletal/cutout rig approach or treat its technical test passes as art approval. The new direction is individually drawn full-body animation frames with expressive poses, drawn squash/stretch and flowing hair/cape. No rotating separate body parts, procedural bone animation, geometry tweening or crossfaded ghost poses. Preserve stable colors and identity across the drawn sequence. V4 files remain historical rejected references; the full game still uses prior assets.
 
 ## Current user request (10 December 2026)
 
@@ -33,7 +33,7 @@ This file is the requested handoff. No replacement artwork or new proof-of-conce
 ## Focused implementation
 
 1. Reproduce the visible problem in a short controlled comparison using the current atlas. Separate pose popping from sprite-origin drift, foot sliding, uneven timing and background/camera stutter.
-2. Generate a coherent new character/run design under `assets/art/v4/`. Establish consistent proportions, outfit, viewing angle and line weight. Build clear contact, down, passing and flight poses for both legs. Prefer a coherent full cycle over splicing unrelated sheets. Use enough well-spaced in-betweens (for example 12-16 frames, or a consistently rigged cutout) if needed; more frames alone are not proof of smoothness.
+2. Generate a coherent hand-drawn character/run sequence under `assets/art/v5/`. Establish consistent proportions, outfit, viewing angle and line weight. Draw clear contact, down, passing and flight poses for both legs. Prefer a coherent full cycle over splicing unrelated sheets. Use enough well-spaced individually drawn in-betweens (for example 12-16 frames); more frames alone are not proof of smoothness. The user has rejected rigged cutouts.
 3. Align a stable body/root reference while retaining natural vertical bob, grounded contact and airborne clearance. Do not pin every foot to the ground or normalize each changing silhouette independently. Keep near/far limbs readable; remove anatomy morphing and abrupt cape/hair jumps. Verify the final-to-first seam.
 4. Match ground travel to authored stride and contact timing. Check slow acceleration, cruise, braking, reversal and idle/run transitions. Avoid phase resets or a frozen/sliding frame at the transition. Preserve compatibility with existing jump/attack states.
 5. Make a small reusable proof-of-concept scene: flat readable terrain, the girl running, distant sky/landscape, a middle layer and sparse foreground. Distant layers move slower than near layers with restrained contrast and seamless wrapping. Keep the character unobscured. Show sustained running, then a stop/turn/restart to expose transition problems. No gameplay titles or decorative HUD.

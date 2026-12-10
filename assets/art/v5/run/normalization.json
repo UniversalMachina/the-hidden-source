@@ -1,0 +1,386 @@
+{
+  "source_size": [
+    1448,
+    1086
+  ],
+  "source_cell": [
+    362,
+    362
+  ],
+  "method": "Fixed source grid, one uniform scale and one translation for every whole drawing. No bbox centering, bottom pinning, rigging, warping or recoloring.",
+  "reference_root_source": [
+    209,
+    350
+  ],
+  "target_root": [
+    128,
+    224
+  ],
+  "requested_scale": 0.55,
+  "translation": [
+    13,
+    31
+  ],
+  "frames": [
+    {
+      "index": 0,
+      "source_rect": [
+        0,
+        0,
+        362,
+        362
+      ],
+      "source_alpha_bbox": [
+        65,
+        13,
+        309,
+        349
+      ],
+      "source_edge_warning": false,
+      "scale": 0.55,
+      "actual_resample_scale": 0.5497237569060773,
+      "translation": [
+        13,
+        31
+      ],
+      "alpha_bbox": [
+        49,
+        38,
+        183,
+        223
+      ],
+      "foot_clearance": 1,
+      "active": true
+    },
+    {
+      "index": 1,
+      "source_rect": [
+        362,
+        0,
+        724,
+        362
+      ],
+      "source_alpha_bbox": [
+        68,
+        25,
+        280,
+        347
+      ],
+      "source_edge_warning": false,
+      "scale": 0.55,
+      "actual_resample_scale": 0.5497237569060773,
+      "translation": [
+        13,
+        31
+      ],
+      "alpha_bbox": [
+        50,
+        45,
+        167,
+        222
+      ],
+      "foot_clearance": 2,
+      "active": true
+    },
+    {
+      "index": 2,
+      "source_rect": [
+        724,
+        0,
+        1086,
+        362
+      ],
+      "source_alpha_bbox": [
+        68,
+        24,
+        258,
+        347
+      ],
+      "source_edge_warning": false,
+      "scale": 0.55,
+      "actual_resample_scale": 0.5497237569060773,
+      "translation": [
+        13,
+        31
+      ],
+      "alpha_bbox": [
+        50,
+        44,
+        155,
+        222
+      ],
+      "foot_clearance": 2,
+      "active": false
+    },
+    {
+      "index": 3,
+      "source_rect": [
+        1086,
+        0,
+        1448,
+        362
+      ],
+      "source_alpha_bbox": [
+        69,
+        10,
+        272,
+        346
+      ],
+      "source_edge_warning": false,
+      "scale": 0.55,
+      "actual_resample_scale": 0.5497237569060773,
+      "translation": [
+        13,
+        31
+      ],
+      "alpha_bbox": [
+        51,
+        36,
+        163,
+        221
+      ],
+      "foot_clearance": 3,
+      "active": true
+    },
+    {
+      "index": 4,
+      "source_rect": [
+        0,
+        362,
+        362,
+        724
+      ],
+      "source_alpha_bbox": [
+        60,
+        6,
+        282,
+        311
+      ],
+      "source_edge_warning": false,
+      "scale": 0.55,
+      "actual_resample_scale": 0.5497237569060773,
+      "translation": [
+        13,
+        31
+      ],
+      "alpha_bbox": [
+        46,
+        34,
+        168,
+        202
+      ],
+      "foot_clearance": 22,
+      "active": true
+    },
+    {
+      "index": 5,
+      "source_rect": [
+        362,
+        362,
+        724,
+        724
+      ],
+      "source_alpha_bbox": [
+        51,
+        10,
+        328,
+        297
+      ],
+      "source_edge_warning": false,
+      "scale": 0.55,
+      "actual_resample_scale": 0.5497237569060773,
+      "translation": [
+        13,
+        31
+      ],
+      "alpha_bbox": [
+        41,
+        36,
+        194,
+        195
+      ],
+      "foot_clearance": 29,
+      "active": true
+    },
+    {
+      "index": 6,
+      "source_rect": [
+        724,
+        362,
+        1086,
+        724
+      ],
+      "source_alpha_bbox": [
+        49,
+        20,
+        313,
+        347
+      ],
+      "source_edge_warning": false,
+      "scale": 0.55,
+      "actual_resample_scale": 0.5497237569060773,
+      "translation": [
+        13,
+        31
+      ],
+      "alpha_bbox": [
+        40,
+        42,
+        185,
+        222
+      ],
+      "foot_clearance": 2,
+      "active": true
+    },
+    {
+      "index": 7,
+      "source_rect": [
+        1086,
+        362,
+        1448,
+        724
+      ],
+      "source_alpha_bbox": [
+        60,
+        30,
+        265,
+        346
+      ],
+      "source_edge_warning": false,
+      "scale": 0.55,
+      "actual_resample_scale": 0.5497237569060773,
+      "translation": [
+        13,
+        31
+      ],
+      "alpha_bbox": [
+        46,
+        47,
+        159,
+        222
+      ],
+      "foot_clearance": 2,
+      "active": true
+    },
+    {
+      "index": 8,
+      "source_rect": [
+        0,
+        724,
+        362,
+        1086
+      ],
+      "source_alpha_bbox": [
+        53,
+        23,
+        258,
+        347
+      ],
+      "source_edge_warning": false,
+      "scale": 0.55,
+      "actual_resample_scale": 0.5497237569060773,
+      "translation": [
+        13,
+        31
+      ],
+      "alpha_bbox": [
+        42,
+        43,
+        155,
+        222
+      ],
+      "foot_clearance": 2,
+      "active": true
+    },
+    {
+      "index": 9,
+      "source_rect": [
+        362,
+        724,
+        724,
+        1086
+      ],
+      "source_alpha_bbox": [
+        56,
+        12,
+        271,
+        347
+      ],
+      "source_edge_warning": false,
+      "scale": 0.55,
+      "actual_resample_scale": 0.5497237569060773,
+      "translation": [
+        13,
+        31
+      ],
+      "alpha_bbox": [
+        44,
+        37,
+        162,
+        222
+      ],
+      "foot_clearance": 2,
+      "active": true
+    },
+    {
+      "index": 10,
+      "source_rect": [
+        724,
+        724,
+        1086,
+        1086
+      ],
+      "source_alpha_bbox": [
+        57,
+        10,
+        320,
+        312
+      ],
+      "source_edge_warning": false,
+      "scale": 0.55,
+      "actual_resample_scale": 0.5497237569060773,
+      "translation": [
+        13,
+        31
+      ],
+      "alpha_bbox": [
+        44,
+        36,
+        189,
+        203
+      ],
+      "foot_clearance": 21,
+      "active": true
+    },
+    {
+      "index": 11,
+      "source_rect": [
+        1086,
+        724,
+        1448,
+        1086
+      ],
+      "source_alpha_bbox": [
+        54,
+        13,
+        336,
+        339
+      ],
+      "source_edge_warning": false,
+      "scale": 0.55,
+      "actual_resample_scale": 0.5497237569060773,
+      "translation": [
+        13,
+        31
+      ],
+      "alpha_bbox": [
+        43,
+        38,
+        198,
+        218
+      ],
+      "foot_clearance": 6,
+      "active": true
+    }
+  ]
+}

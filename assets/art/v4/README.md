@@ -1,5 +1,7 @@
 # Run and parallax proof of concept
 
+**User-rejected visual direction.** The user found this rigged animation unattractive and requested a hand-drawn effect. Retain this version as history only. Do not treat the independent technical checks as artistic acceptance; subsequent work belongs in v5 and uses whole-body drawn frames instead of cutout articulation.
+
 This replaces independently redrawn run poses with one generated illustrated cutout kit and a continuous two-bone rig. The same source pixels are reused throughout: head, face, skin and clothing do not switch palettes halfway through the stride. The rig adds alternating contact/recovery poses, compression/extension, body bob and delayed cape motion.
 
 - `source/hero_cutout_source.png`: original built-in image-generation output.

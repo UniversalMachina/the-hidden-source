@@ -1,0 +1,191 @@
+[
+  {
+    "file": "assets/art/v5/run/contact_sheet.jpg",
+    "size": [
+      1024,
+      852
+    ],
+    "mode": "RGB",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v5/run/frame_00.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v5/run/frame_01.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v5/run/frame_02.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v5/run/frame_03.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v5/run/frame_04.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v5/run/frame_05.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v5/run/frame_06.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v5/run/frame_07.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v5/run/frame_08.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v5/run/frame_09.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v5/run/frame_10.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v5/run/frame_11.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v5/run/loop_11.gif",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "P",
+    "frames": 11
+  },
+  {
+    "file": "assets/art/v5/run/loop_11_enlarged.gif",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "P",
+    "frames": 11
+  },
+  {
+    "file": "assets/art/v5/run/source_12_review.gif",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "P",
+    "frames": 12
+  },
+  {
+    "file": "assets/art/v5/run_sheet.png",
+    "size": [
+      1024,
+      768
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v5/source/frame_02_after.png",
+    "size": [
+      362,
+      362
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v5/source/frame_02_after_raw.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v5/source/frame_02_before.png",
+    "size": [
+      362,
+      362
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v5/source/run_source.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  }
+]
