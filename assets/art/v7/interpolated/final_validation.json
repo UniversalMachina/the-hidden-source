@@ -1,0 +1,30 @@
+{
+  "v7_rife425": {
+    "all_source_keys_pixel_exact": true,
+    "frame_count": 48,
+    "total_duration_ms": 799.9999999999995,
+    "all_cells_RGBA_256": true,
+    "transparent_outer_border_all_frames": true,
+    "visual_result": "FAIL: doubled rear arm at39, partial limbs15/45; not promoted"
+  },
+  "v7_rife426": {
+    "all_source_keys_pixel_exact": true,
+    "frame_count": 48,
+    "total_duration_ms": 799.9999999999995,
+    "all_cells_RGBA_256": true,
+    "transparent_outer_border_all_frames": true,
+    "visual_result": "FAIL: doubled rear arm at39, partial limbs15/45; not promoted"
+  },
+  "v7_bridged": {
+    "all_source_keys_pixel_exact": true,
+    "all_bridges_pixel_exact": true,
+    "frame_count": 48,
+    "source_count": 8,
+    "bridge_count": 4,
+    "synthesized_count": 36,
+    "total_duration_ms": 799.9999999999995,
+    "all_cells_RGBA_256": true,
+    "transparent_outer_border_all_frames": true,
+    "visual_result": "EXPERIMENTAL COMPARISON ONLY; not production; residual hand/leg smear and color pulse"
+  }
+}

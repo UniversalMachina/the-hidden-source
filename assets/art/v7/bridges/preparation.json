@@ -1,0 +1,245 @@
+{
+  "source_size": [
+    1254,
+    1254
+  ],
+  "output_atlas_size": [
+    512,
+    512
+  ],
+  "common_scale": 0.4082934609250399,
+  "translation": [
+    0,
+    0
+  ],
+  "pivot": [
+    128,
+    213
+  ],
+  "protected_eye_components": [
+    {
+      "label": 2,
+      "pixels": 191,
+      "local_center": [
+        385.9842931937173,
+        159.87958115183247
+      ]
+    },
+    {
+      "label": 3,
+      "pixels": 199,
+      "local_center": [
+        396.7336683417085,
+        164.2110552763819
+      ]
+    },
+    {
+      "label": 4,
+      "pixels": 199,
+      "local_center": [
+        395.7035175879397,
+        163.2663316582915
+      ]
+    },
+    {
+      "label": 5,
+      "pixels": 191,
+      "local_center": [
+        397.96335078534025,
+        167.59685863874347
+      ]
+    }
+  ],
+  "removed_white_gaps": [],
+  "original_keys_modified": false,
+  "bridges": [
+    {
+      "time_ms": 250,
+      "before_key": 2,
+      "after_key": 3,
+      "alpha_bbox": [
+        62,
+        29,
+        192,
+        201
+      ],
+      "before_colors": {
+        "skin_median": [
+          181.0,
+          114.0,
+          82.0
+        ],
+        "tunic_median": [
+          58.0,
+          79.0,
+          71.0
+        ]
+      },
+      "bridge_colors": {
+        "skin_median": [
+          189.0,
+          121.0,
+          84.0
+        ],
+        "tunic_median": [
+          60.0,
+          85.0,
+          74.0
+        ]
+      },
+      "after_colors": {
+        "skin_median": [
+          186.0,
+          119.0,
+          86.0
+        ],
+        "tunic_median": [
+          59.0,
+          80.0,
+          72.0
+        ]
+      }
+    },
+    {
+      "time_ms": 350,
+      "before_key": 3,
+      "after_key": 4,
+      "alpha_bbox": [
+        59,
+        30,
+        196,
+        199
+      ],
+      "before_colors": {
+        "skin_median": [
+          186.0,
+          119.0,
+          86.0
+        ],
+        "tunic_median": [
+          59.0,
+          80.0,
+          72.0
+        ]
+      },
+      "bridge_colors": {
+        "skin_median": [
+          190.0,
+          121.0,
+          86.0
+        ],
+        "tunic_median": [
+          60.0,
+          85.0,
+          74.0
+        ]
+      },
+      "after_colors": {
+        "skin_median": [
+          189.0,
+          119.5,
+          85.0
+        ],
+        "tunic_median": [
+          57.0,
+          77.0,
+          70.0
+        ]
+      }
+    },
+    {
+      "time_ms": 650,
+      "before_key": 6,
+      "after_key": 7,
+      "alpha_bbox": [
+        62,
+        30,
+        196,
+        206
+      ],
+      "before_colors": {
+        "skin_median": [
+          188.0,
+          119.0,
+          85.0
+        ],
+        "tunic_median": [
+          58.0,
+          79.0,
+          71.0
+        ]
+      },
+      "bridge_colors": {
+        "skin_median": [
+          189.0,
+          121.0,
+          85.0
+        ],
+        "tunic_median": [
+          61.0,
+          86.0,
+          76.0
+        ]
+      },
+      "after_colors": {
+        "skin_median": [
+          186.0,
+          118.0,
+          85.0
+        ],
+        "tunic_median": [
+          59.0,
+          80.0,
+          72.0
+        ]
+      }
+    },
+    {
+      "time_ms": 750,
+      "before_key": 7,
+      "after_key": 0,
+      "alpha_bbox": [
+        61,
+        31,
+        197,
+        208
+      ],
+      "before_colors": {
+        "skin_median": [
+          186.0,
+          118.0,
+          85.0
+        ],
+        "tunic_median": [
+          59.0,
+          80.0,
+          72.0
+        ]
+      },
+      "bridge_colors": {
+        "skin_median": [
+          189.0,
+          120.0,
+          84.0
+        ],
+        "tunic_median": [
+          60.0,
+          85.0,
+          74.0
+        ]
+      },
+      "after_colors": {
+        "skin_median": [
+          188.0,
+          120.0,
+          85.0
+        ],
+        "tunic_median": [
+          57.0,
+          77.0,
+          69.0
+        ]
+      }
+    }
+  ]
+}

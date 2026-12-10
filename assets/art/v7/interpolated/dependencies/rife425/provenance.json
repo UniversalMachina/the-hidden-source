@@ -1,0 +1,9 @@
+{
+  "method": "Practical-RIFE4.25",
+  "author": "hzwer",
+  "code": "https://github.com/hzwer/Practical-RIFE",
+  "weights_download": "https://drive.usercontent.google.com/download?id=1ZKjcbmt1hypiFprJPIKW0Tt0lr_2i7bg&export=download&confirm=t",
+  "license": "MIT; README explicitly applies this license to linked trained models",
+  "weight_sha256": "6615790efd627772917205db291f51cd392528a157ecbb2ecaeec3bff8eb6de2",
+  "source_pose_policy": "Exact input RGBA pixels copied every sixth output frame; intervening frames synthesized; cyclic final-to-first segment included"
+}

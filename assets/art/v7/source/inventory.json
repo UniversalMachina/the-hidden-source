@@ -1,0 +1,146 @@
+[
+  {
+    "file": "assets/art/v7/source/clean_alpha_source.png",
+    "size": [
+      1774,
+      887
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v7/source/white_clean.png",
+    "size": [
+      1774,
+      887
+    ],
+    "mode": "RGB",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v7/source/white_source.png",
+    "size": [
+      1774,
+      887
+    ],
+    "mode": "RGB",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v7/clean/contact_sheet.jpg",
+    "size": [
+      1024,
+      564
+    ],
+    "mode": "RGB",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v7/clean/dark_background_check.jpg",
+    "size": [
+      1330,
+      665
+    ],
+    "mode": "RGB",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v7/clean/frame_00.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v7/clean/frame_01.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v7/clean/frame_02.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v7/clean/frame_03.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v7/clean/frame_04.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v7/clean/frame_05.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v7/clean/frame_06.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v7/clean/frame_07.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v7/clean/run_sheet.png",
+    "size": [
+      1024,
+      512
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v7/clean/source_loop_100ms.gif",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "P",
+    "frames": 8
+  },
+  {
+    "file": "assets/art/v7/clean/white_sheet.png",
+    "size": [
+      1024,
+      512
+    ],
+    "mode": "RGB",
+    "frames": 1
+  }
+]

@@ -6,3 +6,5 @@ build/
 assets/references/**/source.zip
 *.tmp
 __pycache__/
+assets/art/v7/interpolated/tooling*/
+assets/art/v7/interpolated/film_tooling/

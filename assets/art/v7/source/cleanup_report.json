@@ -1,0 +1,230 @@
+{
+  "raw_size": [
+    1774,
+    887
+  ],
+  "background_sample": [
+    [
+      253,
+      253,
+      255
+    ],
+    [
+      253,
+      253,
+      253
+    ]
+  ],
+  "protected_white_eye_components": [
+    {
+      "label": 2,
+      "pixels": 93,
+      "eye_overlap": 0.9354838709677419
+    },
+    {
+      "label": 3,
+      "pixels": 86,
+      "eye_overlap": 0.9186046511627907
+    },
+    {
+      "label": 4,
+      "pixels": 84,
+      "eye_overlap": 0.9880952380952381
+    },
+    {
+      "label": 5,
+      "pixels": 89,
+      "eye_overlap": 0.9887640449438202
+    },
+    {
+      "label": 6,
+      "pixels": 90,
+      "eye_overlap": 0.9888888888888889
+    },
+    {
+      "label": 7,
+      "pixels": 85,
+      "eye_overlap": 0.9882352941176471
+    },
+    {
+      "label": 8,
+      "pixels": 82,
+      "eye_overlap": 1.0
+    },
+    {
+      "label": 9,
+      "pixels": 87,
+      "eye_overlap": 0.9770114942528736
+    }
+  ],
+  "removed_enclosed_white_components": [
+    {
+      "label": 10,
+      "pixels": 234,
+      "old_solid_fraction": 0.008547008547008548
+    }
+  ],
+  "cleanup": "Connected near-white removal plus eye-aware enclosed gap removal and local white-matte edge decontamination.",
+  "geometry": [
+    {
+      "frame": 0,
+      "old_bbox": [
+        100,
+        67,
+        328,
+        378
+      ],
+      "new_bbox": [
+        100,
+        69,
+        328,
+        378
+      ],
+      "silhouette_iou": 0.97669,
+      "centroid_delta": [
+        0.407,
+        0.88
+      ]
+    },
+    {
+      "frame": 1,
+      "old_bbox": [
+        130,
+        68,
+        300,
+        377
+      ],
+      "new_bbox": [
+        131,
+        70,
+        301,
+        377
+      ],
+      "silhouette_iou": 0.977,
+      "centroid_delta": [
+        0.435,
+        1.033
+      ]
+    },
+    {
+      "frame": 2,
+      "old_bbox": [
+        123,
+        61,
+        304,
+        377
+      ],
+      "new_bbox": [
+        123,
+        63,
+        303,
+        376
+      ],
+      "silhouette_iou": 0.98006,
+      "centroid_delta": [
+        0.135,
+        0.875
+      ]
+    },
+    {
+      "frame": 3,
+      "old_bbox": [
+        99,
+        62,
+        351,
+        341
+      ],
+      "new_bbox": [
+        99,
+        63,
+        351,
+        340
+      ],
+      "silhouette_iou": 0.9772,
+      "centroid_delta": [
+        0.59,
+        1.077
+      ]
+    },
+    {
+      "frame": 4,
+      "old_bbox": [
+        105,
+        67,
+        339,
+        378
+      ],
+      "new_bbox": [
+        106,
+        68,
+        339,
+        377
+      ],
+      "silhouette_iou": 0.96934,
+      "centroid_delta": [
+        0.038,
+        0.228
+      ]
+    },
+    {
+      "frame": 5,
+      "old_bbox": [
+        129,
+        72,
+        303,
+        379
+      ],
+      "new_bbox": [
+        130,
+        72,
+        305,
+        378
+      ],
+      "silhouette_iou": 0.97446,
+      "centroid_delta": [
+        0.294,
+        -0.454
+      ]
+    },
+    {
+      "frame": 6,
+      "old_bbox": [
+        122,
+        62,
+        300,
+        378
+      ],
+      "new_bbox": [
+        122,
+        63,
+        301,
+        377
+      ],
+      "silhouette_iou": 0.98158,
+      "centroid_delta": [
+        0.116,
+        0.501
+      ]
+    },
+    {
+      "frame": 7,
+      "old_bbox": [
+        93,
+        62,
+        353,
+        336
+      ],
+      "new_bbox": [
+        93,
+        64,
+        351,
+        337
+      ],
+      "silhouette_iou": 0.96714,
+      "centroid_delta": [
+        -0.32,
+        1.023
+      ]
+    }
+  ]
+}

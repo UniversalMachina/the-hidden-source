@@ -1,0 +1,30 @@
+[
+  {
+    "panel": 0,
+    "before": 2,
+    "after": 3,
+    "failed_frame": 15,
+    "time_ms": 250
+  },
+  {
+    "panel": 1,
+    "before": 3,
+    "after": 4,
+    "failed_frame": 21,
+    "time_ms": 350
+  },
+  {
+    "panel": 2,
+    "before": 6,
+    "after": 7,
+    "failed_frame": 39,
+    "time_ms": 650
+  },
+  {
+    "panel": 3,
+    "before": 7,
+    "after": 0,
+    "failed_frame": 45,
+    "time_ms": 750
+  }
+]

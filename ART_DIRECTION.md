@@ -1,6 +1,8 @@
 # Art direction — v2 graphic silhouette direction
 
 ## Latest animation correction
+The newest user request authorizes frame interpolation between the reference-based whole-body drawings, plus white-background image generation and corrected warm skin on both hands. This supersedes the interpolation restriction below for V7. It does not authorize a return to cutout rigging. Compare stepped and interpolated motion and verify clean alpha on dark backgrounds.
+
 The user explicitly rejected the v4 rigged/cutout animation as unattractive. The required effect is hand-drawn, frame-by-frame whole-body animation: expressive silhouettes, drawn compression/extension, and naturally redrawn hair and cape. Do not use skeletal articulation, rotating separate body parts, geometry tweening or ghosted crossfades to simulate that effect. V5 is the drawn-animation study; V4 technical passes do not constitute artistic approval. Keep the simple original character/world direction and show the actual timed loop for review.
 
 ## Reference status

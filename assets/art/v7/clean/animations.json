@@ -1,0 +1,41 @@
+{
+  "texture": "res://assets/art/v7/clean/run_sheet.png",
+  "columns": 4,
+  "rows": 2,
+  "frame_size": [
+    256,
+    256
+  ],
+  "feet_pivot": [
+    128,
+    213
+  ],
+  "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "durations_ms": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100
+  ],
+  "fps": 10,
+  "loop": true,
+  "display_scale": 1.0,
+  "stride_px_per_cycle": 200,
+  "status": "clean_eight_source_frames_interpolation_pending",
+  "registration": "Common1774\u21921024resize, sharedY\u22125, no perposechanges",
+  "interpolated": false,
+  "cycle_ms": 800
+}

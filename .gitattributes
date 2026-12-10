@@ -9,3 +9,4 @@
 *.exe binary
 *.pck binary
 assets/references/**/*.html binary
+assets/art/v7/interpolated/dependencies/**/UPSTREAM_README.md binary

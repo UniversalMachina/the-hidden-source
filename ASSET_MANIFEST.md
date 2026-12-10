@@ -1,6 +1,25 @@
 # Asset manifest
 
-## Current run override: v3
+## V7 experimental run study and bridge drawings
+
+The V7 study keeps eight reference-derived full-body keys at 100ms exposures in the original 800ms cycle. The generated opaque white source at `assets/art/v7/source/white_source.png` is retained; white background removal produces runtime alpha in `assets/art/v7/clean/`. These are generated hand-drawn-style whole poses, not a skeletal or cutout rig. The V7 study is separate from the historical full-game v3 override documented below.
+
+Four new whole-body bridge drawings at 250, 350, 650 and 750ms repair duplicate-arm artifacts in failed interpolation. Independent review status is **experimental_anchor_review_passed**: suitable for experimental interpolation, with final synthesized motion review pending. The original eight clean keys remain unchanged. High backswing occurs somewhat early at 250/650ms, and slightly brighter green tunics may cause a color pulse; this approval does not establish a polished final loop.
+
+| File | Dimensions / format | Use / provenance |
+|---|---|---|
+| assets/art/v7/source/bridge_edit_targets.png | 1024×1024 RGB | Four failed RIFE 4.25 midpoints, composited on white, used as edit targets |
+| assets/art/v7/source/bridge_key_guides.png | 1536×1536 RGB | Original before/after keys for direct motion and appearance guidance |
+| assets/art/v7/source/bridge_candidate_white.png | 1254×1254 RGB | Retained built-in image edit output; four complete drawn-style poses |
+| assets/art/v7/source/bridge_candidate_alpha.png | 1254×1254 RGBA | White-matted source with protected ivory eyes and edge decontamination |
+| assets/art/v7/bridges/frame_250.png, frame_350.png, frame_650.png, frame_750.png | 256×256 RGBA each | Single common resize only; no per-pose warping, limb transforms or recentering; pivot (128,213) |
+| assets/art/v7/bridges/anchors.json | JSON | Four timed experimental anchors; original 800ms timing preserved |
+| assets/art/v7/bridges/endpoint_bridge_endpoint.jpg | 768×1136 RGB | Before/bridge/after correspondence proof under common registration |
+| assets/art/v7/bridges/candidate_anchor_loop.gif | 256×256 GIF | Silent held-drawing diagnostic, not synthesized interpolation |
+
+Prompts, source mapping, processing and known limitations are recorded in `assets/art/v7/bridges/PROMPTS.md`, `input_map.json` and `preparation.json`. Built-in generated/edit imagery is subject to applicable OpenAI terms. Motion provenance remains the CC0 rgsdev source documented below; no other third-party visual assets were introduced by this bridge work. No likeness claim is made.
+
+## Historical full-game run override: v3
 
 The user requested a focused smooth-running audit while retaining the simpler v2 style. `assets/art/v3/animations.json` inherits the full v2 definition and overrides only `run`; all scenery and other states remain v2. Independent asset review passed for integration, with P2 passing/flight limb ambiguity and native-motion polish still unverified. See `reviews/RUN_ANIMATION_AUDIT.md` and `assets/art/v3/README.md`.
 
@@ -89,6 +108,21 @@ The visual reference board and personal photographs described in the brief were 
 The reference-based run study uses rgsdev's **Character Prototype Animated**, published under CC0. Original listing: https://opengameart.org/content/character-prototype-animated ; author listing: https://rgsdev.itch.io/character-prototype-animated-cc0 . The archive license, saved listing evidence, original eight run PNGs, preview GIF, timing and common-crop mapping are retained in `assets/references/rgsdev-character-prototype/`. The author's preview exposes each frame for100ms (800ms cycle); the PNG alpha silhouettes match that GIF's order. V6 inherits this motion reference and timing, not third-party character appearance. Appearance replacement is generated with the built-in image tool and must be reviewed against the reference. CC0 removes a mandatory credit requirement, but author credit is retained here.
 
 ## Production import contract
+
+### V7 white-background and interpolation study
+
+Built-in image generation edited the existing original character artwork on white. Motion-reference licensing remains the V6 CC0 record above. Prompt and untouched source provenance are in `assets/art/v7/source/PROMPTS.md` and `README.md`.
+
+| Path | Dimensions | Purpose and status |
+|---|---|---|
+| assets/art/v7/source/white_source.png | 1774×887 RGB | Untouched generated eight-pose edit, warm-brown hands; art review passed |
+| assets/art/v7/source/white_clean.png | 1774×887 RGB | Exact-white source normalization |
+| assets/art/v7/clean/run_sheet.png | 1024×512 RGBA | Eight256px whole-body keys; extraction/color review passed; native study default |
+| assets/art/v7/source/bridge_candidate_white.png | 1254×1254 RGB | Four generated whole-body in-betweens on white; experimental anchors |
+| assets/art/v7/bridges/candidate_sheet.png | 512×512 RGBA | Four normalized bridge cells; see bridge preparation/manifest for actual individual frames |
+| assets/art/v7/interpolated/v7_bridged/run_sheet.png | 2048×1536 RGBA |48samples:8keys+4bridges+36neural in-betweens over800ms; experimental comparison only, residual artifacts |
+
+Interpolation dependency licenses/provenance are retained in `assets/art/v7/interpolated/dependencies/`. Downloaded weights are excluded from Git and Godot imports/exports. Other V7 neural trials are rejected diagnostic evidence, not production assets.
 
 - Player: transparent 192×192 normalized frames; root pivot `(96, 176)` at the feet. Display sprite scale around 0.5.
 - States: idle, run, jump, fall, land, double_jump, dash, attack, hurt, victory.

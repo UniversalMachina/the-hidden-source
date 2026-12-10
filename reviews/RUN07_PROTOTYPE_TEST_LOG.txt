@@ -1,0 +1,15 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS: Clean source preserves eight keys and800ms cycle
+PASS: No audio, HUD or rig nodes
+PASS: Every exposure boundary and atlas cell is exact, smoothing=false
+PASS: Loop has no accumulated duration drift, smoothing=false
+PASS: All original keys occur at100ms boundaries, smoothing=false
+PASS: Every exposure boundary and atlas cell is exact, smoothing=true
+PASS: Loop has no accumulated duration drift, smoothing=true
+PASS: All original keys occur at100ms boundaries, smoothing=true
+PASS: 60Hz exposes48distinct samples per800ms without duplicate indexing
+PASS: Unapproved interpolation is unavailable in prototype
+PASS: Camera and heroine remain aligned across render interpolation fractions
+PASS: Cruise preserves800ms loop and200px chosen stride
+WHITE_RUN_RESULT: 12 checks, 0 failures

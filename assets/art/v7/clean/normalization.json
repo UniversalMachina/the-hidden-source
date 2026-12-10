@@ -1,0 +1,103 @@
+{
+  "source_size": [
+    1774,
+    887
+  ],
+  "atlas_size": [
+    1024,
+    512
+  ],
+  "shared_scale": 0.5772266065388951,
+  "shared_translation": [
+    0,
+    -5
+  ],
+  "pivot": [
+    128,
+    213
+  ],
+  "frames": [
+    {
+      "index": 0,
+      "alpha_bbox": [
+        57,
+        34,
+        190,
+        213
+      ],
+      "sole_y": 213
+    },
+    {
+      "index": 1,
+      "alpha_bbox": [
+        75,
+        35,
+        175,
+        213
+      ],
+      "sole_y": 213
+    },
+    {
+      "index": 2,
+      "alpha_bbox": [
+        71,
+        31,
+        176,
+        213
+      ],
+      "sole_y": 213
+    },
+    {
+      "index": 3,
+      "alpha_bbox": [
+        56,
+        31,
+        203,
+        191
+      ],
+      "sole_y": 191
+    },
+    {
+      "index": 4,
+      "alpha_bbox": [
+        60,
+        34,
+        196,
+        214
+      ],
+      "sole_y": 214
+    },
+    {
+      "index": 5,
+      "alpha_bbox": [
+        75,
+        37,
+        177,
+        214
+      ],
+      "sole_y": 214
+    },
+    {
+      "index": 6,
+      "alpha_bbox": [
+        70,
+        31,
+        174,
+        214
+      ],
+      "sole_y": 214
+    },
+    {
+      "index": 7,
+      "alpha_bbox": [
+        53,
+        32,
+        203,
+        190
+      ],
+      "sole_y": 190
+    }
+  ],
+  "white_cleanup": "source/cleanup_report.json",
+  "hand_colors": "clean/hand_color_report.json"
+}
