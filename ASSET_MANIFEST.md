@@ -109,7 +109,15 @@ The reference-based run study uses rgsdev's **Character Prototype Animated**, pu
 
 ## Production import contract
 
+### V9 reference palette, scenery and character style studies
+
+`assets/art/v9/environment/{far,middle,ground}.png` are original built-in reference-guided outputs, respectively1672×941RGB,1774×887RGBA and2172×724RGBA. Palette/source/layout/prompt records are in V9. The exact seven-color heroine remap initially preserved V8alpha; subsequent authorized white/ivory fringe cleanup changes a documented small alpha mask while preserving eye whites and originalRGBsource files. See RUN11 for precise pixel counts and evidence.
+
+`assets/art/v9/style-study/` retains generated single-scene character proposals A(restrained),B(painted),C(cuter bare-cheek),and D(`smaller-simple-dress-scene.png`,latest requested smaller/plain-dress/reference-face direction). Each is1672×941RGB, with unchanged original output saved and prompts retained. Comparisons/closeups are simple image layouts/crops. These scenes are not animation sprite sheets or proof of temporal paint consistency; the current three-pose video uses the older flat artwork.
+
 ### V8 reference heroine motion study
+
+V8 warm-environment follow-up: `assets/art/v8/environment/far.png` (1672×941RGB), `middle.png` (1774×887RGBA) and `ground.png` (2172×724RGBA) are original built-in generated painterly scenery. Their prompts are in `environment/PROMPTS.md`; real alpha is retained for middle/ground. Sourceground contact row264 is recorded in `layout.json` to place the heroine against the visible grass surface. New `rgba/frame_01.png` through `frame_03.png` remove only backdrop white from original727px character drawings, retaining enclosed eye white. RUN09 reviews the actual continuous parallax preview. These assets belong to an isolated study, not a whole-game replacement.
 
 `assets/art/v8/source/user_reference.png` is the user-supplied design board. `run_three_raw.png` and `run_three_cleanup_generated.png` in the same directory are untouched built-in image-generation outputs,2164×727RGB. `assets/art/v8/three_pose_flat.png` is their seven-color cleanup. Three727×727RGB white-background frames are in `assets/art/v8/frames/`, using whole-image horizontal waist registration. They are neighboring poses at12drawings/sec, not a full loop. Prompts, provenance, palette and limitations are in the V8 README/JSON/source prompt record; independent review is `reviews/RUN08_AUDIT.md`. This study does not replace existing game artwork.
 

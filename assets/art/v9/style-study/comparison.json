@@ -1,0 +1,25 @@
+{
+  "kind": "single-pose generated style comparison, not animation",
+  "source_images": [
+    "restrained-scene.png",
+    "painted-scene.png"
+  ],
+  "source_size": [
+    1672,
+    941
+  ],
+  "closeup_crop_shared": [
+    340,
+    435,
+    760,
+    855
+  ],
+  "closeup_display_size": [
+    600,
+    600
+  ],
+  "painting_modified_by_compositor": false,
+  "style_a": "restrained colored contours and broad cel shadows",
+  "style_b": "painted forms, brush texture and dimensional sunset lighting",
+  "limit": "Generated scene edits have small pose/background differences; comparison is not pixel-registered animation evidence."
+}

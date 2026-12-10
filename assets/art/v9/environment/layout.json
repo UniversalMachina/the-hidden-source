@@ -1,0 +1,9 @@
+{
+  "ground_visible_top_px": 528,
+  "ground_visible_top_basis": "First source row alpha>200 across99percent of width",
+  "display_sizes": {"far": [1280,720], "middle": [1536,768], "ground": [1152,384]},
+  "background_fill": "#30212F",
+  "source_sizes": {"far": [1672,941], "middle": [1774,887], "ground": [2172,724]},
+  "generation": "built-in image tool, reference-guided, original outputs preserved",
+  "direction": "deep plum and indigo shadows, crimson sky, orange sun as concentrated light"
+}

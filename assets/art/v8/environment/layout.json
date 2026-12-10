@@ -1,0 +1,13 @@
+{
+  "ground_visible_top_px": 264,
+  "ground_visible_top_basis": "First source row with alpha>200 across at least99percent of width; decorativegrass protrudes above",
+  "source_sizes": {
+    "far": [1672, 941],
+    "middle": [1774, 887],
+    "ground": [2172, 724]
+  },
+  "generation": "built-in image tool; original outputs preserved",
+  "far_opaque": true,
+  "middle_and_ground_have_real_alpha": true,
+  "palette_direction": "scarlet, vermilion, orange and golden yellow with distant turquoise river accents"
+}

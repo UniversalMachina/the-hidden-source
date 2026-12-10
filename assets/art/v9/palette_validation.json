@@ -1,0 +1,38 @@
+{
+  "checks": [
+    {
+      "pose": 0,
+      "alpha_pixel_exact": true,
+      "alpha_comparison_reference": "current cleaned V8 cutout, not historical border-only extraction",
+      "geometry_unchanged_by_palette_remap": true,
+      "all_source_colors_mapped": true,
+      "opaque_colors": 7
+    },
+    {
+      "pose": 1,
+      "alpha_pixel_exact": true,
+      "alpha_comparison_reference": "current cleaned V8 cutout, not historical border-only extraction",
+      "geometry_unchanged_by_palette_remap": true,
+      "all_source_colors_mapped": true,
+      "opaque_colors": 7
+    },
+    {
+      "pose": 2,
+      "alpha_pixel_exact": true,
+      "alpha_comparison_reference": "current cleaned V8 cutout, not historical border-only extraction",
+      "geometry_unchanged_by_palette_remap": true,
+      "all_source_colors_mapped": true,
+      "opaque_colors": 7
+    }
+  ],
+  "original_files_unchanged": true,
+  "mapping": {
+    "#211A25": "#211A25",
+    "#97502F": "#97502F",
+    "#204CDD": "#2E355C",
+    "#ED3D30": "#9C2626",
+    "#FFC438": "#CD732B",
+    "#FFF0D4": "#F0C697",
+    "#FFFFFF": "#FFFFFF"
+  }
+}

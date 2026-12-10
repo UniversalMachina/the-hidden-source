@@ -1,0 +1,23 @@
+{
+  "method": "Exact one-to-one RGB substitution from seven-color V8 heroine; alpha and pose geometry unchanged",
+  "reference_sampling": "Parent sampled median RGB at swatch centers on the user's reattached concept board",
+  "reference_swatches": {
+    "navy": "#2E355C",
+    "brick": "#9C2626",
+    "gold_ochre": "#CD732B",
+    "ivory": "#F0C697",
+    "teal": "#3E7285",
+    "plum": "#3A252B"
+  },
+  "mapping": {
+    "#211A25": "#211A25",
+    "#97502F": "#97502F",
+    "#204CDD": "#2E355C",
+    "#ED3D30": "#9C2626",
+    "#FFC438": "#CD732B",
+    "#FFF0D4": "#F0C697",
+    "#FFFFFF": "#FFFFFF"
+  },
+  "background_fill": "#30212F",
+  "unchanged": ["skin", "hair and outline", "eye white", "alpha", "three source poses"]
+}

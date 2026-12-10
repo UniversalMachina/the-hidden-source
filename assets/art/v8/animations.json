@@ -22,8 +22,81 @@
   "drawing_fps": 12,
   "segment_ms": 250,
   "preview_output_fps": 60,
-  "preview_reset_break_ms": 500,
-  "preview_duration_seconds": 6,
+  "preview_reset_break_ms": 0,
+  "preview_duration_seconds": 8,
+  "rgba_frame_paths": [
+    "rgba/frame_01.png",
+    "rgba/frame_02.png",
+    "rgba/frame_03.png"
+  ],
+  "feet_pivot": [
+    400,
+    708
+  ],
+  "display_scale": 0.3463203463203463,
+  "alpha_extraction": "border-connected white removed; known eye white preserved; motif white converted to ivory; other white artifacts cleaned; tiny ivory boundary fragments removed; transparent RGB extruded from nearest paint",
+  "alpha_revision": "edge_cleanup_v3; alpha differs from previous border-only extraction at removed white and ivory fringe pixels",
+  "alpha_checks": [
+    {
+      "pose": 0,
+      "eye_white_pixels_preserved": 440,
+      "eye_white_pixel_exact": true,
+      "motif_white_pixels_recolored_ivory": 187,
+      "edge_white_flakes_removed": 1,
+      "interior_white_pixels_filled_from_nearest_paint": 55,
+      "ivory_boundary_fragments_removed": 505,
+      "ivory_boundary_pixels_removed": 633,
+      "nonwhite_source_pixels_removed_as_fringe": 633,
+      "alpha_pixels_changed_from_border_only_cutout": 634,
+      "opaque_white_outside_eye": 0,
+      "retained_nonwhite_art_pixel_exact": true,
+      "transparent_RGB_extruded": true,
+      "transparent_white_RGB_pixels": 0,
+      "removed_background_pixels": 348864,
+      "original_RGB_source_unchanged": true
+    },
+    {
+      "pose": 1,
+      "eye_white_pixels_preserved": 411,
+      "eye_white_pixel_exact": true,
+      "motif_white_pixels_recolored_ivory": 150,
+      "edge_white_flakes_removed": 0,
+      "interior_white_pixels_filled_from_nearest_paint": 33,
+      "ivory_boundary_fragments_removed": 449,
+      "ivory_boundary_pixels_removed": 578,
+      "nonwhite_source_pixels_removed_as_fringe": 578,
+      "alpha_pixels_changed_from_border_only_cutout": 578,
+      "opaque_white_outside_eye": 0,
+      "retained_nonwhite_art_pixel_exact": true,
+      "transparent_RGB_extruded": true,
+      "transparent_white_RGB_pixels": 0,
+      "removed_background_pixels": 359596,
+      "original_RGB_source_unchanged": true
+    },
+    {
+      "pose": 2,
+      "eye_white_pixels_preserved": 430,
+      "eye_white_pixel_exact": true,
+      "motif_white_pixels_recolored_ivory": 137,
+      "edge_white_flakes_removed": 1,
+      "interior_white_pixels_filled_from_nearest_paint": 32,
+      "ivory_boundary_fragments_removed": 493,
+      "ivory_boundary_pixels_removed": 631,
+      "nonwhite_source_pixels_removed_as_fringe": 631,
+      "alpha_pixels_changed_from_border_only_cutout": 632,
+      "opaque_white_outside_eye": 0,
+      "retained_nonwhite_art_pixel_exact": true,
+      "transparent_RGB_extruded": true,
+      "transparent_white_RGB_pixels": 0,
+      "removed_background_pixels": 352797,
+      "original_RGB_source_unchanged": true
+    }
+  ],
+  "source_frame_sha256": [
+    "5c618fbe70765ca4f1433cfa35fc7331f8ba7d216514c56de6eeb8e53f952e63",
+    "8c5feae95f10c89cde8120cb09d3452ee70db953292fc893986154ad5a35f890",
+    "a540a8a74a711605d879c03cbc40dd51c2bdfc7a5375a39d260b649b544a0b65"
+  ],
   "palette": [
     "#211A25",
     "#97502F",
@@ -55,6 +128,7 @@
   "rig": false,
   "frame_interpolation": false,
   "audio": false,
-  "status": "reviewed_three_pose_flat_study",
-  "review": "reviews/RUN08_AUDIT.md"
+  "status": "cleaned_three_pose_preview_rendered",
+  "edge_cleanup_review": "Targeted fringe proof passed independent visual review; character style study remains separate",
+  "source_pose_layout_unchanged": true
 }
