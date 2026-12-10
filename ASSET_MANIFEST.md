@@ -109,6 +109,10 @@ The reference-based run study uses rgsdev's **Character Prototype Animated**, pu
 
 ## Production import contract
 
+### V8 reference heroine motion study
+
+`assets/art/v8/source/user_reference.png` is the user-supplied design board. `run_three_raw.png` and `run_three_cleanup_generated.png` in the same directory are untouched built-in image-generation outputs,2164×727RGB. `assets/art/v8/three_pose_flat.png` is their seven-color cleanup. Three727×727RGB white-background frames are in `assets/art/v8/frames/`, using whole-image horizontal waist registration. They are neighboring poses at12drawings/sec, not a full loop. Prompts, provenance, palette and limitations are in the V8 README/JSON/source prompt record; independent review is `reviews/RUN08_AUDIT.md`. This study does not replace existing game artwork.
+
 ### V7 white-background and interpolation study
 
 Built-in image generation edited the existing original character artwork on white. Motion-reference licensing remains the V6 CC0 record above. Prompt and untouched source provenance are in `assets/art/v7/source/PROMPTS.md` and `README.md`.

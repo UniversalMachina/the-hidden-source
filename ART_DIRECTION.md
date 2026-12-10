@@ -1,11 +1,17 @@
 # Art direction — v2 graphic silhouette direction
 
 ## Latest animation correction
+
+V8 supersedes the following historical direction. User-supplied reference: `assets/art/v8/source/user_reference.png`. Character: compact Black heroine, large gathered natural puff with gold band, gold earrings, ivory diagonal wrap, cobalt-blue fabric, vermilion skirt, yellow-gold sash; strict flat fills with no gradients/textures/mottling.12drawings/sec, whole-body drawings, no rig or neural interpolation. The world should use enormous scarlet suns, fiery sunsets, emerald forests, electric-blue waters, golden vegetation and violet skies, with regional palettes inspired by Gabonese landscapes and visual culture. Subtle Christian themes and a fantasy story inspired by the Fang Mvett epic belong to the broader concept; the current deliverable is only three run poses, not implementation of that world/story or a claim of cultural accuracy. Review `assets/art/v8/README.md` before continuing.
 The newest user request authorizes frame interpolation between the reference-based whole-body drawings, plus white-background image generation and corrected warm skin on both hands. This supersedes the interpolation restriction below for V7. It does not authorize a return to cutout rigging. Compare stepped and interpolated motion and verify clean alpha on dark backgrounds.
 
 The user explicitly rejected the v4 rigged/cutout animation as unattractive. The required effect is hand-drawn, frame-by-frame whole-body animation: expressive silhouettes, drawn compression/extension, and naturally redrawn hair and cape. Do not use skeletal articulation, rotating separate body parts, geometry tweening or ghosted crossfades to simulate that effect. V5 is the drawn-animation study; V4 technical passes do not constitute artistic approval. Keep the simple original character/world direction and show the actual timed loop for review.
 
 ## Reference status
+
+### V8 world/story brief retained for later work
+
+The water-powered heroine explores lush tropical forests, enormous waterfalls, colorful villages, carved sculptures, supernatural masks and monumental rocks. Beauty, wonder, romance and life take precedence over gloom. Painterly environmental richness contrasts with economical flat-color characters; build an original Central African fantasy identity. The story gradually reveals supernatural immortals inspired by the Fang Mvett epic. An enormous sacred rock conceals the world's life-giving waters; restoring it may require the heroine's self-sacrifice. Exploration, fluid combat and environmental storytelling carry subtle themes of love, faith and redemption. These are creative goals, not verified cultural or religious representations, and are outside the present three-image test.
 Latest user steering supersedes the initial painted-storybook proposal: original graphic silhouettes and layered atmosphere inspired by Hollow Knight's clarity, with a clean platformer presentation. The user rejected the first art/UI pass. The current direction reference is `assets/art/v2/source/direction_concept.png`, independently inspected in `reviews/V2_DIRECTION_REVIEW.md`. This static precheck permits provisional asset/content production; it is not a finished-game visual pass. The actual original board and personal photographs remain absent, so likeness and fidelity to that absent board are unverified. Do not copy Hollow Knight characters, masks, architecture, UI or assets.
 
 ## Cohesion

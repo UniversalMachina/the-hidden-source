@@ -1,0 +1,60 @@
+{
+  "kind": "three consecutive run drawings; incomplete motion segment, not seamless cycle",
+  "frame_paths": [
+    "frames/frame_01.png",
+    "frames/frame_02.png",
+    "frames/frame_03.png"
+  ],
+  "source_size": [
+    2164,
+    727
+  ],
+  "cell_size": [
+    727,
+    727
+  ],
+  "crop_boundaries_x": [
+    0,
+    721,
+    1443,
+    2164
+  ],
+  "drawing_fps": 12,
+  "segment_ms": 250,
+  "preview_output_fps": 60,
+  "preview_reset_break_ms": 500,
+  "preview_duration_seconds": 6,
+  "palette": [
+    "#211A25",
+    "#97502F",
+    "#204CDD",
+    "#ED3D30",
+    "#FFC438",
+    "#FFF0D4",
+    "#FFFFFF"
+  ],
+  "palette_cleanup": "nearest Lab class, one shared seven-color palette",
+  "source_preserved": true,
+  "registration": "whole-drawing horizontal waist alignment only",
+  "source_waist_landmark_x": [
+    429,
+    1090,
+    1827
+  ],
+  "target_waist_x": 400,
+  "whole_frame_x_translations": [
+    -29,
+    31,
+    16
+  ],
+  "vertical_offsets": [
+    0,
+    0,
+    0
+  ],
+  "rig": false,
+  "frame_interpolation": false,
+  "audio": false,
+  "status": "reviewed_three_pose_flat_study",
+  "review": "reviews/RUN08_AUDIT.md"
+}
