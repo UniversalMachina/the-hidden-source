@@ -1,0 +1,57 @@
+# Love Loves: next-agent handoff
+
+## Follow-up implementation
+
+The requested focused prototype now exists under `assets/art/v4/` and `scenes/run_prototype.tscn`. It uses one generated cutout kit, continuous rig motion, intentional compression/extension, and layered coast parallax. Silent review media is in `build/run-prototype/`; the MP4 is an external animation mockup, not recorded Godot gameplay. Read `assets/art/v4/README.md` and `reviews/RUN04_AUDIT.md` before further changes. The full game still uses the prior assets. User review and native rendered feel remain pending; do not repeat the original handoff work or declare the old 0.3 cycle approved.
+
+## Current user request (10 December 2026)
+
+The user finds the 0.3 run animation unsmooth and jittery. Previous automated passes do **not** override this feedback. Generate different character artwork and get one convincing run cycle working before expanding the game. Deliver a small, silent proof of concept of the girl running through a stylized environment with layered 2.5D parallax. Keep the artwork simple and expressive: strong silhouettes, restrained shading, atmospheric depth inspired by Hollow Knight, with original characters and scenery. Avoid detailed decoration, title screens, labels and UI clutter.
+
+This file is the requested handoff. No replacement artwork or new proof-of-concept video was produced in the handoff turn. The next agent should implement and test the work below, not just write another plan.
+
+## Working rules
+
+- Do not play audio or launch a visible desktop game/editor. This user restriction remains in effect until explicitly lifted. Use `--headless --audio-driver Dummy` for engine checks. A requested silent video/GIF artifact is allowed; do not open a media player or autoplay audio.
+- Prioritize the run cycle and a short demonstration. Do not redesign all levels, add features, or repackage the entire game before the animation looks convincing.
+- Use the available image-generation skill/tool for new raster art; preserve prompts, source outputs and provenance. Use original designs. Preserve previous assets and the 0.2/0.3 packages for comparison.
+- The user has requested multiple agents and independent auditing. Assign art/animation and technical review to separate agents when useful; agree on file ownership before parallel edits. See AGENT_RESPONSIBILITIES.md for existing roles.
+- Keep progress messages and the final response brief. Link the silent demonstration and honest test results. Do not equate code checks, landmark metrics or a successful export with visual approval.
+- Avoid broad physics/level changes. Keep movement responsiveness and the clean, directly playable presentation.
+
+## Starting point and known weaknesses
+
+- Workspace: `D:\AnniveseryGame`; Godot 4.5.1; baseline commit `d5f968c`.
+- Player: `scripts/player.gd`; active run contract: `assets/art/v3/animations.json`; other animations inherit `assets/art/v2/animations.json`.
+- Current run atlas: `assets/art/v3/run_sheet.png`, eight 192px cells in a 4x2 grid, display scale 0.51, pivot [96,176], stride 200px/cycle. Run frame selection uses distance travelled, not the JSON fps value. Do not assume changing fps will fix it.
+- V3 was assembled from two generated half-cycles. Passing/flight limb identity is ambiguous; anatomy, silhouette and pose spacing may vary despite improved landmark alignment. Treat this as a likely contributor, not a proven sole cause.
+- Existing previews: `assets/art/v3/run/run_enlarged.gif`, `run_gameplay_scale.gif`, `idle_run_transition.gif`. Compare at actual gameplay size as well as enlarged.
+- Physics interpolation is enabled. Camera updates and moving-platform visuals were adjusted in 0.3. Interpolation smooths transforms; it does not create in-between sprite poses. Investigate sprite cadence, render/physics timing and camera-relative motion separately.
+- `scripts/presentation.gd` already draws background and midground with camera-dependent factors 0.08 and 0.24, plus a small foreground offset. Improve and demonstrate these layers rather than claiming parallax is entirely absent. Inspect camera-relative drawing for mismatched interpolated positions.
+- Prior reports: `reviews/RUN_ANIMATION_AUDIT.md`, `QA_REPORT.md`. Previous checks passed, but native visual feel was unverified and the user now reports jitter.
+
+## Focused implementation
+
+1. Reproduce the visible problem in a short controlled comparison using the current atlas. Separate pose popping from sprite-origin drift, foot sliding, uneven timing and background/camera stutter.
+2. Generate a coherent new character/run design under `assets/art/v4/`. Establish consistent proportions, outfit, viewing angle and line weight. Build clear contact, down, passing and flight poses for both legs. Prefer a coherent full cycle over splicing unrelated sheets. Use enough well-spaced in-betweens (for example 12-16 frames, or a consistently rigged cutout) if needed; more frames alone are not proof of smoothness.
+3. Align a stable body/root reference while retaining natural vertical bob, grounded contact and airborne clearance. Do not pin every foot to the ground or normalize each changing silhouette independently. Keep near/far limbs readable; remove anatomy morphing and abrupt cape/hair jumps. Verify the final-to-first seam.
+4. Match ground travel to authored stride and contact timing. Check slow acceleration, cruise, braking, reversal and idle/run transitions. Avoid phase resets or a frozen/sliding frame at the transition. Preserve compatibility with existing jump/attack states.
+5. Make a small reusable proof-of-concept scene: flat readable terrain, the girl running, distant sky/landscape, a middle layer and sparse foreground. Distant layers move slower than near layers with restrained contrast and seamless wrapping. Keep the character unobscured. Show sustained running, then a stop/turn/restart to expose transition problems. No gameplay titles or decorative HUD.
+6. Produce an 8-15 second silent clip at a stable frame rate, preferably 60fps MP4 plus a small GIF preview. Include actual-size and close-up run evidence. Use an offscreen rendering/capture method that respects the no-visible-launch rule. If the clip is composited outside Godot, label it **animation mockup**, not gameplay footage, and separately verify the engine contract. If engine rendering cannot be captured under these restrictions, report that limitation instead of silently opening a window or presenting mockup evidence as runtime proof.
+
+## Validation and acceptance
+
+- Independently watch several loops at normal speed, at gameplay scale, and frame by frame. Review first/last seam, consistent anatomy, stable root, natural bob, alternating limb identity, foot contact/sliding, cadence and cape/hair continuity. Record concrete defects; do not approve on metrics alone.
+- Compare old/new against the same background and motion. Check parallax at steady camera movement and reversal, including repeat seams and camera/player relative jitter. Where supported, compare 30/60/120 render timing with fixed physics timing; report the actual conditions tested.
+- Run focused animation/presentation tests after changes. Add checks only for actual regressions or new contracts; update version-specific assertions and export filters if selecting v4. Run gameplay/integration tests if shared movement/state logic changes. Do not blindly repeat unrelated full-game tests for an asset-only prototype.
+- Existing silent test commands, from project root:
+
+```powershell
+& .\tools\godot\Godot_v4.5.1-stable_win64_console.exe --headless --audio-driver Dummy --editor --path . --import
+& .\tools\godot\Godot_v4.5.1-stable_win64_console.exe --headless --audio-driver Dummy --path . --script tests/animation_test.gd
+& .\tools\godot\Godot_v4.5.1-stable_win64_console.exe --headless --audio-driver Dummy --path . --script tests/presentation_test.gd
+& .\tools\godot\Godot_v4.5.1-stable_win64_console.exe --headless --audio-driver Dummy --path . --script tests/gameplay_test.gd
+& .\tools\godot\Godot_v4.5.1-stable_win64_console.exe --headless --audio-driver Dummy --path . --script tests/integration_test.gd
+```
+
+- Deliver: new artwork/animation source and metadata, playable prototype scene, silent clip/preview, and a short independent review distinguishing observed visual quality from automated checks and remaining uncertainty. The first milestone is a convincing run/parallax proof of concept, not a finished gift release.

@@ -1,0 +1,277 @@
+{
+  "source": "assets/art/v4/source/hero_cutout_source.png",
+  "source_size": [
+    1254,
+    1254
+  ],
+  "note": "Approximate manually inspected attachment anchors; rig owner may tune once. No independent animation poses.",
+  "parts": {
+    "head": {
+      "size": [
+        333,
+        383
+      ],
+      "source_rect": [
+        42,
+        24,
+        375,
+        407
+      ],
+      "source_edge_warning": false,
+      "anchors": {
+        "neck": [
+          231,
+          301
+        ]
+      }
+    },
+    "torso": {
+      "size": [
+        216,
+        331
+      ],
+      "source_rect": [
+        520,
+        65,
+        736,
+        396
+      ],
+      "source_edge_warning": false,
+      "anchors": {
+        "neck": [
+          108,
+          15
+        ],
+        "shoulder": [
+          144,
+          47
+        ],
+        "waist": [
+          106,
+          205
+        ],
+        "hip": [
+          106,
+          292
+        ]
+      }
+    },
+    "cape": {
+      "size": [
+        339,
+        374
+      ],
+      "source_rect": [
+        876,
+        33,
+        1215,
+        407
+      ],
+      "source_edge_warning": false,
+      "anchors": {
+        "attachment": [
+          304,
+          25
+        ],
+        "trailing_tip": [
+          40,
+          331
+        ]
+      }
+    },
+    "upper_arm": {
+      "size": [
+        126,
+        330
+      ],
+      "source_rect": [
+        156,
+        466,
+        282,
+        796
+      ],
+      "source_edge_warning": false,
+      "anchors": {
+        "shoulder": [
+          67,
+          25
+        ],
+        "elbow": [
+          37,
+          304
+        ]
+      }
+    },
+    "forearm": {
+      "size": [
+        92,
+        329
+      ],
+      "source_rect": [
+        585,
+        466,
+        677,
+        795
+      ],
+      "source_edge_warning": false,
+      "anchors": {
+        "elbow": [
+          46,
+          27
+        ],
+        "wrist": [
+          43,
+          249
+        ],
+        "fist": [
+          42,
+          295
+        ]
+      }
+    },
+    "thigh": {
+      "size": [
+        164,
+        344
+      ],
+      "source_rect": [
+        960,
+        460,
+        1124,
+        804
+      ],
+      "source_edge_warning": false,
+      "anchors": {
+        "hip": [
+          84,
+          32
+        ],
+        "knee": [
+          74,
+          313
+        ]
+      }
+    },
+    "shin_with_boot": {
+      "size": [
+        163,
+        364
+      ],
+      "source_rect": [
+        139,
+        869,
+        302,
+        1233
+      ],
+      "source_edge_warning": false,
+      "anchors": {
+        "knee": [
+          61,
+          30
+        ],
+        "ankle": [
+          51,
+          271
+        ],
+        "toe": [
+          146,
+          347
+        ]
+      }
+    },
+    "hair": {
+      "size": [
+        304,
+        335
+      ],
+      "source_rect": [
+        457,
+        881,
+        761,
+        1216
+      ],
+      "source_edge_warning": false,
+      "anchors": {
+        "attachment": [
+          253,
+          34
+        ]
+      }
+    },
+    "collar": {
+      "size": [
+        317,
+        112
+      ],
+      "source_rect": [
+        885,
+        989,
+        1202,
+        1101
+      ],
+      "source_edge_warning": false,
+      "anchors": {
+        "clasp": [
+          169,
+          59
+        ]
+      }
+    },
+    "shin": {
+      "size": [
+        106,
+        286
+      ],
+      "source_rect": [
+        139,
+        869,
+        245,
+        1155
+      ],
+      "source_edge_warning": false,
+      "intentional_joint_overlap": true,
+      "anchors": {
+        "knee": [
+          61,
+          30
+        ],
+        "ankle": [
+          51,
+          271
+        ]
+      }
+    },
+    "boot": {
+      "size": [
+        163,
+        127
+      ],
+      "source_rect": [
+        139,
+        1106,
+        302,
+        1233
+      ],
+      "source_edge_warning": false,
+      "intentional_joint_overlap": true,
+      "anchors": {
+        "ankle": [
+          51,
+          34
+        ],
+        "heel": [
+          18,
+          118
+        ],
+        "toe": [
+          146,
+          110
+        ],
+        "sole": [
+          78,
+          122
+        ]
+      }
+    }
+  }
+}

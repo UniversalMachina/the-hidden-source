@@ -1,0 +1,29 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS: Prototype has no HUD, title, audio player, or full-game scene dependencies
+PASS: Run atlas is 60 uniform 256px cells in a 10x6 grid
+PASS: Reference idle shares the same 256px canvas
+PASS: Runtime metadata matches the baked reference atlas
+PASS: Unit display scale preserves the authored 240px stride and fixed pivot
+PASS: All nine original cutout textures are available to the continuous rig
+MEASURE native/Python maximum pose error=0.00001525878906 px
+PASS: Continuous Godot joint positions match the source rig's 60 reference poses
+PASS: First/last phase seam is continuous for both feet and body
+PASS: Zero-speed idle stands taller and is independent of hidden run phase
+PASS: Cruise stance foot stays fixed against ground travel in both facing directions
+PASS: Native affine bone mapping preserves both named anatomical anchors
+PASS: Acceleration reaches cruise smoothly in one third of a second
+PASS: A 0.8-second cruise advances exactly one 240px gait cycle
+PASS: 30/60/120Hz interpolation samples keep camera and character on one stable root
+PASS: Interpolated phase crosses atlas seam forward without rewinding
+PASS: Braking reaches an upright idle without a frozen airborne pose
+PASS: Idle does not advance the underlying stride
+PASS: Restart blends continuous rig pose strength without hard-switching a full run pose
+PASS: Reverse travel reaches the matching left-facing cruise
+PASS: Parallax layers preserve their ordered camera-travel ratios
+PASS: Mirrored background repeats meet at identical source edges in both directions
+PASS: Twelve-second demonstration contains cruise, stop, reverse and final idle
+PASS: Actual input dispatch takes control from automatic demonstration
+PASS: Releasing manual input brakes to idle
+PASS: R dispatch resets the demonstration and interpolation state
+RUN_PROTOTYPE_RESULT: 25 checks, 0 failures
