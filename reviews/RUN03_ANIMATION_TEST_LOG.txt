@@ -1,0 +1,30 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+MEASURE slow={ "distance": 140.000511169434, "changes": 5, "state": "run" } full={ "distance": 699.999420166016, "changes": 28, "state": "run" }
+PASS: Both analog slow motion and full-speed motion use the run state
+PASS: Run pose cadence follows distance at slow and full speed
+PASS: Full-speed cycle retains approximately 14 authored poses per second
+PASS: Small analog speed fluctuations do not flicker between idle and run
+PASS: Stopping returns to idle without continuing a run cycle
+PASS: A fresh run starts from the authored contact pose after a full stop
+ANIMATION_CONTRACT path=res://assets/art/v3/animations.json texture=res://assets/art/v3/run_sheet.png grid=4x2
+PASS: Runtime run texture matches the authoritative animation contract
+PASS: Runtime atlas grid follows the selected animation contract
+MEASURE idle_attack=[15, 15, 15, 15, 16, 16, 16, 16, 16, 17, 17, 17] slow_attack=[15, 15, 15, 15, 16, 16, 16, 16, 16, 17, 17, 17]
+PASS: Attack pose timing is independent of preceding slow-run cadence
+PASS: All three authored attack poses appear within the attack window
+MEASURE uninterrupted={ "x": 327.333648681641, "frame": 5, "state": "run" } interrupted={ "x": 327.333648681641, "frame": 5, "state": "run" }
+PASS: Animation-only interruption leaves measured movement unchanged
+PASS: Brief attack preserves the underlying run stride phase
+PASS: Reversal keeps attack facing responsive while run art follows current travel
+PASS: Run art turns when actual travel reverses
+PASS: Low analog input updates combat facing consistently with visible travel
+PASS: A moving landing resumes gait immediately instead of sliding in a planted pose
+PASS: A stationary landing retains its authored landing pose
+PASS: Holding input against a solid wall stays idle without cycling a stationary gait
+PASS: A stationary moving-platform rider stays idle while the platform carries her
+PASS: Disabled run override does not walk in place without displacement
+PASS: Slow cinematic motion uses displacement-matched cadence
+PASS: Cinematic victory remains a timed authored animation
+PASS: Authored feet pivot remains aligned with the physics origin
+ANIMATION_RESULT: 23 checks, 0 failures

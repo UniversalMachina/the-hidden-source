@@ -27,3 +27,7 @@ Statuses: planned / in progress / evidence ready / independently passed / blocke
 - Actual v2 generated assets were statically inspected. In-game animation quality and complete rendered appearance still require visual playtesting.
 
 Each review report must state severity (P0–P3), evidence, correction, acceptance criteria and verdict. Implementers fix their own findings; independent reviewers verify the correction. Maximum three focused rounds before unresolved issues go to the lead. An archive may be labeled a development build if a release gate remains unsatisfied; never call such a build the finished gift.
+
+## 0.3 requested running audit
+
+Dedicated asset, gameplay and independent review passes found and corrected body alignment drift, speed-inconsistent gait cadence, animation interruption resets, reverse-facing glide and frozen moving landings. A dedicated v3 atlas preserves the simple v2 direction, while other states continue using v2. Camera/player/platform interpolation and teleport resets were added without retuning movement or level data. Actual evidence and residual gait/native-motion limits are recorded in `reviews/RUN_ANIMATION_AUDIT.md`. The 0.3 review package contains the updated silent preview and preserves prior 0.2 ZIPs.

@@ -23,6 +23,7 @@ environment/defaults/default_clear_color=Color(0.025, 0.06, 0.12, 1)
 
 [physics]
 common/physics_ticks_per_second=60
+common/physics_interpolation=true
 
 [audio]
 driver/enable_input=false

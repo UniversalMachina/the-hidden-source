@@ -6,6 +6,7 @@ const Player = preload("res://scripts/player.gd")
 const Enemy = preload("res://scripts/enemy.gd")
 const Mover = preload("res://scripts/moving_platform.gd")
 const Presentation = preload("res://scripts/presentation.gd")
+const PlatformVisual = preload("res://scripts/platform_visual.gd")
 const Sound = preload("res://scripts/audio.gd")
 
 var world: Node2D
@@ -38,6 +39,7 @@ var capture_mode := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	process_physics_priority = 100
 	for argument in OS.get_cmdline_user_args():
 		if argument == "--smoke" or argument.begins_with("--capture="):
 			capture_mode = true
@@ -53,6 +55,8 @@ func _ready() -> void:
 	add_child(sound)
 	sound.configure(settings)
 	camera = Camera2D.new()
+	camera.process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS
+	camera.process_physics_priority = 110
 	camera.position = Vector2(640, 360)
 	add_child(camera)
 	ui = CanvasLayer.new()
@@ -203,6 +207,9 @@ func start_level(index: int) -> void:
 		var mover = Mover.new()
 		mover.setup(item.rect, item.travel, item.period)
 		world.add_child(mover)
+		var platform_art = PlatformVisual.new()
+		platform_art.setup(item.rect.size, data.theme)
+		mover.add_child(platform_art)
 		movers.append(mover)
 	for i in data.stars.size():
 		pickups.append({"id": item_id("star", i), "pos": data.stars[i], "kind": "star"})
@@ -219,11 +226,12 @@ func start_level(index: int) -> void:
 	if int(progress.level) == level_index and int(progress.checkpoint) >= 0 and int(progress.checkpoint) < data.checkpoints.size():
 		player.position = data.checkpoints[int(progress.checkpoint)]
 	player.checkpoint = player.position
+	player.reset_physics_interpolation()
 	player.attack_requested.connect(on_attack)
 	player.damaged.connect(func(): sound.play("hurt"))
 	player.landed.connect(func(): sound.play("land"))
 	player.effect_requested.connect(on_effect)
-	camera.position = Vector2(clampf(player.position.x, 640, float(data.length) - 640), 360)
+	snap_camera_to_player()
 	build_hud()
 	toast_time = 0.0
 	sound.theme(data.theme)
@@ -272,7 +280,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if mode == "play" and event.is_action_pressed("interact"):
 		interact()
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	total_time += delta
 	if mode == "play" and is_instance_valid(player):
 		var target = Vector2(clampf(player.position.x + player.velocity.x * 0.18, 640, float(data.length) - 640), 360)
@@ -339,7 +347,16 @@ func on_attack(origin: Vector2, direction: float) -> void:
 				enemy.take_hit()
 				painter.burst(enemy.position - Vector2(0, 25), Color("b9c7f2"), 16)
 
+func snap_camera_to_player() -> void:
+	if not is_instance_valid(player):
+		return
+	camera.position = Vector2(clampf(player.position.x, 640.0, float(data.get("length", 1280)) - 640.0), 360)
+	camera.reset_physics_interpolation()
+	camera.force_update_scroll()
+
 func on_effect(kind: String, pos: Vector2) -> void:
+	if kind == "respawn":
+		snap_camera_to_player()
 	if kind in ["jump", "dash"]:
 		sound.play(kind)
 	painter.burst(pos - Vector2(0, 12), Color("ffe1a0"), 7)
@@ -424,6 +441,9 @@ func show_finale() -> void:
 	world.add_child(player)
 	player.position = Vector2(500, 610)
 	player.enabled = false
+	player.presentation_speed = 52.0
+	player.reset_physics_interpolation()
+	camera.reset_physics_interpolation()
 	clear_ui()
 	# Let the garden reveal itself without a title card.
 	sound.theme("garden")
@@ -468,6 +488,8 @@ func capture_sequence(destination: String) -> void:
 		player.position = Vector2(610, 510)
 		player.enabled = false
 		camera.position = Vector2(860, 360)
+		player.reset_physics_interpolation()
+		camera.reset_physics_interpolation()
 		await get_tree().create_timer(0.3).timeout
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png(destination.path_join("level_%d.png" % (i + 1)))

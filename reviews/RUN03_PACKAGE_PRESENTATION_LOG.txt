@@ -1,0 +1,13 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS: project enables render interpolation between physics ticks
+PASS: camera follows the physics timeline
+PASS: player, follow target and camera update in order
+PASS: respawn resets interpolation through the player visual hierarchy
+PASS: respawn snaps follow camera instead of sweeping across the level
+PASS: camera approaches a new target monotonically without overshoot
+PASS: pause freezes camera movement
+PASS: moving terrain artwork is attached at the physics body's origin
+PASS: moving terrain shares its body's interpolated transform
+PASS: cinematic stride receives actual travel speed
+PRESENTATION_RESULT: 10 checks, 0 failures; configuration/lifecycle evidence, not rendered smoothness.

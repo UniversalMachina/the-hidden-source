@@ -1,0 +1,35 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS: Player stands on collision-aligned feet
+PASS: Feet origin remains at ground top
+PASS: Run accelerates to 350 px/s and advances
+PASS: Ground braking stops within ten physics frames
+MEASURE: full_jump=146.26 px short_jump=58.32 px
+PASS: Held first jump reaches intended 150px arc
+PASS: Early release produces a meaningfully shorter jump
+PASS: Second press performs an aerial double jump
+PASS: A third airborne jump is rejected
+PASS: Coyote jump uses first jump after walking off a ledge
+PASS: Jump buffered immediately before landing fires after contact
+PASS: Dash travels quickly and remains responsive
+PASS: Air dash is spent until grounded
+PASS: A second dash is rejected before landing
+PASS: Attack immediately emits origin, direction and visual effect
+PASS: Attack cooldown prevents input spam
+PASS: Damage applies knockback and blocks repeated contact
+PASS: Damage invulnerability expires
+PASS: Falling instantly restores checkpoint and full health
+PASS: Last health loss rapidly restores checkpoint
+PASS: Disabling player freezes gameplay input
+PASS: Disabled scripted motion preserves presentation animation override
+PASS: Disabled finale can switch to victory animation
+PASS: Ground creature remains within assigned patrol
+PASS: Enemy defeat is idempotent and immediately prevents contact
+PASS: Defeated creature fades out
+PASS: Moving platform carries the grounded player
+PASS: Moving platform exposes current collision-aligned render rect
+PASS: Elevated moving platform allows a jump through its underside
+PASS: Player lands on moving platform after jumping through it
+PASS: Single held jump crosses a 200px coastal ground gap
+PASS: Single held jump reaches a 105px rise across a 110px gap
+GAMEPLAY RESULT: 31 checks, 0 failures

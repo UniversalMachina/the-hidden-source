@@ -1,6 +1,22 @@
-# Independent QA report — development build 0.2
+# Independent QA report — development build 0.3
 
 Date: 10 December 2026. Independent reviewer: `/root/reviewer`, technical role F and separate visual/gameplay role G passes. Implementation owners and reciprocal reviews are recorded in AGENT_RESPONSIBILITIES.md. This report is evidence of a **development review build**, not finished-gift approval.
+
+## Version 0.3 running refinement
+
+Independent current review: `reviews/RUN_ANIMATION_AUDIT.md`. The simpler v2 look is preserved. The run-only v3 atlas uses anatomical anchors and deliberate flight clearance. Independent pixel measurement reduced horizontal eye-landmark range from 12.610 to 3.760 source pixels (approximately 6.43 to 1.92 logical pixels), about 70%. This is a measured asset correction, not a claim of native perceived smoothness.
+
+Independent final source runs passed: 23 animation, 10 presentation, 31 gameplay and 27 integration checks, plus all three actual-input routes (36 stars, three lanterns, zero respawns; 297.17 simulated seconds). Playback now follows surface displacement, preserves stride through brief attacks, avoids stationary cycling, responds correctly at low analog input and resumes gait on moving landings. Interpolation configuration, camera order, respawn resets and moving-terrain transform attachment are tested.
+
+The exported 0.3 EXE/PCK independently passed 23 animation and 10 focused asset-contract checks: both JSONs, selected v3 atlas, 4×2 grid, 192px cells, pivot, v2 idle/attack restoration and valid frame IDs. Packaged presentation also passed all 10 checks after correcting an external test-helper path; no production code changed for that harness correction. New ZIP integrity will be audited separately. See the run audit for exact runtime hashes and logs named `RUN03_*`.
+
+RUN-01 alignment defect is resolved. **Residual P2:** passing/flight limb identity remains imperfect. Native high-refresh appearance, planted-foot feel, actual play enjoyment and final gift quality remain unverified. Silent GIFs are sprite previews, not gameplay recordings. No native window or audio was used.
+
+Final 0.3 packaged traversal also independently passed via the external actual-input route harness: all three chapters,36stars, three lanterns, finale, zero respawns,297.17simulated seconds, exit0. Log: `reviews/RUN03_PACKAGE_ROUTE_LOG.txt`. This specifically validates the 0.3 EXE/PCK after the interpolation changes; it does not establish human play feel or first-time duration.
+
+## Retained 0.2 full-game baseline
+
+The evidence below records the earlier full-game/packaging milestone. The 0.3 source regression results above supersede its source-check counts; older package/ZIP hashes remain historical.
 
 ## Verdict
 

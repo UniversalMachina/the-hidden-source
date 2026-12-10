@@ -1,5 +1,25 @@
 # Asset manifest
 
+## Current run override: v3
+
+The user requested a focused smooth-running audit while retaining the simpler v2 style. `assets/art/v3/animations.json` inherits the full v2 definition and overrides only `run`; all scenery and other states remain v2. Independent asset review passed for integration, with P2 passing/flight limb ambiguity and native-motion polish still unverified. See `reviews/RUN_ANIMATION_AUDIT.md` and `assets/art/v3/README.md`.
+
+| File | Dimensions / format | Use | Provenance / acceptance |
+|---|---|---|---|
+| assets/art/v3/run_sheet.png | 768×384RGBA;4×2cells192px | Runtime run-only replacement | Selected original generation, anatomical normalization; independent integration pass |
+| assets/art/v3/run/run_0.png…run_7.png | 192×192RGBA each | Individual selected poses | Same source; no output-cell clipping |
+| assets/art/v3/source/run_candidate_01.png | 1774×887RGBA | Original eight-pose source | Top4selected; full cycle rejected due repeated second half |
+| assets/art/v3/source/run_candidate_02.png | 1774×887RGBA | Targeted edit source | Rejected; not runtime art |
+| assets/art/v3/source/opposite_half_03.png | 1254×1254RGBA | Opposite-half source | Four poses selected; limited remaining phase ambiguity documented |
+| assets/art/v3/run/contact_sheet.jpg | 1024×840RGB | Actual poses plus v2idle/run comparison | Inspection artifact, not gameplay screenshot |
+| assets/art/v3/run/run_gameplay_scale.gif | 98×98;8frames | Silent approximately0.51scale preview | Actual normalized frames; no game launched |
+| assets/art/v3/run/run_enlarged.gif | 384×384;8frames | Enlarged silent preview | Actual normalized frames |
+| assets/art/v3/run/idle_run_transition.gif | 192×192 | Idle/run scale/posture comparison | v2idle and selected v3run frames |
+| assets/art/v3/run/anchors.json / metrics.json | JSON | Source geometry and measured alignment | Reproducible via tools/art/run_refinement.py |
+| assets/art/v3/animations.json | JSON | Inherited runtime contract | Run texture/grid/pivot/rate/distance cadence only |
+
+Run source/production provenance: original built-in image generation using the project's own v2 art; applicable OpenAI service terms, no exclusive-copyright assertion or third-party game asset use. Prompts and candidate decisions are in `assets/art/v3/PROMPTS.md`. The v2 scene/character direction below remains current for the rest of the game.
+
 ## Current revision: v2 graphic platformer art
 
 The user rejected the detailed painterly v1 direction and requested cleaner, more stylized art with Hollow Knight-like atmosphere. The new concept uses original human character designs and tropical environments, not copied characters or assets. Root visually approved `assets/art/v2/source/direction_concept.png` as provisional direction. All production replacements are siblings under `assets/art/v2/`; v1 files below are retained historical artwork, **not approved for the current direction**.

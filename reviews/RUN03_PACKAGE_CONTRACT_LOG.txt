@@ -1,0 +1,13 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS: base animation JSON is present in exported resources
+PASS: refined animation JSON is present in exported resources
+PASS: runtime selects the refined v3 contract
+PASS: run state loads the refined v3 atlas from the package
+PASS: run atlas grid matches its exported contract
+PASS: actual run texture dimensions match the declared uniform cells
+PASS: run feet pivot aligns with the player's physics origin
+PASS: idle restores the established v2 atlas
+PASS: attack restores the established v2 atlas
+PASS: every state's exported frame IDs remain inside its declared atlas
+EXPORTED_ANIMATION_CONTRACT_RESULT: 10 checks, 0 failures

@@ -1,0 +1,146 @@
+[
+  {
+    "file": "assets/art/v3/run/contact_sheet.jpg",
+    "size": [
+      1024,
+      840
+    ],
+    "mode": "RGB",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v3/run/idle_run_transition.gif",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "P",
+    "frames": 18
+  },
+  {
+    "file": "assets/art/v3/run/run_0.png",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v3/run/run_1.png",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v3/run/run_2.png",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v3/run/run_3.png",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v3/run/run_4.png",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v3/run/run_5.png",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v3/run/run_6.png",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v3/run/run_7.png",
+    "size": [
+      192,
+      192
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v3/run/run_enlarged.gif",
+    "size": [
+      384,
+      384
+    ],
+    "mode": "P",
+    "frames": 8
+  },
+  {
+    "file": "assets/art/v3/run/run_gameplay_scale.gif",
+    "size": [
+      98,
+      98
+    ],
+    "mode": "P",
+    "frames": 8
+  },
+  {
+    "file": "assets/art/v3/run_sheet.png",
+    "size": [
+      768,
+      384
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v3/source/opposite_half_03.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v3/source/run_candidate_01.png",
+    "size": [
+      1774,
+      887
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  },
+  {
+    "file": "assets/art/v3/source/run_candidate_02.png",
+    "size": [
+      1774,
+      887
+    ],
+    "mode": "RGBA",
+    "frames": 1
+  }
+]

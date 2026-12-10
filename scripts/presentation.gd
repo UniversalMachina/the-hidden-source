@@ -1,5 +1,7 @@
 extends Node2D
 
+const PlatformVisual = preload("res://scripts/platform_visual.gd")
+
 var game
 var textures: Dictionary = {}
 var sparks: Array[Dictionary] = []
@@ -33,7 +35,7 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	if not is_instance_valid(game.camera):
 		return
-	var center: Vector2 = game.camera.position
+	var center: Vector2 = game.camera.get_screen_center_position()
 	var left = center.x - 640.0
 	var theme: String = game.data.get("theme", "coast")
 	var background = texture("res://assets/art/v2/backgrounds/" + theme + ".png")
@@ -60,9 +62,6 @@ func _draw() -> void:
 	for rect in game.data.get("platforms", []):
 		if rect.end.x > left - 100 and rect.position.x < left + 1380:
 			draw_platform(rect, theme)
-	for mover in game.movers:
-		if is_instance_valid(mover):
-			draw_platform(mover.get_rect(), theme)
 	# Middle-ground vegetation is separate from the background painting.
 	for i in range(0, int(game.data.get("length", 1280)) / 950 + 1):
 		var px = i * 950.0 + 80.0
@@ -111,14 +110,4 @@ func _draw() -> void:
 func draw_platform(rect: Rect2, theme: String) -> void:
 	var key = "platform_" + ("coast" if theme == "garden" else theme)
 	var image = texture("res://assets/art/v2/props/" + key + ".png")
-	if image == null:
-		return
-	var x = rect.position.x
-	while x < rect.end.x:
-		var width = minf(256, rect.end.x - x)
-		var depth = 128.0
-		# Repeat at native scale; trim last tile instead of stretching texture.
-		draw_texture_rect_region(image, Rect2(x, rect.position.y, width, depth), Rect2(0, 0, width, depth))
-		if rect.size.y > 128:
-			draw_texture_rect_region(image, Rect2(x, rect.position.y + 128, width, rect.size.y - 128), Rect2(0, 64, width, 64), Color("9ca9b3"))
-		x += 256
+	PlatformVisual.paint(self, rect, image)

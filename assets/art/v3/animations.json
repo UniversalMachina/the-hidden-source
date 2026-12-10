@@ -1,0 +1,18 @@
+{
+  "base": "res://assets/art/v2/animations.json",
+  "status": "independent_asset_review_pass_native_motion_unverified",
+  "animations": {
+    "run": {
+      "texture": "res://assets/art/v3/run_sheet.png",
+      "columns": 4,
+      "rows": 2,
+      "frame_size": [192, 192],
+      "feet_pivot": [96, 176],
+      "display_scale": 0.51,
+      "frames": [0, 1, 2, 3, 4, 5, 6, 7],
+      "fps": 14,
+      "loop": true,
+      "stride_px_per_cycle": 200
+    }
+  }
+}

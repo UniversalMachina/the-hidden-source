@@ -1,0 +1,309 @@
+{
+  "method": "manual waist-x plus detected ivory-eye vertical anchor; no silhouette centering or foot pinning",
+  "frames": [
+    {
+      "frame": 0,
+      "phase": "contact_R",
+      "source": "assets/art/v3/source/run_candidate_01.png",
+      "source_rect": [
+        0,
+        0,
+        444,
+        444
+      ],
+      "source_waist_x": 251,
+      "source_eye": [
+        287.559,
+        108.376
+      ],
+      "target_waist_x": 104,
+      "target_eye_y": 46,
+      "scale": 0.415,
+      "translation": [
+        -0.165,
+        1.024
+      ],
+      "alpha_bbox": [
+        33,
+        15,
+        149,
+        175
+      ],
+      "foot_clearance": 1,
+      "output_eye": [
+        118.769,
+        45.769
+      ],
+      "output_face": [
+        116.876,
+        53.94
+      ]
+    },
+    {
+      "frame": 1,
+      "phase": "down_R",
+      "source": "assets/art/v3/source/run_candidate_01.png",
+      "source_rect": [
+        444,
+        0,
+        887,
+        444
+      ],
+      "source_waist_x": 251,
+      "source_eye": [
+        289.654,
+        116.111
+      ],
+      "target_waist_x": 104,
+      "target_eye_y": 48,
+      "scale": 0.415,
+      "translation": [
+        -0.165,
+        -0.186
+      ],
+      "alpha_bbox": [
+        34,
+        17,
+        137,
+        175
+      ],
+      "foot_clearance": 1,
+      "output_eye": [
+        119.923,
+        47.692
+      ],
+      "output_face": [
+        116.462,
+        53.554
+      ]
+    },
+    {
+      "frame": 2,
+      "phase": "passing_L",
+      "source": "assets/art/v3/source/run_candidate_01.png",
+      "source_rect": [
+        887,
+        0,
+        1330,
+        444
+      ],
+      "source_waist_x": 250,
+      "source_eye": [
+        289.251,
+        108.561
+      ],
+      "target_waist_x": 104,
+      "target_eye_y": 46,
+      "scale": 0.415,
+      "translation": [
+        0.25,
+        0.947
+      ],
+      "alpha_bbox": [
+        35,
+        15,
+        140,
+        175
+      ],
+      "foot_clearance": 1,
+      "output_eye": [
+        119.68,
+        45.68
+      ],
+      "output_face": [
+        112.364,
+        59.27
+      ]
+    },
+    {
+      "frame": 3,
+      "phase": "flight_L",
+      "source": "assets/art/v3/source/run_candidate_01.png",
+      "source_rect": [
+        1330,
+        0,
+        1774,
+        444
+      ],
+      "source_waist_x": 253,
+      "source_eye": [
+        290.386,
+        99.193
+      ],
+      "target_waist_x": 104,
+      "target_eye_y": 44,
+      "scale": 0.415,
+      "translation": [
+        -0.995,
+        2.835
+      ],
+      "alpha_bbox": [
+        34,
+        14,
+        154,
+        163
+      ],
+      "foot_clearance": 13,
+      "output_eye": [
+        119.0,
+        43.778
+      ],
+      "output_face": [
+        114.636,
+        61.868
+      ]
+    },
+    {
+      "frame": 4,
+      "phase": "contact_L",
+      "source": "assets/art/v3/source/opposite_half_03.png",
+      "source_rect": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "source_waist_x": 351,
+      "source_eye": [
+        413.119,
+        134.952
+      ],
+      "target_waist_x": 104,
+      "target_eye_y": 46,
+      "scale": 0.287,
+      "translation": [
+        3.263,
+        7.269
+      ],
+      "alpha_bbox": [
+        33,
+        16,
+        162,
+        174
+      ],
+      "foot_clearance": 2,
+      "output_eye": [
+        121.333,
+        45.556
+      ],
+      "output_face": [
+        118.014,
+        63.012
+      ]
+    },
+    {
+      "frame": 5,
+      "phase": "down_L",
+      "source": "assets/art/v3/source/opposite_half_03.png",
+      "source_rect": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "source_waist_x": 351,
+      "source_eye": [
+        413.317,
+        134.968
+      ],
+      "target_waist_x": 104,
+      "target_eye_y": 47,
+      "scale": 0.287,
+      "translation": [
+        3.263,
+        8.264
+      ],
+      "alpha_bbox": [
+        33,
+        17,
+        137,
+        176
+      ],
+      "foot_clearance": 0,
+      "output_eye": [
+        121.444,
+        46.741
+      ],
+      "output_face": [
+        118.392,
+        57.053
+      ]
+    },
+    {
+      "frame": 6,
+      "phase": "passing_R",
+      "source": "assets/art/v3/source/opposite_half_03.png",
+      "source_rect": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "source_waist_x": 350,
+      "source_eye": [
+        412.927,
+        135.632
+      ],
+      "target_waist_x": 104,
+      "target_eye_y": 42,
+      "scale": 0.287,
+      "translation": [
+        3.55,
+        3.074
+      ],
+      "alpha_bbox": [
+        34,
+        12,
+        143,
+        176
+      ],
+      "foot_clearance": 0,
+      "output_eye": [
+        122.385,
+        41.692
+      ],
+      "output_face": [
+        115.581,
+        61.429
+      ]
+    },
+    {
+      "frame": 7,
+      "phase": "flight_R",
+      "source": "assets/art/v3/source/opposite_half_03.png",
+      "source_rect": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "source_waist_x": 352,
+      "source_eye": [
+        413.186,
+        135.91
+      ],
+      "target_waist_x": 104,
+      "target_eye_y": 44,
+      "scale": 0.287,
+      "translation": [
+        2.976,
+        4.994
+      ],
+      "alpha_bbox": [
+        33,
+        14,
+        166,
+        160
+      ],
+      "foot_clearance": 16,
+      "output_eye": [
+        121.36,
+        43.88
+      ],
+      "output_face": [
+        116.764,
+        61.257
+      ]
+    }
+  ]
+}

@@ -24,3 +24,7 @@ Start directly in the platformer. No opening title screen, large panels, intrusi
 
 ## Visual review rubric
 Independent reviewer scores reference fidelity, character consistency, animation, environment, lighting, readability, interface, movement, enjoyment, cultural respect, Christian integration, emotion and overall polish from 0–10 with evidence. Target 8+ each. Reference fidelity is “unverified: board absent”, not an invented score. Screenshot-based movement or enjoyment assessment must be marked unverified unless runtime evidence exists. A number cannot overrule a concrete P0/P1 defect.
+
+## Run-cycle refinement
+
+The 0.3 update retains the v2 character/world direction and adds a dedicated v3 run atlas. Do not add ornate fabric marks, realistic shading or busy texture in this refinement. Normalize against body landmarks rather than the changing cape/limb bounds; airborne poses retain their foot clearance. Preserve v2 idle/action scale across atlas switches. Silent previews and measured landmark stability are evidence of asset preparation, not proof of native animation feel.
