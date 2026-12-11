@@ -51,7 +51,7 @@ Uninstalling keeps saved progress, which lives in `%APPDATA%\Godot\app_userdata\
 Upload both files to a GitHub release. The README links to them through `releases/latest/download/<file>`, so every new release updates those links:
 
 ```powershell
-gh release create v1.1.0 build\release\HiddenSource-Setup.exe build\release\HiddenSource-Windows.zip --title "The Hidden Source 1.1.0" --notes-file <notes>
+gh release create v1.1.1 build\release\HiddenSource-Setup.exe build\release\HiddenSource-Windows.zip --title "The Hidden Source 1.1.1" --notes-file <notes>
 ```
 
 For each release, bump the version in three places:

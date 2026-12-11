@@ -105,3 +105,10 @@ The user reported that the health drops didn't go down when they kept dying. Rep
 | P3 Holiday header and icon; Godot icon on the .exe | Fixed. There is a new temporary icon (`tools/art/make_icon.py` → `assets/icon/`), and the export preset now sets the .exe icon. The final icon is a new required asset (`ui/app_icon.png`), making 101. |
 | P3 Loose git objects | `git gc` was run and the temp files removed. |
 | Repo layout | Reorganised. Holiday code, scenes, tests and docs are under `*/holiday/`; the art-study prototypes are under `*/prototypes/` and `docs/art-studies/`; reviews are filed by area. `AGENTS.md` is a short current handoff, and its history moved to `docs/art-studies/HISTORY.md`. |
+
+## The user's notes on 1.1.0, 11 December 2026
+
+| Note | Status |
+|---|---|
+| Keep the jungle ("garden") for level 1 and move the original art to level 2 | Done. Level 1's scenery is byte-identical to 1.0.0's. Level 2 uses the original painted V9 sunset plates, with their distant waterfall recoloured to a dry streak, and V9-matched terrain, water and character light. |
+| Menus: keep the previous centred position; lose the blue highlight, borders and drop shadows; cleaner and more modern | Done. The menus are centred again as plain type, with no boxes, borders or shadows. Items rest in soft ivory; the selected one turns white with a short ivory underline. Sub-pages and the pause menu sit on a dark veil. The switches and sliders are ivory, and the key caps have no borders. Measured headless: every page fits at 1280×720. Not seen rendered by the agent. |

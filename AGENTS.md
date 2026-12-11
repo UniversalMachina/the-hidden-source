@@ -27,8 +27,8 @@ A finished five-level 2D action-platformer in Godot 4.5.1 (GDScript, GL Compatib
 - **Never launch a visible game or editor window, and never play audio.** The user runs the game themselves. Use `--headless --audio-driver Dummy` for engine work. Silent video or image previews are fine; don't open a media player.
 - **The game starts muted and fullscreen.** Music and effects default to 0 because the user plays at work. F11 or Alt+Enter switches fullscreen.
 - **Every level must look like a different place**, following the user's world board (`assets/references/world-board/reference-board.webp`):
-  - L1 keeps the original painted sunset forest (the V9 plates). The user asked for it back on 11 December 2026.
-  - L2 is a bleached midday savanna with a dry fall.
+  - L1 is the sunlit green jungle.
+  - L2 uses the original painted crimson sunset (the V9 plates), with its distant waterfall painted dry. On 11 December 2026 the user asked for this art to be kept, on level 2.
   - L3 is violet dusk with stone giants.
   - L4 is a thorn gorge.
   - L5 is the moonlit sacred rock.

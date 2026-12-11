@@ -90,8 +90,8 @@ const SCENERY := [
 ]
 
 const THEME_NOTES := {
-	"forest": "crimson sunset over a plum forest, big orange sun, tall spreading trees, ferns: keep the original painted look of assets/art/v9/environment (the user's favourite)",
-	"falls": "bleached midday heat on the savanna, pale gold sky, white sun, acacias, a dried-up fall",
+	"forest": "sunlit jungle, distant waterfall, mossy stone arches, red flowers",
+	"falls": "crimson sunset, big orange sun, spreading acacia-like trees over plum hills, the distant waterfall run dry: keep the original painted look of assets/art/v9/environment (the user's favourite)",
 	"stone": "violet dusk, seated stone colossi, carved serene heads",
 	"hollow": "dark gorge of thorn vines, glowing fungi, little sky",
 	"source": "moonlit night, the split sacred rock with its great face, the last thin glowing fall",
@@ -114,8 +114,8 @@ const MANIFEST := "res://assets/game/asset_manifest.json"
 
 const MUSIC_NOTES := {
 	"title": "the main menu: quiet, warm, a single hand drum and a voice-like flute",
-	"forest": "Edge of the Forest: a warm sunset over the trees, hopeful, light percussion, birds far off",
-	"falls": "The Dry Falls: bleached midday heat, sparse, dry rattles, a thirsty melody",
+	"forest": "Edge of the Forest: sunlit, hopeful, light percussion, birds far off",
+	"falls": "The Dry Falls: a hot red evening, sparse, dry rattles, a thirsty melody",
 	"stone": "Stone Giants: dusk, slow and monumental, deep drums, ancient",
 	"hollow": "The Thorn Hollow: dark and tense, low strings, creaking",
 	"source": "The Sacred Rock: moonlit, reverent, building to release when the water returns",

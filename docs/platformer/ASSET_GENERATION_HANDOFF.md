@@ -39,8 +39,8 @@ Each theme has its own set: `env/<theme>/far.png`, `middle.png`, `near.png`, `fg
 
 | Theme | Level | Paint |
 |---|---|---|
-| `forest` | 1 Edge of the Forest | The original painted sunset forest: crimson sky, big orange sun, plum and indigo forest, tall spreading trees with hanging vines, ferns. The user likes this look best: the temporary far and middle layers ARE the original plates (`assets/art/v9/environment/`). Repaint at full size in the same style rather than redesigning. |
-| `falls` | 2 The Dry Falls | Bleached midday heat on the savanna: pale gold sky, small white sun, ochre mesas, dark acacias. A cliff whose waterfall has dried up: notched lip, bleached streak, cracked basin. |
+| `forest` | 1 Edge of the Forest | Sunlit jungle. A distant waterfall off a high cliff, mossy stone arches, big trees with hanging vines, ferns, a few muted red flowers. |
+| `falls` | 2 The Dry Falls | The original painted crimson sunset: big orange sun, spreading acacia-like trees, plum and indigo hills, and a distant waterfall that has run dry (a pale streak). The user likes this look best: the temporary far and middle layers ARE the original plates (`assets/art/v9/environment/`). Repaint at full size in the same style rather than redesigning. |
 | `stone` | 3 Stone Giants | Violet dusk. Seated stone colossi far off; huge carved serene heads with closed eyes, mossy and cracked; broken pillars. |
 | `hollow` | 4 The Thorn Hollow | A dark gorge choked by thorn vines, with glowing pink and violet fungi and mist behind the play area. Keep platform tops soft (moss), never thorny: thorns are the hazard. |
 | `source` | 5 The Sacred Rock | Moonlit night. The great split rock with its serene face, the last thin glowing fall beside it, teal glowing plants, an old arch. |

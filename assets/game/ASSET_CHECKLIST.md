@@ -83,7 +83,7 @@ Animated props are folders with `animations.json` + atlas; static props are sing
 
 ## P1: scenery, theme `forest`
 
-L1 Edge of the Forest — crimson sunset over a plum forest, big orange sun, tall spreading trees, ferns: keep the original painted look of assets/art/v9/environment (the user's favourite).
+L1 Edge of the Forest — sunlit jungle, distant waterfall, mossy stone arches, red flowers.
 
 | | ID | What | Path | Size / pivot / format | Clips / notes |
 |---|---|---|---|---|---|
@@ -100,7 +100,7 @@ L1 Edge of the Forest — crimson sunset over a plum forest, big orange sun, tal
 
 ## P1: scenery, theme `falls`
 
-L2 The Dry Falls — bleached midday heat on the savanna, pale gold sky, white sun, acacias, a dried-up fall.
+L2 The Dry Falls — crimson sunset, big orange sun, spreading acacia-like trees over plum hills, the distant waterfall run dry: keep the original painted look of assets/art/v9/environment (the user's favourite).
 
 | | ID | What | Path | Size / pivot / format | Clips / notes |
 |---|---|---|---|---|---|
@@ -187,8 +187,8 @@ One seamless loop per level music id (from the level catalog). Music always loop
 
 | | ID | What | Path | Size / pivot / format | Clips / notes |
 |---|---|---|---|---|---|
-| ☐ | — | Music loop: forest | `assets/game/audio/music/forest.ogg` | .ogg (or .wav/.mp3), seamless loop, 60–120 s | Now: silent; Edge of the Forest: a warm sunset over the trees, hopeful, light percussion, birds far off |
-| ☐ | — | Music loop: falls | `assets/game/audio/music/falls.ogg` | .ogg (or .wav/.mp3), seamless loop, 60–120 s | Now: silent; The Dry Falls: bleached midday heat, sparse, dry rattles, a thirsty melody |
+| ☐ | — | Music loop: forest | `assets/game/audio/music/forest.ogg` | .ogg (or .wav/.mp3), seamless loop, 60–120 s | Now: silent; Edge of the Forest: sunlit, hopeful, light percussion, birds far off |
+| ☐ | — | Music loop: falls | `assets/game/audio/music/falls.ogg` | .ogg (or .wav/.mp3), seamless loop, 60–120 s | Now: silent; The Dry Falls: a hot red evening, sparse, dry rattles, a thirsty melody |
 | ☐ | — | Music loop: stone | `assets/game/audio/music/stone.ogg` | .ogg (or .wav/.mp3), seamless loop, 60–120 s | Now: silent; Stone Giants: dusk, slow and monumental, deep drums, ancient |
 | ☐ | — | Music loop: hollow | `assets/game/audio/music/hollow.ogg` | .ogg (or .wav/.mp3), seamless loop, 60–120 s | Now: silent; The Thorn Hollow: dark and tense, low strings, creaking |
 | ☐ | — | Music loop: source | `assets/game/audio/music/source.ogg` | .ogg (or .wav/.mp3), seamless loop, 60–120 s | Now: silent; The Sacred Rock: moonlit, reverent, building to release when the water returns |

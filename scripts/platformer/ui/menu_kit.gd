@@ -1,18 +1,17 @@
 class_name MenuKit
 extends RefCounted
 ## Shared look and building blocks for the main menu, pause menu and end screen, so they stay
-## consistent: text buttons that light up with a water-blue edge, cards for sub-pages, on/off
-## switches, sliders that show their value and a controls table with key caps.
-## Everything works with keyboard, controller (focus) and mouse.
+## consistent. The look is plain type on the scenery: no boxes, borders or shadows. Items rest
+## in soft ivory; the selected one turns white with a short underline. Sub-pages sit on a dark
+## veil drawn by their menu. Everything works with keyboard, controller (focus) and mouse.
 
 const INK := Color(0.98, 0.93, 0.84)
-const WATER := Color(0.50, 0.94, 0.89)
+const SOFT := Color(0.98, 0.93, 0.84, 0.58)  # an item that is not selected
+const WATER := Color(0.50, 0.94, 0.89)       # HUD accents (not used by the menus)
 const DIM := Color(0.72, 0.66, 0.72)
 const WARN := Color(1.0, 0.62, 0.52)        # "press again to confirm"
-const FAINT := Color(1, 1, 1, 0.09)
-const CARD := Color(0.07, 0.04, 0.09, 0.86)
-const ROW_HEIGHT := 50.0
-const INSET := 20.0                          # text inset inside a row; switches and values sit this far from the right
+const ROW_HEIGHT := 48.0
+const VEIL := Color(0.05, 0.02, 0.06, 0.74)  # behind sub-pages and the pause menu
 
 static var _knob: Texture2D
 
@@ -20,61 +19,42 @@ static func theme() -> Theme:
 	var result := Theme.new()
 	result.default_font = AssetLibrary.font()
 	result.default_font_size = 22
-	var plain := _row_box(Color(0, 0, 0, 0), false)
-	var lit := _row_box(Color(1, 1, 1, 0.07), true)
-	# Hover grabs focus, so the focus box is the one highlight; switches look the same on or off.
-	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
-		result.set_stylebox(state, "Button", plain)
-	result.set_stylebox("focus", "Button", lit)
-	result.set_color("font_color", "Button", INK)
+	var empty := StyleBoxEmpty.new()
+	empty.content_margin_left = 6
+	empty.content_margin_right = 6
+	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled", "focus"]:
+		result.set_stylebox(state, "Button", empty)
+	result.set_color("font_color", "Button", SOFT)
 	for key in ["font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
-		result.set_color(key, "Button", INK)
+		result.set_color(key, "Button", SOFT)
 	result.set_color("font_focus_color", "Button", Color.WHITE)
-	result.set_color("font_disabled_color", "Button", DIM)
+	result.set_color("font_disabled_color", "Button", Color(DIM, 0.5))
 	result.set_color("font_color", "Label", INK)
-	# Sliders: a slim track filled in water blue, a round knob, a soft ring when focused.
+	# Sliders: a hairline track, filled in ivory, with a round knob. No focus ring: the row's
+	# label brightens instead.
 	var track := StyleBoxFlat.new()
 	track.bg_color = Color(1, 1, 1, 0.16)
-	track.set_corner_radius_all(3)
-	track.content_margin_top = 3
-	track.content_margin_bottom = 3
+	track.set_corner_radius_all(2)
+	track.content_margin_top = 2
+	track.content_margin_bottom = 2
 	var filled := track.duplicate() as StyleBoxFlat
-	filled.bg_color = Color(WATER, 0.85)
+	filled.bg_color = Color(INK, 0.9)
 	result.set_stylebox("slider", "HSlider", track)
 	result.set_stylebox("grabber_area", "HSlider", filled)
 	result.set_stylebox("grabber_area_highlight", "HSlider", filled)
 	result.set_icon("grabber", "HSlider", knob())
 	result.set_icon("grabber_highlight", "HSlider", knob())
-	var ring := StyleBoxFlat.new()
-	ring.draw_center = false
-	ring.set_border_width_all(2)
-	ring.border_color = Color(WATER, 0.7)
-	ring.set_corner_radius_all(10)
-	ring.set_expand_margin_all(6)
-	result.set_stylebox("focus", "HSlider", ring)
+	result.set_stylebox("focus", "HSlider", StyleBoxEmpty.new())
 	return result
 
-static func _row_box(fill: Color, accent: bool) -> StyleBoxFlat:
-	var box := StyleBoxFlat.new()
-	box.bg_color = fill
-	box.set_corner_radius_all(10)
-	if accent:
-		box.border_width_left = 4
-		box.border_color = WATER
-	box.content_margin_left = INSET
-	box.content_margin_right = INSET
-	box.content_margin_top = 8
-	box.content_margin_bottom = 8
-	return box
-
-## The slider knob: a soft ivory disc, drawn once.
+## The slider knob: a small ivory disc, drawn once.
 static func knob() -> Texture2D:
 	if _knob == null:
-		var image := Image.create(22, 22, false, Image.FORMAT_RGBA8)
-		for y in 22:
-			for x in 22:
-				var d := Vector2(x + 0.5 - 11.0, y + 0.5 - 11.0).length()
-				image.set_pixel(x, y, Color(INK, clampf(9.5 - d, 0.0, 1.0)))
+		var image := Image.create(18, 18, false, Image.FORMAT_RGBA8)
+		for y in 18:
+			for x in 18:
+				var d := Vector2(x + 0.5 - 9.0, y + 0.5 - 9.0).length()
+				image.set_pixel(x, y, Color(INK, clampf(7.5 - d, 0.0, 1.0)))
 		_knob = ImageTexture.create_from_image(image)
 	return _knob
 
@@ -99,41 +79,19 @@ static func first_focus(node: Node) -> Control:
 			return found
 	return null
 
-## A centred card with an optional heading and divider. Returns the column to fill.
+## A centred column with an optional serif heading. Returns the column to fill.
 static func card(parent: Control, width: float, title: String = "") -> VBoxContainer:
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(center)
-	var panel := PanelContainer.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color = CARD
-	style.set_corner_radius_all(18)
-	style.set_border_width_all(1)
-	style.border_color = FAINT
-	style.shadow_color = Color(0, 0, 0, 0.35)
-	style.shadow_size = 30
-	style.content_margin_left = 30
-	style.content_margin_right = 30
-	style.content_margin_top = 26
-	style.content_margin_bottom = 24
-	panel.add_theme_stylebox_override("panel", style)
-	center.add_child(panel)
 	var column := VBoxContainer.new()
 	column.custom_minimum_size = Vector2(width, 0)
-	column.add_theme_constant_override("separation", 4)
-	panel.add_child(column)
+	column.add_theme_constant_override("separation", 2)
+	center.add_child(column)
 	if title != "":
-		var indent := MarginContainer.new()
-		indent.add_theme_constant_override("margin_left", int(INSET))
-		column.add_child(indent)
-		heading(indent, title, 34).horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		var line := ColorRect.new()
-		line.color = FAINT
-		line.custom_minimum_size = Vector2(0, 1)
-		column.add_child(gap(4))
-		column.add_child(line)
-		column.add_child(gap(10))
+		heading(column, title, 38)
+		column.add_child(gap(18))
 	return column
 
 static func gap(height: float) -> Control:
@@ -153,7 +111,7 @@ static func heading(parent: Container, text: String, font_size: int = 34, serif:
 	parent.add_child(label)
 	return label
 
-static func note(parent: Container, text: String, font_size: int = 17, colour: Color = WATER) -> Label:
+static func note(parent: Container, text: String, font_size: int = 17, colour: Color = DIM) -> Label:
 	var label := Label.new()
 	label.text = text
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -165,25 +123,22 @@ static func note(parent: Container, text: String, font_size: int = 17, colour: C
 
 # --- Controls ------------------------------------------------------------------------------
 
-## A text button. It also reports ui_move/ui_accept for the menu sound slots.
+## A centred text item. It also reports ui_move/ui_accept for the menu sound slots.
 static func button(parent: Container, text: String, action: Callable, sound: Callable) -> Button:
-	var result := Button.new()
-	result.text = text
-	result.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	result.custom_minimum_size = Vector2(0, ROW_HEIGHT)
+	var result := _item(Item.new(), text, sound)
+	result.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	result.pressed.connect(func() -> void: sound.call("ui_accept"))
 	result.pressed.connect(action)
-	result.focus_entered.connect(func() -> void: sound.call("ui_move"))
-	result.mouse_entered.connect(result.grab_focus)
 	parent.add_child(result)
 	return result
 
-## A button with a small dim detail on its right (a chapter number, a confirmation prompt).
+## A left-aligned item with a small dim detail on its right (a chapter number, a confirmation).
 static func detail_button(parent: Container, text: String, detail: String, action: Callable, sound: Callable) -> Button:
 	var result := button(parent, text, action, sound)
+	result.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	var label := Label.new()
 	label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	label.offset_right = -INSET
+	label.offset_right = -6.0
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.add_theme_font_size_override("font_size", 16)
@@ -198,46 +153,49 @@ static func set_detail(target: Button, text: String, colour: Color = DIM) -> voi
 	label.text = text
 	label.add_theme_color_override("font_color", colour)
 
-## An on/off row: the label on the left, a switch on the right. Read it with button_pressed.
+## An on/off row: the label on the left, a small switch on the right. Read it with button_pressed.
 static func switch(parent: Container, text: String, on: bool, on_change: Callable, sound: Callable) -> Button:
-	var result := Switch.new()
-	result.text = text
+	var result := _item(Switch.new(), text, sound)
 	result.toggle_mode = true
 	result.button_pressed = on
 	result.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	result.custom_minimum_size = Vector2(0, ROW_HEIGHT)
 	result.toggled.connect(func(_on: bool) -> void: result.queue_redraw())
 	result.toggled.connect(on_change)
 	result.toggled.connect(func(_on: bool) -> void: sound.call("ui_accept"))
-	result.focus_entered.connect(func() -> void: sound.call("ui_move"))
-	result.mouse_entered.connect(result.grab_focus)
 	parent.add_child(result)
 	return result
 
-## A labelled 0..1 slider with its value ("Off", "40%") on the right.
+static func _item(result: Button, text: String, sound: Callable) -> Button:
+	result.text = text
+	result.custom_minimum_size = Vector2(0, ROW_HEIGHT)
+	result.focus_entered.connect(func() -> void: sound.call("ui_move"))
+	result.focus_entered.connect(result.queue_redraw)
+	result.focus_exited.connect(result.queue_redraw)
+	result.mouse_entered.connect(result.grab_focus)
+	return result
+
+## A labelled 0..1 slider with its value ("Off", "40%") on the right. The label brightens while
+## the slider has focus.
 static func slider(parent: Container, text: String, value: float, on_change: Callable, sound: Callable) -> HSlider:
-	var margin := MarginContainer.new()
-	margin.add_theme_constant_override("margin_left", int(INSET))
-	margin.add_theme_constant_override("margin_right", int(INSET))
-	margin.custom_minimum_size = Vector2(0, ROW_HEIGHT)
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 18)
-	margin.add_child(row)
+	row.custom_minimum_size = Vector2(0, ROW_HEIGHT)
+	row.add_theme_constant_override("separation", 20)
 	var label := Label.new()
 	label.text = text
-	label.custom_minimum_size = Vector2(150, 0)
+	label.custom_minimum_size = Vector2(170, 0)
+	label.add_theme_color_override("font_color", SOFT)
 	row.add_child(label)
 	var result := HSlider.new()
 	result.min_value = 0.0
 	result.max_value = 1.0
 	result.step = 0.1
 	result.value = value
-	result.custom_minimum_size = Vector2(0, 28)
+	result.custom_minimum_size = Vector2(0, 24)
 	result.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	result.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(result)
 	var shown := Label.new()
-	shown.custom_minimum_size = Vector2(56, 0)
+	shown.custom_minimum_size = Vector2(52, 0)
 	shown.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	shown.add_theme_font_size_override("font_size", 18)
 	shown.add_theme_color_override("font_color", DIM)
@@ -246,7 +204,10 @@ static func slider(parent: Container, text: String, value: float, on_change: Cal
 	result.value_changed.connect(func(_v: float) -> void: sync_slider(result))
 	result.value_changed.connect(on_change)
 	result.focus_entered.connect(func() -> void: sound.call("ui_move"))
-	parent.add_child(margin)
+	result.focus_entered.connect(func() -> void: label.add_theme_color_override("font_color", Color.WHITE))
+	result.focus_exited.connect(func() -> void: label.add_theme_color_override("font_color", SOFT))
+	result.mouse_entered.connect(result.grab_focus)
+	parent.add_child(row)
 	sync_slider(result)
 	return result
 
@@ -258,8 +219,8 @@ static func sync_slider(target: HSlider) -> void:
 static func controls_table(parent: Container) -> GridContainer:
 	var grid := GridContainer.new()
 	grid.columns = 3
-	grid.add_theme_constant_override("h_separation", 30)
-	grid.add_theme_constant_override("v_separation", 9)
+	grid.add_theme_constant_override("h_separation", 34)
+	grid.add_theme_constant_override("v_separation", 10)
 	for head in ["", "KEYBOARD", "CONTROLLER"]:
 		var label := Label.new()
 		label.text = head
@@ -274,10 +235,9 @@ static func controls_table(parent: Container) -> GridContainer:
 		grid.add_child(name)
 		grid.add_child(_keys(row.caps, str(row.get("tip", ""))))
 		grid.add_child(_keys(row.pad_caps, str(row.get("pad_tip", ""))))
-	var margin := MarginContainer.new()
-	margin.add_theme_constant_override("margin_left", int(INSET))
-	margin.add_child(grid)
-	parent.add_child(margin)
+	var center := CenterContainer.new()
+	center.add_child(grid)
+	parent.add_child(center)
 	return grid
 
 ## Key caps in a row ("+" between keys stays plain text), then a dim tip.
@@ -285,19 +245,16 @@ static func _keys(caps: Array, tip: String) -> HBoxContainer:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
 	for cap in caps:
+		var label := Label.new()
+		label.text = str(cap)
+		label.add_theme_font_size_override("font_size", 16)
 		if str(cap) == "+":
-			var plus := Label.new()
-			plus.text = "+"
-			plus.add_theme_color_override("font_color", DIM)
-			plus.add_theme_font_size_override("font_size", 16)
-			row.add_child(plus)
+			label.add_theme_color_override("font_color", DIM)
+			row.add_child(label)
 			continue
 		var box := PanelContainer.new()
 		var style := StyleBoxFlat.new()
-		style.bg_color = Color(1, 1, 1, 0.10)
-		style.set_border_width_all(1)
-		style.border_width_bottom = 3
-		style.border_color = Color(1, 1, 1, 0.22)
+		style.bg_color = Color(1, 1, 1, 0.09)
 		style.set_corner_radius_all(6)
 		style.content_margin_left = 9
 		style.content_margin_right = 9
@@ -305,9 +262,6 @@ static func _keys(caps: Array, tip: String) -> HBoxContainer:
 		style.content_margin_bottom = 2
 		box.add_theme_stylebox_override("panel", style)
 		box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		var label := Label.new()
-		label.text = str(cap)
-		label.add_theme_font_size_override("font_size", 16)
 		box.add_child(label)
 		row.add_child(box)
 	if tip != "":
@@ -326,16 +280,35 @@ static func format_time(seconds: float) -> String:
 		return "%d:%02d:%02d" % [hours, minutes, total % 60]
 	return "%d:%02d" % [floori(total / 60.0), total % 60]
 
-## The switch drawn on the right of an on/off row: a pill, water blue with the knob right when on.
-class Switch extends Button:
+## A menu item: while selected, a short ivory line sits under its text.
+class Item extends Button:
 	func _draw() -> void:
-		var h := 26.0
-		var w := 48.0
-		var at := Vector2(size.x - w - 20.0, (size.y - h) * 0.5)
+		if has_focus():
+			_underline()
+
+	func _underline() -> void:
+		var font := get_theme_font("font")
+		var font_size := get_theme_font_size("font_size")
+		var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+		var start := 6.0
+		if alignment == HORIZONTAL_ALIGNMENT_CENTER:
+			start = (size.x - width) * 0.5
+		var mark := minf(26.0, width)
+		var x := start + (width - mark) * 0.5 if alignment == HORIZONTAL_ALIGNMENT_CENTER else start
+		draw_rect(Rect2(x, size.y * 0.5 + font_size * 0.62, mark, 2.0), Color(0.98, 0.93, 0.84, 0.9))
+
+## An on/off row; the switch on the right is ivory with the knob right when on.
+class Switch extends Item:
+	func _draw() -> void:
+		if has_focus():
+			_underline()
+		var h := 22.0
+		var w := 40.0
+		var at := Vector2(size.x - w - 6.0, (size.y - h) * 0.5)
 		var on := button_pressed
-		var track := Color(0.50, 0.94, 0.89) if on else Color(1, 1, 1, 0.18)
+		var track := Color(0.98, 0.93, 0.84, 0.92) if on else Color(1, 1, 1, 0.16)
 		draw_rect(Rect2(at + Vector2(h * 0.5, 0.0), Vector2(w - h, h)), track)
 		draw_circle(at + Vector2(h * 0.5, h * 0.5), h * 0.5, track)
 		draw_circle(at + Vector2(w - h * 0.5, h * 0.5), h * 0.5, track)
 		var knob_x := w - h * 0.5 if on else h * 0.5
-		draw_circle(at + Vector2(knob_x, h * 0.5), h * 0.5 - 3.0, Color(0.07, 0.04, 0.09) if on else Color(0.98, 0.93, 0.84))
+		draw_circle(at + Vector2(knob_x, h * 0.5), h * 0.5 - 3.0, Color(0.10, 0.06, 0.11) if on else Color(0.98, 0.93, 0.84, 0.85))

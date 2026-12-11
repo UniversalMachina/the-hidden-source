@@ -20,7 +20,7 @@ func _ready() -> void:
 	theme = MenuKit.theme()
 	visible = false
 	var shade := ColorRect.new()
-	shade.color = Color(0.06, 0.03, 0.08, 0.6)
+	shade.color = MenuKit.VEIL
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
 	var sound := func(id: String) -> void: ui_sound.emit(id)

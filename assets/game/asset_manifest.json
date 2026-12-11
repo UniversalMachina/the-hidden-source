@@ -697,7 +697,7 @@
 		{
 			"id": "—",
 			"installed": false,
-			"notes": "Now: silent; Edge of the Forest: a warm sunset over the trees, hopeful, light percussion, birds far off",
+			"notes": "Now: silent; Edge of the Forest: sunlit, hopeful, light percussion, birds far off",
 			"path": "assets/game/audio/music/forest.ogg",
 			"section": "P3: music",
 			"spec": ".ogg (or .wav/.mp3), seamless loop, 60–120 s",
@@ -706,7 +706,7 @@
 		{
 			"id": "—",
 			"installed": false,
-			"notes": "Now: silent; The Dry Falls: bleached midday heat, sparse, dry rattles, a thirsty melody",
+			"notes": "Now: silent; The Dry Falls: a hot red evening, sparse, dry rattles, a thirsty melody",
 			"path": "assets/game/audio/music/falls.ogg",
 			"section": "P3: music",
 			"spec": ".ogg (or .wav/.mp3), seamless loop, 60–120 s",

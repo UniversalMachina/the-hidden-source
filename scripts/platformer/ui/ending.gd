@@ -97,7 +97,7 @@ func _build_screen() -> void:
 	column.add_theme_constant_override("separation", 8)
 	center.add_child(column)
 	MenuKit.heading(column, "The End", 72)
-	MenuKit.note(column, "The waters return.", 22)
+	MenuKit.note(column, "The waters return.", 22, Color(MenuKit.INK, 0.85))
 	column.add_child(_spacer(18))
 	var summary := "Journey time  %s      Husks freed  %d      Returns to safety  %d" % [
 		MenuKit.format_time(float(stats.get("play_time", 0.0))), int(stats.get("husks_freed", 0)), int(stats.get("respawns", 0))]
