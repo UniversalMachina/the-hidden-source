@@ -15,7 +15,7 @@ The user rejected the V8 orange/gold scene as washed out and visually inconsiste
 - `build/v9-parallax/heroine-parallax.mp4`: silent8second,1280×720,60fps external animation mockup.
 - `build/v9-parallax/preview.jpg`: static composition.
 - `build/v9-parallax/heroine-parallax.gif`: smaller inline preview with approximate GIF timing.
-- `scenes/reference_palette_prototype.tscn`: isolated native automatic demonstration, tested headlessly. The full game's artwork is unchanged.
+- `scenes/prototypes/reference_palette_prototype.tscn`: isolated native automatic demonstration, tested headlessly. The full game's artwork is unchanged.
 
 The existing three whole-body drawings run continuously at12drawings/sec. There are no white reset frames, rigs or synthesized in-betweens. Their250ms repetition is still an incomplete gait with a visible reset; this task revises art/color/compositing, not the missing run poses.
 
@@ -33,4 +33,4 @@ python tools/art/render_v8_parallax.py --art assets/art/v9 --out build/v9-parall
 python tools/art/render_v8_parallax.py --art assets/art/v9 --out build/v9-parallax
 ```
 
-The renderer's shared default still supports the V8 comparison. Independent static review checked multiple travel positions before video rendering; its report is `reviews/RUN10_AUDIT.md`. Dark hair can merge locally with dark foliage; the face, ivory bands and ochre sash remain readable. User acceptance is still pending. No visible game/editor window or audio playback was used.
+The renderer's shared default still supports the V8 comparison. Independent static review checked multiple travel positions before video rendering; its report is `reviews/art-studies/RUN10_AUDIT.md`. Dark hair can merge locally with dark foliage; the face, ivory bands and ochre sash remain readable. User acceptance is still pending. No visible game/editor window or audio playback was used.

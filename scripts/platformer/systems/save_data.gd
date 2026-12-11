@@ -21,7 +21,7 @@ var husks_freed := 0
 # Settings
 var music_volume := 0.0   # muted until turned up in Settings
 var effects_volume := 0.0
-var fullscreen := false
+var fullscreen := true    # the game opens fullscreen; F11 or Alt+Enter switches
 var show_controls := true
 
 func _init(file_path: String = DEFAULT_PATH) -> void:
@@ -47,7 +47,9 @@ func load_file(level_count: int) -> void:
 	husks_freed = maxi(0, int(_number(file, "stats", "husks_freed", 0.0)))
 	music_volume = clampf(_number(file, "settings", "music_volume", music_volume), 0.0, 1.0)
 	effects_volume = clampf(_number(file, "settings", "effects_volume", effects_volume), 0.0, 1.0)
-	fullscreen = _flag(file, "settings", "fullscreen", false)
+	# Stored as "fullscreen_mode": saves from before fullscreen became the default (which wrote
+	# "fullscreen") start fullscreen once, then keep the player's choice.
+	fullscreen = _flag(file, "settings", "fullscreen_mode", true)
 	show_controls = _flag(file, "settings", "show_controls", true)
 
 func save_file() -> void:
@@ -65,7 +67,7 @@ func save_file() -> void:
 	file.set_value("stats", "husks_freed", husks_freed)
 	file.set_value("settings", "music_volume", music_volume)
 	file.set_value("settings", "effects_volume", effects_volume)
-	file.set_value("settings", "fullscreen", fullscreen)
+	file.set_value("settings", "fullscreen_mode", fullscreen)
 	file.set_value("settings", "show_controls", show_controls)
 	file.save(path)
 

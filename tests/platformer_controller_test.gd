@@ -434,6 +434,16 @@ func run() -> void:
 	check(land_ticks[1] < land_ticks[0], "holding down falls faster (%d vs %d ticks)" % [land_ticks[1], land_ticks[0]])
 	await done(level)
 
+	# --- Thorns always cost a drop, even during the blink after a hit ---
+	level = await fresh()
+	hero = level.heroine
+	await place(level, Vector2(300, 598))
+	hero.invulnerable_remaining = 0.8
+	var drops_before: int = hero.health
+	hero.hazard_hit()
+	check(hero.health == drops_before - 1, "thorns cost a drop even while she is blinking (%d -> %d)" % [drops_before, hero.health])
+	await done(level)
+
 	# --- Checkpoints only move forward ---
 	level = await fresh()
 	hero = level.heroine

@@ -1,6 +1,7 @@
 extends SceneTree
 ## Writes assets/game/ASSET_CHECKLIST.md: every final asset file The Hidden Source asks for, and
-## whether it is installed under res://assets/game/.
+## whether it is installed under res://assets/game/. Also writes asset_manifest.json (the same list
+## as data) and a TODO.md in every asset folder, listing the files that belong in that folder.
 ##
 ## The list is derived from the code and level data, so new slots appear automatically:
 ##   - animated slots and required clips: AssetLibrary.ANIMATED / REQUIRED_CLIPS
@@ -65,10 +66,13 @@ const STATIC_INFO := {
 		"now": "TEMPORARY drawn surface (`world/water_pool.gd`)"},
 	"props/sprout.png": {"id": "PRP-SPROUT", "what": "Sprout where husks fell (after restoration)", "size": "≈64×96 world px, bottom-centre pivot",
 		"now": "TEMPORARY drawn shape (`world/sprout.gd`)"},
-	"ui/drop_full.png": {"id": "UI-DROP", "what": "Health drop, full", "size": "32×32, pivot centre", "now": "TEMPORARY drawn drop (`ui/hud.gd`)"},
-	"ui/drop_empty.png": {"id": "UI-DROP", "what": "Health drop, empty", "size": "32×32, pivot centre", "now": "TEMPORARY drawn drop (`ui/hud.gd`)"},
+	"ui/drop_full.png": {"id": "UI-DROP", "what": "Health drop, full", "size": "72×72 (shown at 36×36), pivot centre", "now": "TEMPORARY drawn drop (`ui/hud.gd`)"},
+	"ui/drop_empty.png": {"id": "UI-DROP", "what": "Health drop, empty", "size": "72×72 (shown at 36×36), pivot centre", "now": "TEMPORARY drawn drop (`ui/hud.gd`)"},
 	"ui/title_background.png": {"id": "—", "what": "Title / main-menu background", "size": "PNG, 16:9 (e.g. 1920×1080), stretched to the view", "now": "TEMPORARY Sacred Rock scenery drifting (`ui/main_menu.gd`)"},
-	"ui/logo.png": {"id": "—", "what": "Game logo / title lettering on the main menu", "size": "PNG RGBA, ≤560 px wide on screen (larger is scaled down)", "now": "TEMPORARY title text in the title font (`ui/main_menu.gd`)"},
+	"ui/ability_sword.png": {"id": "UI-ICON", "what": "Ability icon: water sword", "size": "48×48 PNG RGBA (shown at 18×18 in the controls bar)", "now": "none: the bar shows the key only"},
+	"ui/ability_dash.png": {"id": "UI-ICON", "what": "Ability icon: water dash", "size": "48×48 PNG RGBA (shown at 18×18 in the controls bar)", "now": "none: the bar shows the key only"},
+	"ui/ability_leap.png": {"id": "UI-ICON", "what": "Ability icon: water leap", "size": "48×48 PNG RGBA (shown at 18×18 in the controls bar)", "now": "none: the bar shows the key only"},
+	"ui/logo.png": {"id": "—", "what": "Game logo / title lettering on the main menu", "size": "PNG RGBA, about 1040 px wide (shown at up to 520 px, left-aligned over the scenery)", "now": "TEMPORARY title text in the title font (`ui/main_menu.gd`)"},
 }
 
 ## Per-theme scenery rows: [file, ID, what, size, required, stand-in].
@@ -86,8 +90,8 @@ const SCENERY := [
 ]
 
 const THEME_NOTES := {
-	"forest": "sunlit jungle, distant waterfall, mossy stone arches, red flowers",
-	"falls": "crimson savanna sunset, big low sun, acacias, a dried-up fall",
+	"forest": "crimson sunset over a plum forest, big orange sun, tall spreading trees, ferns: keep the original painted look of assets/art/v9/environment (the user's favourite)",
+	"falls": "bleached midday heat on the savanna, pale gold sky, white sun, acacias, a dried-up fall",
 	"stone": "violet dusk, seated stone colossi, carved serene heads",
 	"hollow": "dark gorge of thorn vines, glowing fungi, little sky",
 	"source": "moonlit night, the split sacred rock with its great face, the last thin glowing fall",
@@ -110,8 +114,8 @@ const MANIFEST := "res://assets/game/asset_manifest.json"
 
 const MUSIC_NOTES := {
 	"title": "the main menu: quiet, warm, a single hand drum and a voice-like flute",
-	"forest": "Edge of the Forest: sunlit, hopeful, light percussion, birds far off",
-	"falls": "The Dry Falls: a hot red evening, sparse, dry rattles, a thirsty melody",
+	"forest": "Edge of the Forest: a warm sunset over the trees, hopeful, light percussion, birds far off",
+	"falls": "The Dry Falls: bleached midday heat, sparse, dry rattles, a thirsty melody",
 	"stone": "Stone Giants: dusk, slow and monumental, deep drums, ancient",
 	"hollow": "The Thorn Hollow: dark and tense, low strings, creaking",
 	"source": "The Sacred Rock: moonlit, reverent, building to release when the water returns",
@@ -165,6 +169,8 @@ func _init() -> void:
 	lines.append("  " + COMMAND)
 	lines.append("  ```")
 	lines.append("")
+	lines.append(_progress_table())
+	lines.append("")
 	lines.append("**%d of %d installed. Every row is required:** the game is finished only when all %d are in. The same list is in machine-readable form in `assets/game/asset_manifest.json`; the generation brief is `docs/platformer/ASSET_GENERATION_HANDOFF.md`." % [_install_count, _total, _total])
 	lines.append("")
 	for section in sections:
@@ -181,8 +187,75 @@ func _init() -> void:
 		manifest_file.store_string(JSON.stringify({"generated_by": "tools/assets/asset_checklist.gd", "total": _total,
 			"installed": _install_count, "all_required": true, "assets": _manifest}, "\t") + "\n")
 		manifest_file.close()
-	print("Wrote %s and %s: %d of %d installed (all required)." % [OUTPUT, MANIFEST, _install_count, _total])
+	var folders := _write_folder_todos()
+	print("Wrote %s, %s and %d folder TODO.md files: %d of %d installed (all required)." % [OUTPUT, MANIFEST, folders, _install_count, _total])
 	quit(0)
+
+# --- Per-folder to-do lists -------------------------------------------------------------------
+
+## The folder an asset goes in ("heroine/animations.json + atlas" goes in heroine/).
+static func _folder_of(path: String) -> String:
+	var relative := path.trim_prefix("assets/game/")
+	if relative.contains(" "):
+		return relative.get_slice(" ", 0).get_base_dir()
+	return relative.get_base_dir()
+
+func _folders() -> Dictionary:
+	var by_folder := {}
+	for asset in _manifest:
+		var folder := _folder_of(str(asset.path))
+		if not by_folder.has(folder):
+			by_folder[folder] = []
+		(by_folder[folder] as Array).append(asset)
+	return by_folder
+
+## A table of folders with how many of their files are done, for the top of the checklist.
+func _progress_table() -> String:
+	var by_folder := _folders()
+	var keys := by_folder.keys()
+	keys.sort()
+	var lines: Array[String] = ["| Folder | Done | Still to make |", "|---|---|---|"]
+	for folder in keys:
+		var assets: Array = by_folder[folder]
+		var done := 0
+		var missing: Array[String] = []
+		for asset in assets:
+			if asset.installed:
+				done += 1
+			else:
+				missing.append(str(asset.path).trim_prefix("assets/game/" + folder + "/"))
+		lines.append("| `assets/game/%s/` | %d of %d | %s |" % [folder, done, assets.size(), ", ".join(missing) if not missing.is_empty() else "nothing: all done"])
+	return "\n".join(lines)
+
+## Creates every asset folder with a TODO.md naming the files that belong there. Returns the count.
+func _write_folder_todos() -> int:
+	var by_folder := _folders()
+	for folder in by_folder:
+		var assets: Array = by_folder[folder]
+		var dir := asset_root + str(folder)
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir))
+		var done := 0
+		for asset in assets:
+			if asset.installed:
+				done += 1
+		var lines: Array[String] = ["# assets/game/%s/: %d of %d done" % [folder, done, assets.size()], ""]
+		lines.append("_Generated by `tools/assets/asset_checklist.gd`; regenerate it after adding files._")
+		lines.append("")
+		var theme := str(folder).get_file()
+		if THEME_NOTES.has(theme) and (str(folder).begins_with("env/") or str(folder).begins_with("terrain/")):
+			lines.append("**Look:** %s." % THEME_NOTES[theme])
+			lines.append("")
+		lines.append("Put each file here under exactly the name shown. Every file is required. Until a file is here the game uses a temporary stand-in. Style and story: `docs/platformer/ASSET_GENERATION_HANDOFF.md`. Formats: `assets/game/ASSET_SLOTS.md`. All folders: `assets/game/ASSET_CHECKLIST.md`.")
+		lines.append("")
+		for asset in assets:
+			var name := str(asset.path).trim_prefix("assets/game/" + str(folder) + "/")
+			lines.append("- [%s] **`%s`** (%s): %s. %s" % ["x" if asset.installed else " ", name, asset.id, asset.what, asset.spec])
+			lines.append("  - %s" % str(asset.notes))
+		var file := FileAccess.open(dir + "/TODO.md", FileAccess.WRITE)
+		if file:
+			file.store_string("\n".join(lines) + "\n")
+			file.close()
+	return by_folder.size()
 
 # --- Sections ---------------------------------------------------------------------------------
 
@@ -247,6 +320,9 @@ func _section_p2(sources: Dictionary, abilities: Array[String]) -> String:
 		var stem: String = spec[0]
 		var found := _first_existing(stem, ["ttf", "otf"])
 		rows.append(_row(found != "", true, "—", str(spec[1]), found if found != "" else stem + ".ttf", ".ttf or .otf", str(spec[2])))
+	# The app icon is not loaded by code: tools/art/make_icon.py turns it into assets/icon/.
+	rows.append(_row(_file_exists("ui/app_icon.png"), true, "UI-APP", "App icon (window, taskbar, .exe and installer)", "ui/app_icon.png",
+		"1024×1024 PNG RGBA, readable at 16×16", "then run `python tools/art/make_icon.py`; Now: TEMPORARY water drop over the split rock (`assets/icon/`)"))
 	return _table("P2: UI and fonts", "", rows)
 
 func _section_p3(music_ids: Array[String]) -> String:

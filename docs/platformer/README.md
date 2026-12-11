@@ -2,7 +2,7 @@
 
 A small 2D action-platformer in a Gabonese-inspired world. A sacred rock hides the source of the world's waters. The heroine crosses five places, receives three gifts of water (the sword, the dash and the leap), opens the thorn gates, and at the rock gives the gifts back to restore the source. Love, faith, sacrifice and redemption are carried by the places and actions, never stated.
 
-`scenes/game.tscn` is the project's main scene. The older holiday game (`scenes/main.tscn`) is untouched.
+`scenes/game.tscn` is the project's main scene. The older holiday game (`scenes/holiday/main.tscn`) is untouched.
 
 | # | Level | Theme | New idea | Encounter |
 |---|---|---|---|---|
@@ -16,9 +16,9 @@ A small 2D action-platformer in a Gabonese-inspired world. A sacred rock hides t
 
 - **Main menu**: Continue (when a journey is in progress), New journey, Chapters, Settings, Controls and Quit.
   - Chapters starts any of the five levels with the gifts found before it.
-  - Settings covers music, effects, fullscreen and whether the controls bar shows.
+  - Settings covers music and effects volume (both start at 0, muted), fullscreen (on by default; F11 or Alt+Enter also switches it) and whether the controls bar shows.
 - **In play**:
-  - Health drops at the top left.
+  - Health drops at the top left. A lost drop bursts red and the row shakes; losing the last one shows "Out of water" before she returns to the standing stone.
   - The current objective at the top. It appears near a closed gate, near the exit, and at authored hint spots.
   - A controls bar along the bottom that lists only the controls she can use, and switches to controller labels when a controller is used.
   - Gate guardians carry a small orange marker, and each gate shows one light per guardian still standing.
@@ -28,7 +28,7 @@ A small 2D action-platformer in a Gabonese-inspired world. A sacred rock hides t
 ## Play rules
 
 - Three drops of health. Touching a checkpoint refills them and saves.
-- Water or a fall costs one drop and returns her to the last checkpoint. Thorns cost one drop and return her to recent safe ground.
+- Water or a fall costs one drop and returns her to the last checkpoint. Thorns cost one drop every time (even while she blinks after a hit) and return her to recent safe ground.
 - Losing every drop respawns her at the checkpoint with full health after 0.45 s. There are no lives and no game over.
 - Progress (level, checkpoint, abilities, journey stats) and settings are saved to `user://hidden_source_progress.cfg`. Continue on the main menu resumes from there.
 - Chapters asks for confirmation if a journey is in progress, because starting a chapter replaces it.
@@ -45,6 +45,7 @@ A small 2D action-platformer in a Gabonese-inspired world. A sacred rock hides t
 | Water dash | C, Shift, K | B, RB |
 | Water leap | V, L | Y, LB |
 | Pause | Esc, P | Start |
+| Fullscreen on/off | F11, Alt+Enter | (Settings) |
 
 Going up and down: the jump (hold for height), the **water leap** (a burst straight up, found in level 3), **dropping through** thin ledges and moving stones, and **falling faster** by holding down.
 

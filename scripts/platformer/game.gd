@@ -8,8 +8,6 @@ const FADE_TIME := 0.45
 
 ## Tests set these before adding the node to the tree.
 var save_path := SaveData.DEFAULT_PATH
-var start_level_override := -1   # >= 0 skips the menu and starts that level
-var show_titles := true
 
 var save: SaveData
 var audio: AudioDirector
@@ -23,7 +21,7 @@ var state := "menu"
 var fade := 0.0                 # 0 clear .. 1 black; drawn above every screen
 var _ui_layer: CanvasLayer
 var _fade_rect: ColorRect
-var _level_husks_freed := 0     # committed to the journey stats only when the level is finished
+var _level_husks_freed := 0     # committed to the journey stats at each checkpoint and when the level is finished
 var _fade_target := 0.0
 var _after_fade: Callable = Callable()
 
@@ -81,10 +79,7 @@ func _ready() -> void:
 	pause_menu.quit_requested.connect(quit_game)
 	pause_menu.settings_changed.connect(_on_settings_changed)
 	pause_menu.ui_sound.connect(audio.play)
-	if start_level_override >= 0:
-		load_level(start_level_override, 0)
-	else:
-		open_main_menu()
+	open_main_menu()
 	fade = 1.0
 	_fade_target = 0.0
 
@@ -119,10 +114,8 @@ func quit_game() -> void:
 	get_tree().paused = false
 	get_tree().quit()
 
+## The end screen stays up under the fade; load_level and open_main_menu free it.
 func _leave_menu(then: Callable) -> void:
-	if ending:
-		ending.queue_free()
-		ending = null
 	_transition(func() -> void:
 		main_menu.close()
 		then.call())
@@ -154,6 +147,9 @@ func load_level(index: int, checkpoint: int) -> void:
 	add_child(level)
 	move_child(level, 0)
 	level.checkpoint_reached.connect(func(i: int) -> void:
+		# Husks freed so far count now: a reload from here keeps them freed (level.gd).
+		save.husks_freed += _level_husks_freed
+		_level_husks_freed = 0
 		save.checkpoint = i
 		save.save_file())
 	level.ability_gained.connect(func(ability: String) -> void:
@@ -168,11 +164,12 @@ func load_level(index: int, checkpoint: int) -> void:
 	level.story_finished.connect(_on_story_finished)
 	level.heroine.health_changed.connect(hud.set_health)
 	level.heroine.respawned.connect(func() -> void: save.respawns += 1)
+	level.heroine.died.connect(func() -> void: hud.show_hint("Out of water. Back to the last standing stone, drops refilled."))
 	hud.visible = true
 	hud.set_objective("")
 	hud.set_abilities(owned)
 	hud.set_health(level.heroine.health, level.heroine.MAX_HEALTH)
-	if show_titles and checkpoint == 0:
+	if checkpoint == 0:
 		hud.show_title(str(data.get("title", "")), str(data.get("subtitle", "")))
 	state = "playing"
 
@@ -204,6 +201,7 @@ func _on_story_finished() -> void:
 	save.reset_progress()
 	save.save_file()
 	hud.set_objective("")
+	hud.visible = false
 	ending = preload("res://scripts/platformer/ui/ending.gd").new()
 	ending.setup(stats)
 	_ui_layer.add_child(ending)
@@ -239,6 +237,12 @@ func _process(delta: float) -> void:
 		get_viewport().gui_disable_input = false
 
 func _input(event: InputEvent) -> void:
+	# F11 or Alt+Enter: fullscreen on or off, anywhere.
+	if event is InputEventKey and event.pressed and not event.echo \
+			and (event.keycode == KEY_F11 or (event.keycode == KEY_ENTER and event.alt_pressed)):
+		set_fullscreen(not save.fullscreen)
+		get_viewport().set_input_as_handled()
+		return
 	# The controls bar follows the device in use.
 	if event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf(event.axis_value) > 0.5):
 		hud.using_pad = true
@@ -264,20 +268,34 @@ func _unhandled_input(event: InputEvent) -> void:
 			pause_menu.open(save)
 		get_viewport().set_input_as_handled()
 
+## Pausing when the window loses focus (alt-tab), so nothing can hit her while she waits.
+func _pause_if_playing() -> void:
+	if state == "playing" and level and not level.finishing and not get_tree().paused:
+		get_tree().paused = true
+		pause_menu.open(save)
+
 func _resume() -> void:
 	pause_menu.close()
 	get_tree().paused = false
+	if level:
+		level.heroine.ignore_menu_presses()
 
 func _on_settings_changed(values: Dictionary) -> void:
 	save.music_volume = float(values.music)
 	save.effects_volume = float(values.effects)
-	var fullscreen := bool(values.fullscreen)
-	if fullscreen != save.fullscreen:
-		_apply_fullscreen(fullscreen)
-	save.fullscreen = fullscreen
+	if bool(values.fullscreen) != save.fullscreen:
+		_apply_fullscreen(bool(values.fullscreen))
+	save.fullscreen = bool(values.fullscreen)
 	save.show_controls = bool(values.show_controls)
 	hud.show_controls = save.show_controls
 	audio.set_volumes(save.music_volume, save.effects_volume)
+	save.save_file()
+
+func set_fullscreen(on: bool) -> void:
+	save.fullscreen = on
+	_apply_fullscreen(on)
+	main_menu.refresh_settings(save)
+	pause_menu.refresh_settings(save)
 	save.save_file()
 
 func _apply_fullscreen(on: bool) -> void:
@@ -286,5 +304,7 @@ func _apply_fullscreen(on: bool) -> void:
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if on else DisplayServer.WINDOW_MODE_WINDOWED)
 
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_pause_if_playing()
 	if what == NOTIFICATION_WM_CLOSE_REQUEST and save:
 		save.save_file()

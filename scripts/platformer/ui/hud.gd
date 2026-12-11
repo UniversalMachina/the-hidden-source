@@ -22,6 +22,11 @@ var font: Font
 var _ability_icons := {}
 var _drop_full: Texture2D
 var _drop_empty: Texture2D
+var _loss_time := 0.0        # counts down after a drop is lost: the lost drop bursts, the row shakes
+var _lost_index := -1
+
+const LOSS_TIME := 0.7
+const DROP_SPACING := 38.0
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -41,6 +46,9 @@ func set_abilities(owned: Array) -> void:
 	abilities = owned.duplicate()
 
 func set_health(current: int, max_value: int) -> void:
+	if current < health:
+		_lost_index = current
+		_loss_time = LOSS_TIME
 	health = current
 	maximum = max_value
 	queue_redraw()
@@ -56,8 +64,10 @@ func show_title(main: String, sub: String) -> void:
 
 func _process(delta: float) -> void:
 	if get_tree().paused:
-		return   # hints and the title card wait behind the pause menu
+		queue_redraw()   # settings changed in the pause menu show at once
+		return           # but hints and the title card wait behind the pause menu
 	hint_time = maxf(0.0, hint_time - delta)
+	_loss_time = maxf(0.0, _loss_time - delta)
 	title_time = maxf(0.0, title_time - delta)
 	objective_alpha = move_toward(objective_alpha, 1.0 if objective != "" and title_time <= 0.0 else 0.0, delta * 3.0)
 	queue_redraw()
@@ -66,18 +76,7 @@ static func envelope(remaining: float, total: float, fade_in: float, fade_out: f
 	return clampf((total - remaining) / fade_in, 0.0, 1.0) * clampf(remaining / fade_out, 0.0, 1.0)
 
 func _draw() -> void:
-	for i in maximum:
-		var center := Vector2(36 + i * 30, 36)
-		var full := i < health
-		var icon := _drop_full if full else _drop_empty
-		if icon:
-			draw_texture_rect(icon, Rect2(center - Vector2(16, 16), Vector2(32, 32)), false)
-			continue
-		var shape := PackedVector2Array([center + Vector2(0, -13), center + Vector2(8, -1), center + Vector2(6, 7), center + Vector2(0, 10), center + Vector2(-6, 7), center + Vector2(-8, -1)])
-		draw_colored_polygon(shape, Color("7FF0E2") if full else Color(0.2, 0.12, 0.2, 0.7))
-		var ring := shape.duplicate()
-		ring.append(shape[0])
-		draw_polyline(ring, Color(0.95, 0.85, 0.7, 0.6), 1.5, true)
+	_draw_drops()
 	if title_time > 0.0:
 		var alpha := envelope(title_time, TITLE_TIME, 0.6, 0.9)
 		_centered(title, 250.0, 40, Color(0.98, 0.92, 0.80, alpha))
@@ -88,6 +87,31 @@ func _draw() -> void:
 		_draw_pill(objective, Vector2(size.x * 0.5, 44.0), 19, Color(0.85, 1.0, 0.97, objective_alpha), objective_alpha)
 	if show_controls:
 		_draw_controls_bar()
+
+## Health: a row of water drops at the top left. A lost drop bursts and the row shakes.
+func _draw_drops() -> void:
+	var loss := _loss_time / LOSS_TIME   # 1 right after a loss, 0 when settled
+	var shake := Vector2(sin(loss * 40.0) * 5.0 * loss, 0.0)
+	draw_rect(Rect2(Vector2(16, 14) + shake, Vector2(DROP_SPACING * maximum + 10.0, 46)), Color(0.08, 0.04, 0.09, 0.45))
+	for i in maximum:
+		var center := Vector2(40 + i * DROP_SPACING, 37) + shake
+		var full := i < health
+		var scale := 1.0
+		if i == _lost_index and loss > 0.0:
+			scale = 1.0 + loss * 0.8
+			draw_circle(center, 22.0 * (1.0 - loss) + 6.0, Color(1.0, 0.45, 0.4, 0.5 * loss))
+		var icon := _drop_full if full else _drop_empty
+		if icon:
+			draw_texture_rect(icon, Rect2(center - Vector2(18, 18) * scale, Vector2(36, 36) * scale), false)
+			continue
+		var r := 1.45 * scale
+		var shape := PackedVector2Array([center + Vector2(0, -13) * r, center + Vector2(8, -1) * r, center + Vector2(6, 7) * r,
+			center + Vector2(0, 10) * r, center + Vector2(-6, 7) * r, center + Vector2(-8, -1) * r])
+		var lost_tint := Color(1.0, 0.45, 0.4, 0.9) if i == _lost_index and loss > 0.0 else Color(0.2, 0.12, 0.2, 0.75)
+		draw_colored_polygon(shape, Color("7FF0E2") if full else lost_tint)
+		var ring := shape.duplicate()
+		ring.append(shape[0])
+		draw_polyline(ring, Color(0.95, 0.85, 0.7, 0.7), 2.0, true)
 
 ## Text centred on a soft dark pill.
 func _draw_pill(text: String, center: Vector2, font_size: int, colour: Color, alpha: float) -> void:
@@ -101,7 +125,7 @@ func _draw_controls_bar() -> void:
 	var entries: Array[Dictionary] = []
 	for row in InputSetup.CONTROLS:
 		var needs := str(row.get("needs", ""))
-		if needs == "" or abilities.has(needs):
+		if row.get("bar", true) and (needs == "" or abilities.has(needs)):
 			entries.append(row)
 	var font_size := 15
 	var gap := 26.0

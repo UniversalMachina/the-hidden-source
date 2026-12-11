@@ -134,6 +134,28 @@ func run() -> void:
 	check(await wait_for(func() -> bool: return game.state == "playing" and game.level_index == 2), "a chapter can be started from the menu")
 	check(game.level.heroine.has_sword and game.level.heroine.has_dash and not game.level.heroine.has_leap, "chapter 3 starts with exactly the gifts found before it")
 
+	# Closing the pause menu with a button that is also a game action (B = dash) does nothing in play.
+	await press("pause")
+	Input.action_press("dash")
+	game._resume()
+	for i in 4:
+		await physics_frame
+	check(not game.level.heroine.is_dashing(), "the button that closed the pause menu does not dash")
+	Input.action_release("dash")
+	await physics_frame
+
+	# Alt-tab while playing pauses the game.
+	game._notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	check(paused and game.pause_menu.visible, "losing window focus pauses the game")
+	game._resume()
+
+	# Reloading from a later checkpoint keeps the husks before it freed and their gate open.
+	game.load_level(3, 2)
+	await physics_frame
+	var behind: Node = game.level.enemies[1]
+	check(not behind.is_alive() and game.level.enemies[3].is_alive() and game.level.gates[0].open,
+		"from a checkpoint past a gate, its husks stay freed and the gate stays open")
+
 	# Finale and the end screen.
 	game.load_level(4, 0)
 	await physics_frame

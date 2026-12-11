@@ -610,7 +610,7 @@
 			"notes": "Now: TEMPORARY drawn drop (`ui/hud.gd`)",
 			"path": "assets/game/ui/drop_full.png",
 			"section": "P2: UI and fonts",
-			"spec": "32×32, pivot centre",
+			"spec": "72×72 (shown at 36×36), pivot centre",
 			"what": "Health drop, full"
 		},
 		{
@@ -619,7 +619,7 @@
 			"notes": "Now: TEMPORARY drawn drop (`ui/hud.gd`)",
 			"path": "assets/game/ui/drop_empty.png",
 			"section": "P2: UI and fonts",
-			"spec": "32×32, pivot centre",
+			"spec": "72×72 (shown at 36×36), pivot centre",
 			"what": "Health drop, empty"
 		},
 		{
@@ -637,35 +637,35 @@
 			"notes": "Now: TEMPORARY title text in the title font (`ui/main_menu.gd`)",
 			"path": "assets/game/ui/logo.png",
 			"section": "P2: UI and fonts",
-			"spec": "PNG RGBA, ≤560 px wide on screen (larger is scaled down)",
+			"spec": "PNG RGBA, about 1040 px wide (shown at up to 520 px, left-aligned over the scenery)",
 			"what": "Game logo / title lettering on the main menu"
 		},
 		{
-			"id": "—",
+			"id": "UI-ICON",
 			"installed": false,
-			"notes": "Now: drawn placeholder / not shown",
+			"notes": "Now: none: the bar shows the key only",
 			"path": "assets/game/ui/ability_sword.png",
 			"section": "P2: UI and fonts",
-			"spec": "PNG RGBA",
-			"what": "Ability icon: sword"
+			"spec": "48×48 PNG RGBA (shown at 18×18 in the controls bar)",
+			"what": "Ability icon: water sword"
 		},
 		{
-			"id": "—",
+			"id": "UI-ICON",
 			"installed": false,
-			"notes": "Now: drawn placeholder / not shown",
+			"notes": "Now: none: the bar shows the key only",
 			"path": "assets/game/ui/ability_dash.png",
 			"section": "P2: UI and fonts",
-			"spec": "PNG RGBA",
-			"what": "Ability icon: dash"
+			"spec": "48×48 PNG RGBA (shown at 18×18 in the controls bar)",
+			"what": "Ability icon: water dash"
 		},
 		{
-			"id": "—",
+			"id": "UI-ICON",
 			"installed": false,
-			"notes": "Now: drawn placeholder / not shown",
+			"notes": "Now: none: the bar shows the key only",
 			"path": "assets/game/ui/ability_leap.png",
 			"section": "P2: UI and fonts",
-			"spec": "PNG RGBA",
-			"what": "Ability icon: leap"
+			"spec": "48×48 PNG RGBA (shown at 18×18 in the controls bar)",
+			"what": "Ability icon: water leap"
 		},
 		{
 			"id": "—",
@@ -686,9 +686,18 @@
 			"what": "UI title font"
 		},
 		{
+			"id": "UI-APP",
+			"installed": false,
+			"notes": "then run `python tools/art/make_icon.py`; Now: TEMPORARY water drop over the split rock (`assets/icon/`)",
+			"path": "assets/game/ui/app_icon.png",
+			"section": "P2: UI and fonts",
+			"spec": "1024×1024 PNG RGBA, readable at 16×16",
+			"what": "App icon (window, taskbar, .exe and installer)"
+		},
+		{
 			"id": "—",
 			"installed": false,
-			"notes": "Now: silent; Edge of the Forest: sunlit, hopeful, light percussion, birds far off",
+			"notes": "Now: silent; Edge of the Forest: a warm sunset over the trees, hopeful, light percussion, birds far off",
 			"path": "assets/game/audio/music/forest.ogg",
 			"section": "P3: music",
 			"spec": ".ogg (or .wav/.mp3), seamless loop, 60–120 s",
@@ -697,7 +706,7 @@
 		{
 			"id": "—",
 			"installed": false,
-			"notes": "Now: silent; The Dry Falls: a hot red evening, sparse, dry rattles, a thirsty melody",
+			"notes": "Now: silent; The Dry Falls: bleached midday heat, sparse, dry rattles, a thirsty melody",
 			"path": "assets/game/audio/music/falls.ogg",
 			"section": "P3: music",
 			"spec": ".ogg (or .wav/.mp3), seamless loop, 60–120 s",
@@ -904,5 +913,5 @@
 	],
 	"generated_by": "tools/assets/asset_checklist.gd",
 	"installed": 0,
-	"total": 100
+	"total": 101
 }

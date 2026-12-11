@@ -102,7 +102,7 @@ static func layout() -> Dictionary:
 			{"from": -260.0, "to": 540.0, "text": "Every gift at once now. Thorns cost a drop: take care"},
 			{"from": 3640.0, "to": 3800.0, "text": "Ride the stone over the thorns"},
 			{"from": 6380.0, "to": 6560.0, "text": "Leap up the cliff"},
-			{"from": 6860.0, "to": 7000.0, "text": "Jump, then Leap near the top"},
+			{"from": 6700.0, "to": 6860.0, "text": "Jump, then Leap near the top"},
 		],
 		"foreground": [300.0, 1300.0, 2700.0, 3700.0, 4450.0, 6000.0, 6450.0, 7700.0, 8550.0],
 	}

@@ -25,6 +25,8 @@ The contract schema is `heroine_animation_contract/1`; the example is `assets/ar
 | Parallax far | `env/<theme>/far.png` | Displayed at 1600×960, scroll 0.06/0.04, opaque, seamless horizontally |
 | Parallax middle | `env/<theme>/middle.png` | 1600×800, scroll 0.28/0.14; transparent above the set pieces |
 | Parallax near | `env/<theme>/near.png` | 1600×800, scroll 0.55/0.35; a dark band just behind the platforms |
+
+Parallax layers are shown at a fixed height (960, 800, 800). Their width follows the file's shape: a 1600×800 file shows 1600 wide, and a 3200×800 file shows 3200 wide and repeats half as often. Every layer must still tile seamlessly from its right edge to its left. A 2× master (3200×1600 for 1600×800) is scaled down.
 | Foreground | `env/<theme>/fg_1.png` … `fg_4.png` | Near silhouettes, scroll 1.25; placed along each level's `foreground` list |
 | Terrain top | `terrain/<theme>/top.png` | 512×96 at native size, seamless horizontally; row 36 = walkable edge |
 | Terrain face | `terrain/<theme>/face.png` | 256×256 at native size, tiles in both directions |
@@ -32,7 +34,7 @@ The contract schema is `heroine_animation_contract/1`; the example is `assets/ar
 | Thorn strip | `props/thorns.png` | Seamless horizontal strip, scaled to the strip height (24 px in the levels); spikes point up |
 | Water surface | `props/water_surface.png` | Seamless strip drawn 32 px tall along the top of each pool and scrolled at 18 px/s; the depth stays a flat fill |
 | Sprout | `props/sprout.png` | ≈64×96 world px, bottom-centre pivot; grows in over 1.5 s |
-| Health drops | `ui/drop_full.png`, `ui/drop_empty.png` | 32×32 |
+| Health drops | `ui/drop_full.png`, `ui/drop_empty.png` | 72×72 (shown at 36×36) |
 | Ability icons | `ui/ability_sword.png`, `ui/ability_dash.png`, `ui/ability_leap.png` | 36×36, shown at 18 px in the controls bar |
 | Title background | `ui/title_background.png` | 16:9 (1920×1080 suggested), stretched behind the main menu; until then the Sacred Rock scenery drifts |
 | Logo | `ui/logo.png` | Transparent, up to 560 px wide on screen; replaces the drawn title text |

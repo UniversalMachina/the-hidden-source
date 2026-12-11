@@ -1,7 +1,7 @@
 extends Node2D
 ## The one enemy family: drought-hardened thorn husks. They patrol an authored span, telegraph
 ## with a visible wind-up, lunge a short distance, then rest open to a counterattack.
-## The "elder" variant guards the sacred rock: larger, tougher, and quicker once wounded.
+## The "elder" variant guards the sacred rock: larger, tougher, and quicker below half health.
 ## Feet are the origin. Uses the enemy_husk / enemy_elder asset slot when installed, otherwise a
 ## drawn TEMPORARY shape.
 
@@ -53,6 +53,13 @@ func _ready() -> void:
 	if _animator:
 		add_child(_animator)
 		_animator.play_any(CLIPS.patrol)
+
+## Already freed on an earlier visit (the level was rebuilt from a later checkpoint).
+func free_silently() -> void:
+	state = "dead"
+	health = 0
+	visible = false
+	set_physics_process(false)
 
 func is_alive() -> bool:
 	return state != "dead" and state != "dying"
@@ -109,7 +116,7 @@ func _physics_process(delta: float) -> void:
 				position.x = max_x
 				direction = -1.0
 			if _sees_target():
-				direction = signf(target.global_position.x - global_position.x)
+				_face_target()
 				_set_state("windup")
 		"windup":
 			if state_time >= windup_time():
@@ -122,7 +129,7 @@ func _physics_process(delta: float) -> void:
 			if state_time >= float(stats.recover):
 				# Turn to face her if she slipped behind while it rested.
 				if _sees_target():
-					direction = signf(target.global_position.x - global_position.x)
+					_face_target()
 				_set_state("patrol")
 		"stagger", "dying":
 			position.x = clampf(position.x + _knock_velocity * delta, min_x, max_x)
@@ -131,7 +138,7 @@ func _physics_process(delta: float) -> void:
 			if state_time >= limit:
 				if state == "stagger":
 					if bool(stats.counter) and target:
-						direction = signf(target.global_position.x - global_position.x)
+						_face_target()
 						_set_state("windup")
 					else:
 						_set_state("recover")
@@ -210,3 +217,9 @@ func _draw_guardian_marker() -> void:
 	var tip := PackedVector2Array([Vector2(-7, y - 9), Vector2(7, y - 9), Vector2(0, y + 3)])
 	draw_colored_polygon(tip, Color(1.0, 0.66, 0.26, 0.95))
 	draw_circle(Vector2(0, y - 4), 11.0, Color(1.0, 0.7, 0.3, 0.18))
+
+## Turns toward her; when she is straight above, it keeps its heading (a zero would freeze it).
+func _face_target() -> void:
+	var dx := target.global_position.x - global_position.x
+	if dx != 0.0:
+		direction = signf(dx)

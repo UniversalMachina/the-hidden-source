@@ -24,34 +24,27 @@ func _ready() -> void:
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
 	var sound := func(id: String) -> void: ui_sound.emit(id)
-	var main := _page("main", 420)
-	MenuKit.heading(main, "Paused")
+	var main := MenuKit.card(MenuKit.page(self, _pages, "main"), 420, "Paused")
 	MenuKit.button(main, "Resume", func() -> void: resume_requested.emit(), sound)
 	MenuKit.button(main, "Restart from checkpoint", func() -> void: restart_requested.emit(), sound)
 	MenuKit.button(main, "Settings", func() -> void: show_page("settings"), sound)
 	MenuKit.button(main, "Controls", func() -> void: show_page("controls"), sound)
 	MenuKit.button(main, "Main menu", func() -> void: main_menu_requested.emit(), sound)
 	MenuKit.button(main, "Quit game", func() -> void: quit_requested.emit(), sound)
-	MenuKit.note(main, "Progress is saved at every checkpoint.", 15, MenuKit.DIM)
-	var settings := _page("settings", 520)
-	MenuKit.heading(settings, "Settings", 30)
+	main.add_child(MenuKit.gap(8))
+	MenuKit.note(main, "Progress is saved at every standing stone.", 15, MenuKit.DIM)
+	var settings := MenuKit.card(MenuKit.page(self, _pages, "settings"), 560, "Settings")
 	_settings = preload("res://scripts/platformer/ui/settings_panel.gd").new()
 	_settings.sound = sound
 	settings.add_child(_settings)
 	_settings.changed.connect(func(values: Dictionary) -> void: settings_changed.emit(values))
+	settings.add_child(MenuKit.gap(8))
 	MenuKit.button(settings, "Back", func() -> void: show_page("main"), sound)
-	var controls := _page("controls", 760)
-	MenuKit.heading(controls, "Controls", 30)
-	MenuKit.controls_label(controls)
+	var controls := MenuKit.card(MenuKit.page(self, _pages, "controls"), 820, "Controls")
+	MenuKit.controls_table(controls)
+	controls.add_child(MenuKit.gap(10))
 	MenuKit.button(controls, "Back", func() -> void: show_page("main"), sound)
 
-func _page(name: String, width: float) -> VBoxContainer:
-	var holder := Control.new()
-	holder.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(holder)
-	_pages[name] = holder
-	return MenuKit.centered_column(holder, width)
 
 func open(save: SaveData) -> void:
 	_settings.show_values(save)
@@ -61,11 +54,15 @@ func open(save: SaveData) -> void:
 func close() -> void:
 	visible = false
 
+## Shows the saved settings again (after F11 switched fullscreen, say).
+func refresh_settings(save: SaveData) -> void:
+	_settings.show_values(save)
+
 func show_page(name: String) -> void:
 	page = name
 	for key in _pages:
 		(_pages[key] as Control).visible = key == name
-	var first := _first_button(_pages[name])
+	var first := MenuKit.first_focus(_pages[name])
 	if first:
 		first.grab_focus()
 
@@ -75,12 +72,3 @@ func back() -> bool:
 		show_page("main")
 		return true
 	return false
-
-static func _first_button(node: Node) -> Control:
-	for child in node.get_children():
-		if child is BaseButton or child is Range:
-			return child
-		var found := _first_button(child)
-		if found:
-			return found
-	return null

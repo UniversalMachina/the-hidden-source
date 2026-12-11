@@ -25,7 +25,7 @@ Each level is `data/levels/level_NN_name.gd`, a `RefCounted` script with `static
 ## Respawn rules (design with these in mind)
 
 - Respawning, whether from water, a fall or losing every drop, does **not** revive defeated husks or close opened gates. Progress within a visit is kept.
-- Restarting from the pause menu or relaunching the game rebuilds the level from its data. Every husk is back and every gate is closed, with the heroine at the last saved checkpoint. A checkpoint must therefore never sit behind a gate whose guards stand before it, unless the gate is open from that side.
+- Restarting from the pause menu or relaunching the game rebuilds the level from its data, with the heroine at the last saved checkpoint. Husks that start before that checkpoint stay freed, and gates whose guards are all freed stay open. Husks freed before a checkpoint count toward the journey stats when she reaches it.
 - Checkpoints only move forward. Touching an earlier one again does nothing.
 - Thorns return her to safe ground she stood on about 0.25 s earlier. Moving slabs never count as safe ground.
 
@@ -43,7 +43,7 @@ Each level is `data/levels/level_NN_name.gd`, a `RefCounted` script with `static
 | Coyote / buffer | 0.10 s / 0.12 s |
 | Body | 28 × 72 px; the sword reaches ≈80 px ahead |
 
-Enemies: a husk is 46×52 with 2 HP, notices at 230 px and winds up for 0.45 s before lunging. The elder is 96×112 with 6 HP, notices at 420 px, and its wind-up drops from 0.7 s to 0.5 s once it is wounded.
+Enemies: a husk is 46×52 with 2 HP, notices at 230 px and winds up for 0.45 s before lunging. The elder is 96×112 with 6 HP, notices at 420 px, and its wind-up drops from 0.7 s to 0.5 s once it is down to half health. It shrugs off every other hit (it staggers on every second hit), so it cannot be stun-locked, and after a stagger it winds up again at once.
 
 ## Tests
 

@@ -151,6 +151,7 @@ func _ready() -> void:
 			guard.guardian = true
 		add_child(gate)
 		gates.append(gate)
+	_keep_earlier_progress()
 	fx = preload("res://scripts/platformer/fx/water_fx.gd").new()
 	fx.name = "WaterFX"
 	fx.follow_target = heroine
@@ -190,7 +191,7 @@ func _update_objective() -> void:
 				text = "Defeat the thorn husks to open the gate — %d left" % left if left > 1 else "Defeat the last thorn husk to open the gate"
 				break
 		if text == "" and absf(goal.global_position.x - x) < GOAL_PROMPT_RANGE and not _gate_between(x, goal.global_position.x):
-			text = "Walk into the stone arch to go on" if goal.kind == "exit" else "Reach the sacred rock and kneel"
+			text = "Walk into the stone arch to go on" if goal.kind == "exit" else "Reach the sacred rock"
 		if text == "":
 			for zone in data.get("hints", []):
 				if x >= float(zone.from) and x <= float(zone.to):
@@ -306,6 +307,19 @@ func _on_fx(kind: String, at: Vector2, direction: float) -> void:
 	fx.spawn(kind, at, direction)
 	if kind in SOUND_KINDS:
 		_sound(kind)
+
+## Rebuilt from a later checkpoint (Continue, Restart, a lost drop's reload): husks that started
+## before that checkpoint were already freed and stay freed, and gates they guarded stay open.
+func _keep_earlier_progress() -> void:
+	if start_checkpoint <= 0 or start_checkpoint >= data.checkpoints.size():
+		return
+	var line: float = data.checkpoints[start_checkpoint].x
+	for husk in enemies:
+		if husk.global_position.x < line:
+			husk.free_silently()
+	for gate in gates:
+		if gate.guardians_left() == 0 and not gate.open:
+			gate.open_now()
 
 func _on_enemy_defeated(husk: Node) -> void:
 	_sound("enemy_defeated")

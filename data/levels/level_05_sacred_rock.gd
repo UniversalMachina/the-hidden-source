@@ -65,9 +65,9 @@ static func layout() -> Dictionary:
 		"goal": {"kind": "source", "position": Vector2(4900, SUMMIT)},
 		# Objective hints: shown at the top while she is between from and to (x).
 		"hints": [
-			{"from": 1420.0, "to": 1720.0, "text": "Jump, then Dash across the water"},
+			{"from": 1200.0, "to": 1400.0, "text": "Jump, then Dash across the water"},
 			{"from": 1820.0, "to": 1980.0, "text": "Leap up the cliff"},
-			{"from": 2340.0, "to": 2480.0, "text": "Jump, then Leap near the top"},
+			{"from": 2160.0, "to": 2340.0, "text": "Jump, then Leap near the top"},
 			{"from": 3000.0, "to": 3560.0, "text": "The elder guards the source. It shrugs off every other blow: strike, then keep moving"},
 		],
 		"foreground": [250.0, 1250.0, 2200.0, 2800.0, 3300.0, 5300.0],

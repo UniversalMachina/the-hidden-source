@@ -100,8 +100,8 @@ Scroll factor *f*: on-screen motion = −f × camera motion. The values are in `
 
 | Theme | Level | Place and light |
 |---|---|---|
-| `forest` | L1 | Sunlit jungle, a distant waterfall, mossy stone arches, red flowers |
-| `falls` | L2 | Crimson savanna sunset, a big low sun, acacias, a dried-up fall |
+| `forest` | L1 | Crimson sunset over a plum forest: keep the original painted V9 look (`assets/art/v9/environment/`) |
+| `falls` | L2 | Bleached midday savanna heat, pale gold sky, acacias, a dried-up fall |
 | `stone` | L3 | Violet dusk, seated stone colossi and carved serene heads |
 | `hollow` | L4 | A dark gorge choked with thorn vines, glowing fungi, little sky |
 | `source` | L5 | Moonlit night, the split sacred rock with its great face, the last thin glowing fall |

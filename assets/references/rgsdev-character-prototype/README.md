@@ -13,4 +13,4 @@ Author: rgsdev. Asset: Character Prototype Animated. License: CC0, confirmed by 
 
 `reference.json` records the mapping and archive SHA-256. `gif_timing.json` records the actual GIF delays. `source.zip` is kept locally but excluded from Git; the relevant original PNGs and license are versioned.
 
-The reference is accepted as a traceable motion template, not as a guarantee of final animation quality. It remains an eight-drawing cycle. Demo world speed250px/sec and stride200px are presentation choices; the original GIF is an in-place animation. V6 redraw correspondence, boot registration differences and other remaining limitations are documented in `reviews/RUN06_AUDIT.md`.
+The reference is accepted as a traceable motion template, not as a guarantee of final animation quality. It remains an eight-drawing cycle. Demo world speed250px/sec and stride200px are presentation choices; the original GIF is an in-place animation. V6 redraw correspondence, boot registration differences and other remaining limitations are documented in `reviews/art-studies/RUN06_AUDIT.md`.

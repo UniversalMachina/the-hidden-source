@@ -1,6 +1,6 @@
 # Asset generation handoff: The Hidden Source
 
-This brief is for the agent that makes the final assets. The game is code-complete. It runs end to end on temporary art, and every final file has a fixed slot it is picked up from with no code changes. **All 100 assets are required:** the game ships only when every row of the checklist is ☑.
+This brief is for the agent that makes the final assets. The game is code-complete. It runs end to end on temporary art, and every final file has a fixed slot it is picked up from with no code changes. **All 101 assets are required:** the game ships only when every row of the checklist is ☑.
 
 ## The three files to work from
 
@@ -39,8 +39,8 @@ Each theme has its own set: `env/<theme>/far.png`, `middle.png`, `near.png`, `fg
 
 | Theme | Level | Paint |
 |---|---|---|
-| `forest` | 1 Edge of the Forest | Sunlit jungle. A distant waterfall off a high cliff, mossy stone arches, big trees with hanging vines, ferns, a few muted red flowers. |
-| `falls` | 2 The Dry Falls | Crimson savanna sunset with a big low sun and acacias. A cliff whose waterfall has dried up: notched lip, bleached streak, cracked basin. |
+| `forest` | 1 Edge of the Forest | The original painted sunset forest: crimson sky, big orange sun, plum and indigo forest, tall spreading trees with hanging vines, ferns. The user likes this look best: the temporary far and middle layers ARE the original plates (`assets/art/v9/environment/`). Repaint at full size in the same style rather than redesigning. |
+| `falls` | 2 The Dry Falls | Bleached midday heat on the savanna: pale gold sky, small white sun, ochre mesas, dark acacias. A cliff whose waterfall has dried up: notched lip, bleached streak, cracked basin. |
 | `stone` | 3 Stone Giants | Violet dusk. Seated stone colossi far off; huge carved serene heads with closed eyes, mossy and cracked; broken pillars. |
 | `hollow` | 4 The Thorn Hollow | A dark gorge choked by thorn vines, with glowing pink and violet fungi and mist behind the play area. Keep platform tops soft (moss), never thorny: thorns are the hazard. |
 | `source` | 5 The Sacred Rock | Moonlit night. The great split rock with its serene face, the last thin glowing fall beside it, teal glowing plants, an old arch. |
@@ -62,7 +62,7 @@ Each theme has its own set: `env/<theme>/far.png`, `middle.png`, `near.png`, `fg
    - Static props: thorns, water surface, sprout, and the others in the checklist.
    - All five scenery sets.
 3. **P2:**
-   - UI: health drops, ability icons, logo, title background.
+   - UI: health drops, ability icons, logo, title background, and the app icon (`ui/app_icon.png`; then run `python tools/art/make_icon.py`).
    - Fonts: a body font and a title font, licensed for redistribution. Add the licence to `assets/game/credits.txt`.
 4. **P3:**
    - Six music loops: title plus one per theme. The moods are in the checklist.
@@ -81,6 +81,6 @@ Each theme has its own set: `env/<theme>/far.png`, `middle.png`, `near.png`, `fg
 - **Tests:** `tests/asset_slots_test.gd`, `tests/platformer_animation_test.gd`, `tests/platformer_presentation_test.gd`, `tests/level_routes_test.gd` (same command form, `--script tests/<name>.gd`).
 - **Restrictions:** do not open a game window and do not play audio. The user tests the game themselves. Tell them what to look at.
 - **Finished means:**
-  - The checklist shows **100 of 100 installed**.
+  - The checklist shows **101 of 101 installed**.
   - The tests pass.
   - The user has seen each environment and the heroine's run in the game and approved them.

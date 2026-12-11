@@ -12,7 +12,7 @@ V4's cutout rig was rejected by the user. This revision uses generated **hand-dr
 - `run/contact_sheet.jpg`: actual drawings, frame labels and nominal contact line.
 - `run/normalization.json`: source rectangles, common scale/offset, alpha bounds and clearances.
 
-The separate playable scene is `scenes/drawn_run_prototype.tscn`. The silent external parallax animation mockup is `build/drawn-run-preview/hand-drawn-run.mp4`, with `hand-drawn-closeup.gif` alongside it. These previews are not gameplay recordings. The MP4 runs for eight seconds at60 output frames/sec while displaying16.5 complete drawings/sec; no generated in-betweens or rig deformation are used. Whole-character placement offsets the baseline by5px to meet the platform texture's visible top edge, preserving every drawing's authored flight clearance.
+The separate playable scene is `scenes/prototypes/drawn_run_prototype.tscn`. The silent external parallax animation mockup is `build/drawn-run-preview/hand-drawn-run.mp4`, with `hand-drawn-closeup.gif` alongside it. These previews are not gameplay recordings. The MP4 runs for eight seconds at60 output frames/sec while displaying16.5 complete drawings/sec; no generated in-betweens or rig deformation are used. Whole-character placement offsets the baseline by5px to meet the platform texture's visible top edge, preserving every drawing's authored flight clearance.
 
 ## Processing
 
@@ -28,4 +28,4 @@ The built-in edit tool corrected frame2's arm direction but changed the tunic sh
 
 Original built-in image generation referencing the project's own v2concept. This is an AI-generated hand-drawn visual style, not a claim of human hand animation. No third-party game sprites, copied character designs or real-person likeness assertion. Generated output is provided under applicable OpenAI terms without exclusive-copyright assertion. Full production/edit requests and selection notes are in`PROMPTS.md`.
 
-Independent review is recorded in `reviews/RUN05_AUDIT.md`: the drawn direction is ready to show as a focused prototype, with uneven half-cycle timing and imperfect foot planting still open. The separate scene passes21 focused checks, which establish playback behavior rather than artistic approval. Native rendered feel and user acceptance remain unverified. V3/V4 approvals do not carry forward. No visible desktop application or audio was launched.
+Independent review is recorded in `reviews/art-studies/RUN05_AUDIT.md`: the drawn direction is ready to show as a focused prototype, with uneven half-cycle timing and imperfect foot planting still open. The separate scene passes21 focused checks, which establish playback behavior rather than artistic approval. Native rendered feel and user acceptance remain unverified. V3/V4 approvals do not carry forward. No visible desktop application or audio was launched.

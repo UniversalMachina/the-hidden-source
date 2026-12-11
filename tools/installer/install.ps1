@@ -12,7 +12,7 @@ param(
 $ErrorActionPreference = "Stop"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $name = "The Hidden Source"
-$version = "1.0.0"
+$version = "1.1.0"
 
 function Show-Message([string]$text, [string]$icon = "Information") {
     if ($Quiet) { Write-Output $text; return }

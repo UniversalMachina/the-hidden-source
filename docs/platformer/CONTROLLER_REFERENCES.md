@@ -1,6 +1,6 @@
 # Controller and motion references
 
-Researched 10 December 2026. No third-party code was copied or downloaded. `scripts/platformer/heroine.gd` is original and implements the common techniques these sources document. Check each project's current page before reusing any of its code.
+Researched 10 December 2026. No third-party code was copied or downloaded. `scripts/platformer/actors/heroine.gd` is original and implements the common techniques these sources document. Check each project's current page before reusing any of its code.
 
 ## Controller code (MIT, pattern references only)
 

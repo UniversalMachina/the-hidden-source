@@ -1,12 +1,13 @@
-; Love Loves — A Holiday Night
+; The Hidden Source (the earlier holiday game, Love Loves, lives in scenes/holiday/)
 config_version=5
 
 [application]
 config/name="The Hidden Source"
 run/main_scene="res://scenes/game.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
-config/icon="res://assets/art/v2/icon.png"
+config/icon="res://assets/icon/icon.png"
 config/description="A small game of water and stone."
+config/version="1.1.0"
 
 [display]
 window/size/viewport_width=1280

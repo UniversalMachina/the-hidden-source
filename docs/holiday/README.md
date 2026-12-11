@@ -22,7 +22,7 @@ Find the required stars and continue at the lantern exit. Optional flowers and c
 
 This update corrects sprite alignment and makes stride cadence follow distance travelled. Running turns with actual momentum; moving landings resume the run cycle without a frozen pose. Timed attack animations keep their own speed. Camera, player and moving platforms now share physics interpolation, with resets on respawn. No movement speeds, jump strength or level routes were retuned.
 
-The new atlas preserves the simple silhouette style. The run-cycle GIF is a silent sprite preview, not a native gameplay recording. See `reviews/RUN_ANIMATION_AUDIT.md` for measured corrections and remaining limits.
+The new atlas preserves the simple silhouette style. The run-cycle GIF is a silent sprite preview, not a native gameplay recording. See `reviews/art-studies/RUN_ANIMATION_AUDIT.md` for measured corrections and remaining limits.
 
 ## Build status and evidence
 
@@ -30,7 +30,7 @@ This is a **development review build**, not an approved finished gift. The first
 
 At the user's request, development testing after the redesign is strictly headless and silent. Native rendered v2 appearance, animated play feel, physical controller behavior, full first-time duration, and final 1080p performance are not yet verified. The original 10–20 minute play-time target is a goal, not a measured result. The supplied visual board and photographs were absent, so no likeness or reference-fidelity claim is made.
 
-Read `QA_REPORT.md` and `RELEASE_CHECKLIST.md` for the independent evidence and open gates. Test scripts distinguish actual input-driven physics from teleported integration checks. QA saves use dedicated filenames and do not replace recipient progress.
+Read `docs/holiday/QA_REPORT.md` and `docs/holiday/RELEASE_CHECKLIST.md` for the independent evidence and open gates. Test scripts distinguish actual input-driven physics from teleported integration checks. QA saves use dedicated filenames and do not replace recipient progress.
 
 ## Source and artwork
 
@@ -44,4 +44,4 @@ Read `QA_REPORT.md` and `RELEASE_CHECKLIST.md` for the independent evidence and 
 - `reviews/` and `tests/`: independent review reports and runtime checks.
 - `LICENSES/`: Godot and font attribution/licenses.
 
-Build instructions are in `BUILD_INSTRUCTIONS.md`. Cultural sources and explicit fantasy boundaries are in `CULTURAL_REFERENCES.md`. No personal relationship anecdotes, real-world likenesses or cultural traditions were invented.
+Build instructions are in `docs/holiday/BUILD_INSTRUCTIONS.md`. Cultural sources and explicit fantasy boundaries are in `docs/holiday/CULTURAL_REFERENCES.md`. No personal relationship anecdotes, real-world likenesses or cultural traditions were invented.

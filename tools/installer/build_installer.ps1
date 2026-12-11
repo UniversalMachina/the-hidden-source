@@ -14,7 +14,10 @@ New-Item -ItemType Directory -Force -Path $game, $stage | Out-Null
 
 if (-not $SkipExport) {
     $godot = Join-Path $root "tools\godot\Godot_v4.5.1-stable_win64_console.exe"
-    & $godot --headless --audio-driver Dummy --path $root --export-release "Windows $([char]0x2014) The Hidden Source" (Join-Path $game "HiddenSource.exe")
+    # Godot prints warnings on stderr; Windows PowerShell would treat them as errors under "Stop".
+    $ErrorActionPreference = "Continue"
+    & $godot --headless --audio-driver Dummy --path $root --export-release "Windows $([char]0x2014) The Hidden Source" (Join-Path $game "HiddenSource.exe") 2>&1 | ForEach-Object { "$_" }
+    $ErrorActionPreference = "Stop"
     if ($LASTEXITCODE -ne 0) { throw "Godot export failed ($LASTEXITCODE)" }
 }
 $exe = Join-Path $game "HiddenSource.exe"

@@ -34,7 +34,7 @@ Final contract in`animations.json`:
 - `run/comparison_metrics.json` and`normalization.json`: measured sizes, shared transforms, alpha bounds, palette samples and sole positions.
 - `tools/art/prepare_reference_v6.py`: deterministic whole-atlas preparation and evidence generation.
 
-The loop GIFs are sprite previews, not gameplay footage. Silent external animation mockups are in `build/reference-run-preview/`: `reference-comparison.mp4` places source and replacement side by side; `hand-drawn-run.mp4` shows the replacement on layered coast scenery. Both are eight-second60fps videos, retaining the source's10drawings/sec. The separate playable scene is `scenes/reference_run_prototype.tscn`. No visible native game capture is claimed. Demo speed250px/sec and stride200px are chosen presentation settings; the source GIF provides in-place poses and timing, not world travel.
+The loop GIFs are sprite previews, not gameplay footage. Silent external animation mockups are in `build/reference-run-preview/`: `reference-comparison.mp4` places source and replacement side by side; `hand-drawn-run.mp4` shows the replacement on layered coast scenery. Both are eight-second60fps videos, retaining the source's10drawings/sec. The separate playable scene is `scenes/prototypes/reference_run_prototype.tscn`. No visible native game capture is claimed. Demo speed250px/sec and stride200px are chosen presentation settings; the source GIF provides in-place poses and timing, not world travel.
 
 ## Findings and limits
 
@@ -42,7 +42,7 @@ The replacement visibly inherits the guide's specific low-hand poses1/5, alterna
 
 The guide's gray far-hand shading was carried into the redraw and reads somewhat like gloves; this is a retained P2 appearance issue, not concealed as exact character fidelity. Upper-skin median samples across eight frames vary withinR161–169/G99–103/B65–68, rather than the previous two-source half-cycle jump; this numeric evidence alone does not certify absence of all visible flicker. The original guide itself has only eight100ms drawings and is not a guarantee of smoothness.
 
-Independent review is complete in `reviews/RUN06_AUDIT.md`:24 focused native checks passed, and both sides of all480 decoded comparison-video frames match the intended pose index with zero phase mismatches. The demonstration is ready for user review. This verifies delivered timing and source correspondence, not final artistic approval or perfect foot planting. Earlier revision approvals do not carry forward.
+Independent review is complete in `reviews/art-studies/RUN06_AUDIT.md`:24 focused native checks passed, and both sides of all480 decoded comparison-video frames match the intended pose index with zero phase mismatches. The demonstration is ready for user review. This verifies delivered timing and source correspondence, not final artistic approval or perfect foot planting. Earlier revision approvals do not carry forward.
 
 ## Provenance
 

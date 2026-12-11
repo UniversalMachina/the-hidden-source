@@ -26,6 +26,22 @@ func ground_below(level: Node, point: Vector2, max_drop: float) -> bool:
 	query.collision_mask = PhysicsLayers.SOLID | PhysicsLayers.ONE_WAY
 	return not space.intersect_ray(query).is_empty()
 
+## The highest surface at x is a solid's top that is not covered by water or thorns.
+static func _floor_at(data: Dictionary, x: float) -> bool:
+	var top := INF
+	for r in data.get("solids", []) + data.get("one_way", []):
+		var rect: Rect2 = r if r is Rect2 else r.rect
+		if x >= rect.position.x and x <= rect.end.x:
+			top = minf(top, rect.position.y)
+	if top == INF:
+		return false
+	for key in ["water", "thorns"]:
+		for r in data.get(key, []):
+			var rect: Rect2 = r if r is Rect2 else r.rect
+			if x >= rect.position.x and x <= rect.end.x and rect.position.y <= top + 4.0:
+				return false
+	return true
+
 func structure(index: int, data: Dictionary, level: Node) -> void:
 	var name := "L%d %s" % [index + 1, data.get("title", "?")]
 	for key in ["id", "title", "theme", "bounds", "solids", "checkpoints", "goal", "kill_y"]:
@@ -56,6 +72,21 @@ func structure(index: int, data: Dictionary, level: Node) -> void:
 		inside = inside and bounds.has_point(p)
 	inside = inside and bounds.has_point(data.goal.position)
 	check(inside, "%s: checkpoints and goal inside camera bounds" % name)
+	# Hints are read on the run-up: at least half of each hint zone is floor (solid, not water or thorns).
+	var hints_ok := true
+	for hint in data.get("hints", []):
+		var standable := 0
+		var samples := 0
+		var x := float(hint.from)
+		while x <= float(hint.to):
+			samples += 1
+			if _floor_at(data, x):
+				standable += 1
+			x += 10.0
+		if standable * 2 < samples:
+			hints_ok = false
+			print("  hint over a gap: %s (%d of %d samples on floor)" % [hint.text, standable, samples])
+	check(hints_ok, "%s: every hint zone is mostly floor, so it shows on the run-up" % name)
 	check(float(data.kill_y) > bounds.end.y - 120.0 and float(data.kill_y) <= bounds.end.y + 200.0, "%s: kill line sits just below the visible bottom" % name)
 
 func run() -> void:

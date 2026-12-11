@@ -2,13 +2,14 @@
 
 Reference: assets/references/world-board/reference-board.webp (the user's world board). It shows
 a sunlit jungle with a waterfall and mossy arches, a crimson savanna sunset with acacias, and a
-moonlit night around a giant carved stone face. Board palette: navy #2D355B, red #9B2524,
+moonlit night around a giant carved stone face. Level 1 keeps the original painted V9 sunset
+forest at the user's request, so level 2 moved to midday heat to stay distinct. Board palette: navy #2D355B, red #9B2524,
 ochre #CC742B, ivory #EEC698, teal #3E7184, dark #3B252A.
 
 Themes, following the story (the waters of the world are drying up; the heroine climbs to the
 sacred rock that hides their source):
-  forest  Edge of the Forest   sunlit jungle, a distant waterfall, mossy arches, red flowers
-  falls   The Dry Falls        crimson sunset savanna, acacias, a dried-up fall
+  forest  Edge of the Forest   the original painted sunset forest (V9 plates), plum ferns
+  falls   The Dry Falls        bleached midday savanna heat, acacias, a dried-up fall
   stone   Stone Giants         violet dusk, seated stone colossi and carved heads
   hollow  The Thorn Hollow     a dark gorge of thorn vines and glowing fungi
   source  The Sacred Rock      moonlit night, the great stone face, the last thin fall
@@ -511,79 +512,53 @@ def fern(s: Shapes, base, angle, length, rng) -> None:
 
 # --- Environments ------------------------------------------------------------------------------
 
-def forest() -> dict:
-    rng = np.random.default_rng(101)
-    haze = C("#CFE6B8")
-    far = Canvas(*FAR)
-    far.over(np.ones((far.h, far.w), np.float32), far.vertical([(0, "#3E9EB0"), (0.35, "#7CC8B8"), (0.62, "#E8E49A"), (1, "#D8D888")]))
-    sky_disc(far, 420, 300, 46, "#FFF6D2", "#FFF3B8", 260, 0.55)
-    clouds(far, 7, 9, 150, 420, "#FFFBEA", 0.55, (200, 26), 8)
-    for i, (base, col, t, waves, seed) in enumerate([
-            (560, "#86BC92", 0.0, [(2, 40), (5, 18), (11, 7)], 11),
-            (630, "#5E9E6A", 0.0, [(3, 34), (7, 14), (13, 6)], 12),
-            (700, "#3E8250", 0.0, [(2, 22), (6, 16), (17, 5)], 13)]):
-        line = ridge_line(far.w, base, waves, seed)
-        m = below(far, line)
-        far.over(m, shade(far, C(col), mix(C(col), C("#F4F0B8"), 0.5), m, (0, 8), 2))
-        # canopy bumps on the ridge
-        bumps = Shapes(far.w, far.h)
-        for x in range(0, far.w, 22):
-            bumps.ellipse(x + rng.uniform(-6, 6), line[x % far.w] + 6, rng.uniform(14, 26), rng.uniform(10, 18))
-        bm = bumps.mask()
-        far.over(bm, shade(far, C(col), mix(C(col), C("#F6F2C0"), 0.55), bm, (0, 6), 2))
-        if i == 0:
-            # the distant falls, pouring off a high cliff into the forest
-            cliff = Shapes(far.w, far.h).poly([(1020, 700), (1060, 380), (1110, 330), (1250, 320), (1300, 360), (1330, 700)])
-            cm = cliff.mask()
-            far.over(cm, shade(far, far.vertical([(0, "#6E9A7E"), (1, "#4E7A5E")]), C("#E8EDB8"), cm, (8, 6), 3))
-            cap = Shapes(far.w, far.h)
-            for x in range(1030, 1320, 18):
-                cap.ellipse(x, 335 + abs(x - 1180) * 0.08, rng.uniform(16, 26), rng.uniform(10, 16))
-            cpm = cap.mask()
-            far.over(cpm, shade(far, C("#4E9A5A"), C("#D8EC9A"), cpm, (0, 6), 2))
-            waterfall(far, 1180, 345, 660, 40, 66, 21, ("#FFFFFF", "#E2F8F8", "#A8DCE0"), alpha=1.0)
-    far.over(below(far, np.full(far.w, 770.0), 40), C("#4E8A5C"))
-    texture(far, 31, 0.05)
+V9 = ROOT / "assets/art/v9/environment"
 
-    mid = Canvas(*MIDDLE)
-    # mossy arches in the middle distance
-    arch_ruin(mid, 260, 640, 170, 300, 38, C("#5E6E5A"), C("#C8D894"), C("#34443A"), C("#4E8A3A"), 41, haze, 0.12)
-    arch_ruin(mid, 1180, 650, 120, 210, 30, C("#5E6E5A"), C("#C8D894"), C("#34443A"), C("#4E8A3A"), 42, haze, 0.12)
-    trunks = Shapes(mid.w, mid.h)
-    canopy = Shapes(mid.w, mid.h)
-    for x, hgt, lean in [(90, 520, 0.03), (640, 600, -0.04), (930, 480, 0.05), (1460, 560, -0.02)]:
-        jungle_tree(trunks, canopy, x, 640, hgt, rng, lean)
-    tm = trunks.mask()
-    mid.over(tm, shade(mid, C("#3B4A30"), C("#C8C27A"), tm, (5, 0), 3))
-    cm = canopy.mask()
-    edge = periodic_noise(mid.w, mid.h, 24, 51, 2)
-    cm = np.clip((wrap_blur(cm, 3) - 0.5 + (edge - 0.5) * 0.7) * 5 + 0.5, 0, 1)
-    ccol = mid.vertical([(0, "#4E9440"), (0.25, "#2E6E34"), (0.5, "#1E4E2A")])
-    leafy = periodic_noise(mid.w, mid.h, 14, 52, 2)
-    ccol = ccol * (0.82 + leafy[..., None] * 0.36)
-    cm = cm * np.clip(mid.ys / 40.0, 0, 1)   # transparent top row: nothing to extend above the layer
-    mid.over(cm, shade(mid, ccol, C("#A8D860"), cm, (10, 12), 6))
-    vines = Shapes(mid.w, mid.h)
-    for _ in range(26):
-        x = rng.uniform(0, mid.w)
-        y0 = rng.uniform(60, 220)
-        L = rng.uniform(120, 300)
-        vines.line(bezier((x, y0), (x + rng.uniform(-20, 20), y0 + L * 0.5), (x + rng.uniform(-10, 10), y0 + L), 10), 2.5)
-    mid.over(vines.mask() * cm.max() * (cm > -1) * np.clip(wrap_blur(cm, 30) * 3, 0, 1), C("#2C5A30"))
-    # sun shafts
-    shafts = Shapes(mid.w, mid.h)
-    for x in (380, 820, 1300):
-        shafts.poly([(x, 0), (x + 70, 0), (x - 160, 700), (x - 300, 700)])
-    mid.glow(wrap_blur(shafts.mask(), 30) * 0.1, C("#FFF6C8"))
-    # undergrowth bank
-    bank_line = ridge_line(mid.w, 640, [(4, 14), (9, 8), (23, 4)], 61)
-    bank = below(mid, bank_line)
-    bumps = Shapes(mid.w, mid.h)
-    for x in range(0, mid.w, 30):
-        bumps.ellipse(x, bank_line[x] + 4, rng.uniform(20, 40), rng.uniform(14, 26))
-    bank = np.maximum(bank, bumps.mask())
-    mid.over(bank, shade(mid, C("#2F5E34"), C("#9CCB5C"), bank, (0, 8), 3))
-    texture(mid, 71, 0.07)
+
+def plate(path: Path, size: tuple[int, int], top: int, seam: int) -> Canvas:
+    """One of the original painted V9 plates, scaled to the layer's width, placed `top` rows
+    down (the rows above repeat its top row), with its sides cross-faded over `seam` px so it
+    tiles horizontally."""
+    w, h = size
+    src = Image.open(path).convert("RGBA")
+    scaled = src.resize((w + seam, round(src.height * (w + seam) / src.width)), Image.LANCZOS)
+    arr = np.asarray(scaled, np.float32) / 255.0
+    # wrap: the extra `seam` columns on the right give way to the first `seam` columns along a
+    # ragged, noisy line (a straight cross-fade would ghost one tree through another)
+    rng = np.random.default_rng(seam)
+    n = gaussian_filter(rng.random((arr.shape[0], seam)).astype(np.float32), (18, 10))
+    n = (n - n.min()) / max(1e-6, n.max() - n.min())
+    t = np.linspace(0.0, 1.0, seam, dtype=np.float32)[None, :]
+    t = np.clip((t + (n - 0.5) * 0.9 - 0.5) * 7.0 + 0.5, 0.0, 1.0)[..., None]
+    body = arr[:, :w].copy()
+    tail = arr[:, w:]
+    body[:, :seam] = tail * (1.0 - t) + body[:, :seam] * t
+    # the rows above: the painting's top edge smoothed sideways, easing into it over 24 rows
+    smooth = gaussian_filter(body[:6].mean(axis=0, keepdims=True), (0, 40, 0), mode="wrap")
+    ease = np.clip((np.arange(top, dtype=np.float32) - (top - 24)) / 24.0, 0.0, 1.0)[:, None, None]
+    fill = smooth * (1.0 - ease) + body[:1] * ease
+    rows = np.concatenate([fill[:top], body], axis=0)[:h]
+    if rows.shape[0] < h:
+        rows = np.concatenate([rows, np.repeat(rows[-1:], h - rows.shape[0], axis=0)], axis=0)
+    cv = Canvas(w, h)
+    cv.rgb = rows[..., :3].copy()
+    cv.a = rows[..., 3].copy()
+    return cv
+
+
+def forest() -> dict:
+    """The original painted sunset forest (V9 plates, the user's favourite) for the far and
+    middle layers, with drawn ferns, foreground and terrain in its plum and crimson palette."""
+    rng = np.random.default_rng(101)
+    far = plate(V9 / "far.png", FAR, 120, 220)
+    # The middle plate's trees reach both edges, so a cut would show. It repeats as the plate
+    # plus its mirror image (3200 px wide), which joins without a seam.
+    src = Image.open(V9 / "middle.png").convert("RGBA").resize(MIDDLE, Image.LANCZOS)
+    arr = np.asarray(src, np.float32) / 255.0
+    arr = np.concatenate([arr, arr[:, ::-1]], axis=1)
+    mid = Canvas(MIDDLE[0] * 2, MIDDLE[1])
+    mid.rgb = arr[..., :3].copy()
+    mid.a = arr[..., 3] * np.clip(mid.ys / 40.0, 0, 1)   # transparent top row: nothing to extend above
 
     near = Canvas(*NEAR)
     s = Shapes(near.w, near.h)
@@ -597,9 +572,9 @@ def forest() -> dict:
                 a = p / 5 * 2 * math.pi
                 leaf(flowers, (fx, fy), a, 22, 8)
     m = s.mask()
-    near.over(m, shade(near, near.vertical([(0, "#2F6B34"), (1, "#14301C")]), C("#7DBA4A"), m, (0, 6), 2))
+    near.over(m, shade(near, near.vertical([(0, "#3A2850"), (1, "#1A1226")]), C("#B04A5A"), m, (0, 6), 2))
     fm = flowers.mask()
-    near.over(fm, shade(near, C("#A8483A"), C("#E08A6A"), fm, (0, 3), 1.5))
+    near.over(fm, shade(near, C("#8A2438"), C("#E0603E"), fm, (0, 3), 1.5))
     texture(near, 81, 0.06)
 
     fgs = []
@@ -610,7 +585,7 @@ def forest() -> dict:
         for k in range(6):
             leaf(s, (r2.uniform(60, 420), 230), r2.uniform(-2.6, -0.55), r2.uniform(120, 200), r2.uniform(20, 34))
         s.poly([(0, 200), (480, 200), (480, 320), (0, 320)])
-        cv.over(s.mask(), C("#0F2414"))
+        cv.over(s.mask(), C("#140C1C"))
         fl = Shapes(cv.w, cv.h, wrap=False)
         fx = r2.uniform(120, 360)
         for p in range(5):
@@ -618,69 +593,69 @@ def forest() -> dict:
         cv.over(fl.mask() * 0.9, C("#B8281E"))
         fgs.append(cv)
 
-    return {"far": far, "middle": mid, "near": near, "fg": fgs, "near_base": "#14301C",
-            "terrain": {"surface": "#2F6B34", "surface_light": "#9CCB5C", "soil": "#5A4632", "face": "#2B2A22",
-                         "face_light": "#4A4632", "lip": "#B6DC6A", "tuft": "#3C7E3A", "ledge": "#6B4A2E", "ledge_top": "#9CCB5C",
+    return {"far": far, "middle": mid, "near": near, "fg": fgs, "near_base": "#1A1226",
+            "terrain": {"surface": "#6A3048", "surface_light": "#E8784A", "soil": "#4E2442", "face": "#2C1C34",
+                         "face_light": "#4E2C48", "lip": "#F0904E", "tuft": "#D8A040", "ledge": "#4A2A3E", "ledge_top": "#E8784A",
                          "kind": "grass", "seed": 1}}
 
 
 def falls() -> dict:
     rng = np.random.default_rng(202)
     far = Canvas(*FAR)
-    far.over(np.ones((far.h, far.w), np.float32), far.vertical([(0, "#5A1530"), (0.3, "#9B2524"), (0.55, "#E2502A"), (0.7, "#F58A30"), (1, "#F7A445")]))
-    sky_disc(far, 800, 610, 150, "#FFB347", "#FFC46A", 330, 0.85)
-    clouds(far, 17, 12, 200, 520, "#5E1426", 0.55, (260, 12), 3)
-    clouds(far, 18, 6, 420, 560, "#B8302E", 0.6, (300, 8), 2)
-    for base, col, waves, seed in [(660, "#B83A32", [(2, 50), (5, 22), (12, 6)], 211),
-                                   (720, "#8A2332", [(3, 30), (8, 12), (19, 4)], 212)]:
+    far.over(np.ones((far.h, far.w), np.float32), far.vertical([(0, "#C9A25E"), (0.3, "#E6C47A"), (0.55, "#F4DCA0"), (0.75, "#F7E4B2"), (1, "#EBCB8C")]))
+    sky_disc(far, 1180, 330, 70, "#FFFBEA", "#FFF2C4", 360, 0.8)
+    clouds(far, 17, 12, 200, 520, "#FFF6DC", 0.35, (260, 12), 3)
+    clouds(far, 18, 6, 420, 560, "#E8C890", 0.5, (300, 8), 2)
+    for base, col, waves, seed in [(660, "#D49A62", [(2, 50), (5, 22), (12, 6)], 211),
+                                   (720, "#B47448", [(3, 30), (8, 12), (19, 4)], 212)]:
         line = ridge_line(far.w, base, waves, seed)
         # flat-topped mesas: clamp the peaks
         line = np.maximum(line, base - 30)
         m = below(far, line)
-        far.over(m, shade(far, C(col), C("#F7934A"), m, (0, 6), 2))
+        far.over(m, shade(far, C(col), C("#FBE2B0"), m, (0, 6), 2))
         if base == 660:
             for fx in (300, 1100):
                 stripe = Shapes(far.w, far.h).poly([(fx - 6, line[fx] + 2), (fx + 6, line[fx] + 2), (fx + 10, 760), (fx - 10, 760)])
-                far.over(stripe.mask() * m * 0.45, C("#F0B080"))
-    far.over(below(far, np.full(far.w, 780.0), 30), C("#6E1A2C"))
+                far.over(stripe.mask() * m * 0.45, C("#F6D6A8"))
+    far.over(below(far, np.full(far.w, 780.0), 30), C("#946038"))
     texture(far, 231, 0.05)
 
     mid = Canvas(*MIDDLE)
     # the dry falls: a cliff with a pale stain where the water once ran
     cliff = Shapes(mid.w, mid.h).poly([(980, 640), (1010, 300), (1060, 250), (1250, 240), (1300, 280), (1340, 640)])
     cm = cliff.mask()
-    mid.over(cm, shade(mid, mid.vertical([(0, "#7A2232"), (1, "#4A1426")]), C("#F08A4A"), cm, (-8, 6), 3))
+    mid.over(cm, shade(mid, mid.vertical([(0, "#A8683E"), (1, "#6E3E26")]), C("#F6CC8A"), cm, (-8, 6), 3))
     # a notch in the lip where the water once poured, and a bleached streak below it
     notch = Shapes(mid.w, mid.h).poly([(1120, 236), (1200, 236), (1180, 262), (1140, 262)])
-    mid.over(notch.mask() * cm, C("#3A0E1E"))
+    mid.over(notch.mask() * cm, C("#4A2814"))
     stain = Shapes(mid.w, mid.h).poly([(1140, 260), (1180, 260), (1200, 640), (1112, 640)])
     st = periodic_noise(mid.w, mid.h, 40, 241, 3, stretch=(0.2, 2.5))
-    mid.over(stain.mask() * cm * (0.55 + st * 0.3), C("#D89A6E"))
+    mid.over(stain.mask() * cm * (0.55 + st * 0.3), C("#F2DEB8"))
     cracks = Shapes(mid.w, mid.h)
     for k in range(6):
         x0, y0 = 1130 + k * 10, 260 + k * 40
         cracks.line([(x0, y0), (x0 + rng.uniform(-14, 14), y0 + 50), (x0 + rng.uniform(-10, 10), y0 + 110)], 2)
-    mid.over(cracks.mask() * cm * 0.6, C("#2E0A18"))
+    mid.over(cracks.mask() * cm * 0.6, C("#3E2010"))
     # the empty pool basin at its foot: cracked mud
     basin = Shapes(mid.w, mid.h).ellipse(1160, 612, 130, 16)
-    mid.over(basin.mask(), C("#C08058"))
+    mid.over(basin.mask(), C("#D8B07E"))
     mud = Shapes(mid.w, mid.h)
     for k in range(9):
         x0 = 1050 + k * 26
         mud.line([(x0, 600), (x0 + rng.uniform(-10, 10), 612), (x0 + rng.uniform(-14, 14), 626)], 1.6)
-    mid.over(mud.mask() * basin.mask(), C("#5A2418"))
+    mid.over(mud.mask() * basin.mask(), C("#6A4020"))
     plateau = ridge_line(mid.w, 610, [(2, 22), (5, 10), (13, 4)], 242)
     pm = below(mid, plateau)
-    mid.over(pm, shade(mid, C("#5A1A2C"), C("#E07A42"), pm, (0, 6), 2))
+    mid.over(pm, shade(mid, C("#7A4A2A"), C("#F0C07A"), pm, (0, 6), 2))
     trees = Shapes(mid.w, mid.h)
     for x, h in [(180, 300), (520, 290), (760, 330), (1480, 310)]:
         acacia(trees, x, plateau[x] + 6, h, rng)
     tm = trees.mask()
-    mid.over(tm, shade(mid, C("#4E1626"), C("#D8603E"), tm, (-4, 4), 2))
+    mid.over(tm, shade(mid, C("#4A2C1A"), C("#D89A5A"), tm, (-4, 4), 2))
     gr = Shapes(mid.w, mid.h)
     for x0 in range(0, mid.w, 40):
         grass(gr, x0, x0 + 40, plateau[x0] + 4, rng, 0.35, (10, 26))
-    mid.over(gr.mask(), C("#4A1426"))
+    mid.over(gr.mask(), C("#8A6230"))
     texture(mid, 251, 0.07)
 
     near = Canvas(*NEAR)
@@ -691,7 +666,7 @@ def falls() -> dict:
         s.ellipse(x, 780, 140, 60)
         s.ellipse(x + 90, 790, 90, 45)
     m = s.mask()
-    near.over(m, shade(near, C("#2A0A16"), C("#B8442E"), m, (-3, 4), 2))
+    near.over(m, shade(near, C("#3A2414"), C("#C89048"), m, (-3, 4), 2))
     texture(near, 261, 0.05)
 
     fgs = []
@@ -701,11 +676,11 @@ def falls() -> dict:
         r2 = np.random.default_rng(910 + i)
         grass(s, 20, 460, 210, r2, 0.5, (60, 170), 0.45)
         s.poly([(0, 200), (480, 200), (480, 320), (0, 320)])
-        cv.over(s.mask(), C("#1E0610"))
+        cv.over(s.mask(), C("#24160C"))
         fgs.append(cv)
-    return {"far": far, "middle": mid, "near": near, "fg": fgs, "near_base": "#2A0A16",
-            "terrain": {"surface": "#8A3A26", "surface_light": "#E8924A", "soil": "#6A2420", "face": "#3E1420",
-                         "face_light": "#5A1E26", "lip": "#F2A24E", "tuft": "#C8843A", "ledge": "#5A2A22", "ledge_top": "#D8823E",
+    return {"far": far, "middle": mid, "near": near, "fg": fgs, "near_base": "#3A2414",
+            "terrain": {"surface": "#A0683A", "surface_light": "#F0C47A", "soil": "#7A4A2A", "face": "#4A2E1E",
+                         "face_light": "#6A4428", "lip": "#F6D08A", "tuft": "#C8A050", "ledge": "#6A4426", "ledge_top": "#E8B86A",
                          "kind": "dry", "seed": 2}}
 
 
@@ -1054,7 +1029,7 @@ THEMES = {"forest": forest, "falls": falls, "stone": stone, "hollow": hollow, "s
 
 # Mirrors AssetLibrary.THEME_COLOURS (water deep and surface band, platform lip) for the previews.
 PREVIEW_WATER_AND_LIP = {
-    "forest": ("#0E3B4A", "#1F8F98", "#B6DC6A"), "falls": ("#1E3038", "#3E7A78", "#F2A24E"),
+    "forest": ("#1E2448", "#2E6E8E", "#F0904E"), "falls": ("#1E3038", "#3E7A78", "#F6D08A"),
     "stone": ("#142E44", "#2A7A8E", "#F2AE84"), "hollow": ("#101E36", "#2A5E7A", "#E88AC8"),
     "source": ("#0C2E48", "#1F9AA8", "#AEE0FF"),
 }

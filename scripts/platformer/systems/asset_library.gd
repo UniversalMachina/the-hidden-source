@@ -27,8 +27,8 @@ const REQUIRED_CLIPS := {
 	"enemy_husk": ["patrol"], "enemy_elder": ["patrol"],
 }
 
-## Parallax layers, displayed at a fixed size whatever the file's resolution (a 2x master is
-## scaled down). top = screen y of the layer's top edge at the reference camera, where the ground
+## Parallax layers, displayed at a fixed height whatever the file's resolution (a 2x master is
+## scaled down); the width follows the file's shape, so a wider file repeats less often. top = screen y of the layer's top edge at the reference camera, where the ground
 ## (world y 600) sits at screen y 540. Scroll factor: on-screen motion = -factor x camera motion.
 const LAYERS := [
 	{"name": "far", "size": Vector2(1600, 960), "top": -200.0, "factor": Vector2(0.06, 0.04), "z": -30},
@@ -40,8 +40,8 @@ const LAYERS := [
 ## the water in chasms (deep fill, surface band, ripple line), and the light on the characters
 ## (a gentle multiply on the heroine and husks so they sit in the scene's light).
 const THEME_COLOURS := {
-	"forest": {"lip": Color("B6DC6A"), "rim": Color("1E2A18"), "water": [Color("0E3B4A"), Color("1F8F98"), Color("8FF0E0")], "light": Color(1, 1, 1)},
-	"falls": {"lip": Color("F2A24E"), "rim": Color("2A0A14"), "water": [Color("1E3038"), Color("3E7A78"), Color("A8D8C8")], "light": Color(1.0, 0.93, 0.88)},
+	"forest": {"lip": Color("F0904E"), "rim": Color("140C1C"), "water": [Color("1E2448"), Color("2E6E8E"), Color("8FE8E8")], "light": Color(1.0, 0.9, 0.88)},
+	"falls": {"lip": Color("F6D08A"), "rim": Color("2A1A0E"), "water": [Color("1E3038"), Color("3E7A78"), Color("A8D8C8")], "light": Color(1.0, 0.97, 0.9)},
 	"stone": {"lip": Color("F2AE84"), "rim": Color("1E1628"), "water": [Color("142E44"), Color("2A7A8E"), Color("9FE0E8")], "light": Color(0.96, 0.9, 0.96)},
 	"hollow": {"lip": Color("E88AC8"), "rim": Color("0E040C"), "water": [Color("101E36"), Color("2A5E7A"), Color("8FC8F0")], "light": Color(0.9, 0.84, 0.95)},
 	"source": {"lip": Color("AEE0FF"), "rim": Color("0C0820"), "water": [Color("0C2E48"), Color("1F9AA8"), Color("8FFFF0")], "light": Color(0.88, 0.91, 1.0)},
@@ -127,6 +127,8 @@ static func environment_layers(theme: String) -> Array[Dictionary]:
 		if texture:
 			var layer: Dictionary = spec.duplicate()
 			layer.texture = texture
+			var height: float = spec.size.y
+			layer.size = Vector2(height * texture.get_width() / texture.get_height(), height)
 			layers.append(layer)
 	return layers
 

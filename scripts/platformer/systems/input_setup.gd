@@ -14,16 +14,19 @@ const BUTTONS := {
 	"move_left": [JOY_BUTTON_DPAD_LEFT], "move_right": [JOY_BUTTON_DPAD_RIGHT], "move_down": [JOY_BUTTON_DPAD_DOWN],
 }
 
-## Every control, used by the on-screen bar, the pause menu and the main menu. "needs" names
-## the ability that must be owned before the bar shows it; "keys"/"pad" are the short labels.
+## Every control, used by the on-screen bar and the controls table in the menus. "needs" names
+## the ability that must be owned before the bar shows it; "bar": false keeps a row off the bar.
+## "keys"/"pad" are the bar's short labels; "caps"/"pad_caps" are the table's key caps ("+" joins
+## keys pressed together) and "tip"/"pad_tip" its dim notes.
 const CONTROLS := [
-	{"label": "Move", "keys": "A D / Arrows", "pad": "Stick", "full_keys": "A / D or the arrow keys", "full_pad": "left stick, d-pad"},
-	{"label": "Jump", "keys": "Space", "pad": "A", "full_keys": "Space, Z, W or Up (hold for height)", "full_pad": "A"},
-	{"label": "Drop down", "keys": "Down + Space", "pad": "Down + A", "full_keys": "S or Down + Jump on a thin ledge; hold Down to fall faster", "full_pad": "down + A; hold down to fall faster"},
-	{"label": "Sword", "keys": "X", "pad": "X", "full_keys": "X, J", "full_pad": "X", "needs": "sword"},
-	{"label": "Dash", "keys": "C", "pad": "B", "full_keys": "C, Shift, K (also in mid-air)", "full_pad": "B, RB", "needs": "dash"},
-	{"label": "Leap", "keys": "V", "pad": "Y", "full_keys": "V, L (a burst straight up)", "full_pad": "Y, LB", "needs": "leap"},
-	{"label": "Menu", "keys": "Esc", "pad": "Start", "full_keys": "Esc, P", "full_pad": "Start"},
+	{"label": "Move", "keys": "A D / Arrows", "pad": "Stick", "caps": ["A", "D"], "tip": "or the arrow keys", "pad_caps": ["Left stick"], "pad_tip": "or d-pad"},
+	{"label": "Jump", "keys": "Space", "pad": "A", "caps": ["Space"], "tip": "or Z, W, Up. Hold for height", "pad_caps": ["A"]},
+	{"label": "Drop down", "keys": "Down + Space", "pad": "Down + A", "caps": ["S", "+", "Space"], "tip": "on a thin ledge. Hold S to fall faster", "pad_caps": ["Down", "+", "A"]},
+	{"label": "Sword", "keys": "X", "pad": "X", "caps": ["X"], "tip": "or J", "pad_caps": ["X"], "needs": "sword"},
+	{"label": "Dash", "keys": "C", "pad": "B", "caps": ["C"], "tip": "or Shift, K. Works in mid-air", "pad_caps": ["B"], "pad_tip": "or RB", "needs": "dash"},
+	{"label": "Leap", "keys": "V", "pad": "Y", "caps": ["V"], "tip": "or L. A burst straight up", "pad_caps": ["Y"], "pad_tip": "or LB", "needs": "leap"},
+	{"label": "Menu", "keys": "Esc", "pad": "Start", "caps": ["Esc"], "tip": "or P", "pad_caps": ["Start"]},
+	{"label": "Fullscreen", "keys": "F11", "pad": "", "caps": ["F11"], "tip": "or Alt + Enter", "pad_caps": [], "pad_tip": "in Settings", "bar": false},
 ]
 
 ## Shown when a spring gives an ability.
@@ -32,13 +35,6 @@ const ABILITY_HINTS := {
 	"dash": "You received the water dash — C  (controller: B). Works in mid-air: jump, then dash.",
 	"leap": "You received the water leap — V  (controller: Y). A burst straight up.",
 }
-
-## Lines for the full controls list: "Label: keyboard · controller".
-static func controls_lines() -> PackedStringArray:
-	var lines := PackedStringArray()
-	for row in CONTROLS:
-		lines.append("%s:  %s   ·   %s" % [row.label, row.full_keys, row.full_pad])
-	return lines
 
 const DOWN_DEADZONE := 0.6
 

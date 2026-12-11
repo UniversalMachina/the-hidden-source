@@ -13,7 +13,6 @@ signal health_changed(current: int, maximum: int)
 ## Visual/audio cue at a world position: jump, land, footstep, slash, hit, dash, dash_end, leap,
 ## hurt, vanish, respawn, restore_touch.
 signal fx_requested(kind: String, position: Vector2, direction: float)
-signal sword_struck(target: Node)
 signal respawned
 signal died
 
@@ -70,6 +69,8 @@ var checkpoint := Vector2.ZERO
 var kill_y := 1000.0
 ## Optional deterministic input for tests and trace capture: {"axis":float, "jump":bool, ...}.
 var scripted_input: Variant = null
+var _ignore_ticks := 0        # after a menu closes: presses are ignored for these physics ticks
+var _suppressed := {}         # actions still held from the menu: ignored until released
 
 var grounded := false
 var coyote_remaining := 0.0
@@ -162,8 +163,31 @@ func _read_input() -> Dictionary:
 			held[action] = InputMap.has_action(action) and Input.is_action_pressed(action)
 			# just_pressed also catches a tap shorter than one physics tick.
 			pressed[action] = InputMap.has_action(action) and (Input.is_action_just_pressed(action) or (held[action] and not bool(_prev_held.get(action, false))))
+		_filter_menu_presses(held, pressed)
 	_prev_held = held
 	return {"axis": axis, "held": held, "pressed": pressed}
+
+## Call when a menu closes: the button that closed it (B is also Dash, A is also Jump) must not
+## act in the game. Buttons held now are ignored until released; new presses wait two ticks.
+func ignore_menu_presses() -> void:
+	_ignore_ticks = 2
+	for action in ACTIONS:
+		if InputMap.has_action(action) and Input.is_action_pressed(action):
+			_suppressed[action] = true
+
+func _filter_menu_presses(held: Dictionary, pressed: Dictionary) -> void:
+	if _ignore_ticks > 0:
+		_ignore_ticks -= 1
+		for action in ACTIONS:
+			pressed[action] = false
+			if held[action]:
+				_suppressed[action] = true
+	for action in _suppressed.keys():
+		if held[action]:
+			held[action] = false
+			pressed[action] = false
+		else:
+			_suppressed.erase(action)
 
 # --- Simulation ----------------------------------------------------------------------------
 
@@ -354,7 +378,6 @@ func _resolve_sword_hits() -> void:
 		if reach.intersects(target.hurtbox()):
 			_struck.append(target)
 			if target.take_sword_hit(global_position.x, facing):
-				sword_struck.emit(target)
 				fx_requested.emit("hit", target.hurtbox().get_center(), facing)
 
 func sword_rect() -> Rect2:
@@ -397,13 +420,10 @@ func take_damage(amount: int, from_x: float) -> bool:
 	velocity = Vector2(away * KNOCKBACK.x, KNOCKBACK.y)
 	return true
 
-## Thorns: one drop, then a quick return to recent safe ground (or the checkpoint if out).
+## Thorns: always one drop (even during the blink after a hit, so touching them again is never
+## free), then a quick return to recent safe ground, or to the checkpoint when the drops run out.
 func hazard_hit() -> void:
 	if respawn_remaining > 0.0 or not enabled:
-		return
-	if invulnerable_remaining > 0.0:
-		# Still return her to safety so thorns can never trap her, but without more damage.
-		_begin_respawn(safe_position(), HAZARD_RETURN_DELAY)
 		return
 	health = maxi(0, health - 1)
 	health_changed.emit(health, MAX_HEALTH)
